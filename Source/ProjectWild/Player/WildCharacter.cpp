@@ -22,6 +22,10 @@ AWildCharacter::AWildCharacter()
     Camera->FieldOfView = 95.f;
 
     UCharacterMovementComponent* Movement = GetCharacterMovement();
+    Movement->GetNavAgentPropertiesRef().bCanCrouch = true;
+    Movement->SetCrouchedHalfHeight(60.f);
+    Movement->MaxWalkSpeedCrouched = 225.f;
+    CrouchedEyeHeight = 46.f;
     Movement->MaxAcceleration = 4800.f;
     Movement->BrakingDecelerationWalking = 3600.f;
     Movement->GroundFriction = 7.f;
@@ -33,8 +37,34 @@ AWildCharacter::AWildCharacter()
 
 void AWildCharacter::BeginPlay()
 {
+    StandingHalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
     Super::BeginPlay();
     StopSprint();
+}
+
+void AWildCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
+{
+    Super::CalcCamera(DeltaTime, OutResult);
+    if (StandingHalfHeight <= 0.f)
+    {
+        return;
+    }
+
+    const float HalfDrop = StandingHalfHeight - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+    ViewDrop = FMath::FInterpConstantTo(ViewDrop, HalfDrop * 2.f, DeltaTime, 400.f);
+    OutResult.Location.Z += HalfDrop - ViewDrop;
+
+    if (ViewDrop < HalfDrop * 2.f)
+    {
+        FHitResult Hit;
+        const FCollisionQueryParams Params(SCENE_QUERY_STAT(CrouchHeadroom), false, this);
+        const FVector Top = OutResult.Location + FVector(0, 0, 12);
+        if (GetWorld()->LineTraceSingleByChannel(Hit, GetActorLocation(), Top, ECC_Pawn, Params))
+        {
+            ViewDrop += Top.Z - Hit.Location.Z;
+            OutResult.Location.Z = Hit.Location.Z - 12.f;
+        }
+    }
 }
 
 void AWildCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -61,6 +91,7 @@ void AWildCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
     auto* StickAction = Action(TEXT("IA_LookStick"), EInputActionValueType::Axis2D);
     auto* SprintAction = Action(TEXT("IA_Sprint"), EInputActionValueType::Boolean);
     auto* JumpAction = Action(TEXT("IA_Jump"), EInputActionValueType::Boolean);
+    auto* CrouchAction = Action(TEXT("IA_Crouch"), EInputActionValueType::Boolean);
 
     MoveAction->AccumulationBehavior = EInputActionAccumulationBehavior::Cumulative;
     for (const FKey& Key : {EKeys::W, EKeys::Z, EKeys::S, EKeys::A, EKeys::Q, EKeys::D})
@@ -82,16 +113,20 @@ void AWildCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
     Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);
     Mapping->MapKey(JumpAction, EKeys::SpaceBar);
     Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
+    Mapping->MapKey(CrouchAction, EKeys::LeftControl);
+    Mapping->MapKey(CrouchAction, EKeys::Gamepad_FaceButton_Right);
 
     Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AWildCharacter::Move);
     Input->BindAction(MouseAction, ETriggerEvent::Triggered, this, &AWildCharacter::LookMouse);
     Input->BindAction(StickAction, ETriggerEvent::Triggered, this, &AWildCharacter::LookStick);
     Input->BindAction(SprintAction, ETriggerEvent::Started, this, &AWildCharacter::StartSprint);
     Input->BindAction(JumpAction, ETriggerEvent::Started, this, &AWildCharacter::Jump);
+    Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AWildCharacter::StartCrouch);
     for (ETriggerEvent Event : {ETriggerEvent::Completed, ETriggerEvent::Canceled})
     {
         Input->BindAction(SprintAction, Event, this, &AWildCharacter::StopSprint);
         Input->BindAction(JumpAction, Event, this, &AWildCharacter::StopJumping);
+        Input->BindAction(CrouchAction, Event, this, &AWildCharacter::StopCrouch);
     }
     InputSubsystem->AddMappingContext(Mapping, 0);
 }
@@ -128,6 +163,16 @@ void AWildCharacter::StopSprint()
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 }
 
+void AWildCharacter::StartCrouch()
+{
+    Crouch();
+}
+
+void AWildCharacter::StopCrouch()
+{
+    UnCrouch();
+}
+
 void AWildCharacter::ReleaseMapping()
 {
     if (InputSubsystem.IsValid() && Mapping)
@@ -143,6 +188,7 @@ void AWildCharacter::UnPossessed()
     ReleaseMapping();
     StopSprint();
     StopJumping();
+    StopCrouch();
     Super::UnPossessed();
 }
 

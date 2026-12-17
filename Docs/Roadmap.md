@@ -19,6 +19,7 @@
 | 11. Versionnement | Documentation permanente intégrée au suivi Git et règles de validation actualisées. |
 | 12. Profil graphique | Profil initial appliqué. Réglages vérifiés sans rendu en mode jeu, dont le passage des ombres de Moyen à Épique. |
 | 13. Premier parcours | Joueur FPS et carte L_Movement compilés et chargés. Test en mode jeu avec entrées simulées réussi. |
+| 14. Accroupissement | Ajout des commandes clavier et manette. Transition de caméra, vitesse et dégagement sous plafond testés en simulation. |
 
 ## Priorité du premier prototype
 

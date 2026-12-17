@@ -16,6 +16,7 @@ class PROJECTWILD_API AWildCharacter : public ACharacter
 
 public:
     AWildCharacter();
+    virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
 
 protected:
     virtual void BeginPlay() override;
@@ -44,7 +45,12 @@ private:
     void LookStick(const FInputActionValue& Value);
     void StartSprint();
     void StopSprint();
+    void StartCrouch();
+    void StopCrouch();
     void ReleaseMapping();
+
+    float StandingHalfHeight = 0.f;
+    float ViewDrop = 0.f;
 
     UPROPERTY(Transient)
     TObjectPtr<UInputMappingContext> Mapping;

@@ -38,7 +38,9 @@ Le parcours suivant reste à valider avant développement.
 
 Chaque action doit être accessible au clavier-souris et à la manette. Les futurs menus doivent aussi pouvoir se parcourir entièrement à la manette. Les [commandes du prototype](../README.md) utilisent Enhanced Input.
 
-Réglages d’essai du personnage — marche à 4,5 m/s, sprint maintenu à 7,5 m/s, saut d’environ un mètre en théorie, caméra à 1,70 m du bas de la capsule et champ de vision de 95°. Le sprint n’a pas de coût pour ce test. Les réglages définitifs, l’endurance, l’accroupissement et les interactions restent à préciser. Les mouvements de caméra additionnels devront rester discrets et configurables.
+Réglages d’essai du personnage — marche à 4,5 m/s, sprint maintenu à 7,5 m/s, saut d’environ un mètre en théorie, caméra à 1,70 m du bas de la capsule et champ de vision de 95°. Le sprint n’a pas de coût pour ce test. Les réglages définitifs, l’endurance et les interactions restent à préciser. Les mouvements de caméra additionnels devront rester discrets et configurables.
+
+Maintenir la commande d’accroupissement réduit la vitesse à 2,25 m/s et abaisse progressivement la vue à 1,06 m du bas de la capsule. Au relâchement, le personnage se redresse dès que la hauteur disponible le permet.
 
 ## Combat et progression envisagés
 

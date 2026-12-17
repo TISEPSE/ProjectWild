@@ -12,7 +12,9 @@ Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes
 
 ## Commandes Enhanced Input
 
-`AWildCharacter` crée son contexte et ses cinq actions en mémoire. Le déplacement, le sprint et le saut sont communs aux deux périphériques. La souris fournit un déplacement relatif et le stick droit une vitesse angulaire intégrée sur le temps de l’image. Les sticks utilisent une zone morte radiale. Le déplacement est limité à une norme de 1 et projeté selon le lacet. Le contexte est retiré quand le joueur quitte le personnage.
+`AWildCharacter` crée son contexte et ses six actions en mémoire. Le déplacement, le sprint, le saut et l’accroupissement sont communs aux deux périphériques. La souris fournit un déplacement relatif et le stick droit une vitesse angulaire intégrée sur le temps de l’image. Les sticks utilisent une zone morte radiale. Le déplacement est limité à une norme de 1 et projeté selon le lacet. Le contexte est retiré quand le joueur quitte le personnage.
+
+L’action `IA_Crouch` utilise le mécanisme natif de CharacterMovement. La capsule passe de 184 à 120 cm de hauteur. Le moteur vérifie l’espace libre avant de la rétablir. La vue change de hauteur sur environ 0,16 s. Le test ajoute un plafond temporaire pendant la simulation, sans modifier la carte.
 
 ## Test automatisé
 

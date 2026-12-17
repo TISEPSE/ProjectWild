@@ -2,6 +2,9 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "Camera/PlayerCameraManager.h"
+#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -151,10 +154,61 @@ public:
             {
                 PC->ConsoleCommand(TEXT("csvprofile stop"));
                 Delay = 0.75;
-                break;
             }
-            return true;
+            Movement->StopMovementImmediately();
+            Player->SetActorLocation(FVector(-2200, -700, 96));
+            break;
         case 12:
+            StandingView = PC->PlayerCameraManager->GetCameraLocation().Z;
+            Key(EKeys::LeftControl, IE_Pressed);
+            Key(EKeys::LeftShift, IE_Pressed);
+            Key(EKeys::W, IE_Pressed);
+            break;
+        case 13:
+            Test.TestTrue(TEXT("Keyboard crouch"), Player->bIsCrouched);
+            Test.TestTrue(TEXT("Crouch limits sprint"), Speed > 0 && Speed <= Movement->MaxWalkSpeedCrouched + 1);
+            Test.TestTrue(TEXT("Lower camera"), PC->PlayerCameraManager->GetCameraLocation().Z < StandingView - 50);
+            Key(EKeys::W, IE_Released, 0);
+            Key(EKeys::LeftShift, IE_Released, 0);
+            Key(EKeys::LeftControl, IE_Released, 0);
+            Delay = 0.35;
+            break;
+        case 14:
+            Test.TestFalse(TEXT("Standing after release"), Player->bIsCrouched);
+            Test.TestTrue(TEXT("Camera restored"), FMath::Abs(PC->PlayerCameraManager->GetCameraLocation().Z - StandingView) < 3);
+            Key(EKeys::Gamepad_FaceButton_Right, IE_Pressed);
+            break;
+        case 15:
+        {
+            Test.TestTrue(TEXT("Gamepad crouch"), Player->bIsCrouched);
+            Key(EKeys::Gamepad_FaceButton_Right, IE_Released, 0);
+            if (!Player->bIsCrouched)
+            {
+                return true;
+            }
+            auto* Roof = World->SpawnActor<AActor>();
+            Ceiling = Roof;
+            auto* Box = NewObject<UBoxComponent>(Roof);
+            Roof->SetRootComponent(Box);
+            Box->InitBoxExtent(FVector(100, 100, 10));
+            Box->SetCollisionProfileName(TEXT("BlockAll"));
+            Box->SetWorldLocation(Location + FVector(0, 0, 90));
+            Box->RegisterComponent();
+            break;
+        }
+        case 16:
+            Test.TestTrue(TEXT("Low ceiling prevents standing"), Player->bIsCrouched);
+            Test.TestTrue(TEXT("Capsule fits under ceiling"), Player->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() < 70);
+            Key(EKeys::W, IE_Pressed);
+            Delay = 1.1;
+            break;
+        case 17:
+            Key(EKeys::W, IE_Released, 0);
+            Test.TestFalse(TEXT("Stands after leaving cover"), Player->bIsCrouched);
+            if (Ceiling.IsValid())
+            {
+                Ceiling->Destroy();
+            }
             return true;
         }
         NextTime = Now + Delay;
@@ -167,6 +221,8 @@ private:
     double NextTime = 0;
     double WalkSpeed = 0;
     double Yaw = 0;
+    double StandingView = 0;
+    TWeakObjectPtr<AActor> Ceiling;
     FVector Start = FVector::ZeroVector;
 };
 }

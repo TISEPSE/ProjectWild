@@ -24,6 +24,8 @@ Conserver une direction artistique commune sur tous les PC. Démarrer avec un [p
 
 Le développement du joueur et de sa carte de test a été autorisé. Les [valeurs de départ](GAME_DESIGN.md), l’affectation des boutons et les formes simples du parcours sont provisoires. Les commandes et la caméra doivent être évaluées en jeu.
 
+Baptiste a demandé l’accroupissement. Le prototype utilise une commande maintenue et une vitesse de 2,25 m/s, à ajuster après essai.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

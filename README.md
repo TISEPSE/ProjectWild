@@ -42,6 +42,9 @@ La carte de démarrage est `/Game/ProjectWild/Maps/L_Movement`. Cliquer sur **Jo
 | Regarder | Souris | Stick droit |
 | Sprinter | Maintenir Maj gauche | Maintenir le clic du stick gauche |
 | Sauter | Espace | Bouton inférieur de la face avant (A sur Xbox, croix sur PlayStation) |
+| S’accroupir | Maintenir Ctrl gauche | Maintenir B sur Xbox ou Cercle sur PlayStation |
+
+Relâcher la commande pour se relever. Sous un plafond bas, le personnage reste accroupi jusqu’à ce qu’il ait assez de place. La vitesse accroupie est limitée à 2,25 m/s, même si le sprint est maintenu.
 
 Slalomer entre les plots orange, franchir le portique, puis monter la rampe et redescendre par les marches. À droite du départ, quatre obstacles de hauteur croissante permettent de comparer les franchissements. Les formes et les couleurs servent de repères de test.
 

@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 17 décembre 2026 — Accroupissement
+
+Ajout de l’accroupissement maintenu au clavier et à la manette avec transition de caméra. La compilation de ProjectWildEditor Win64 Development a réussi. Le test `ProjectWild.Player.Movement` est passé en mode jeu avec rendu et entrées simulées. Il vérifie la baisse et le retour de la caméra, la limitation du sprint, la réduction de la capsule, le blocage sous un plafond temporaire et le redressement automatique à la sortie. Le ressenti sur les périphériques physiques reste à évaluer.
+
 ## 17 décembre 2026 — Premier parcours jouable
 
 Création de `AWildGameMode`, de `AWildCharacter` et du test `ProjectWild.Player.Movement`. Carte `L_Movement` et neuf instances de matériau créées dans Unreal à partir des formes et du matériau BasicShapes du moteur. Git LFS reconnaît les dix fichiers. Le parcours est un décor d’essai.

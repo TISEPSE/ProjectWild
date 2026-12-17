@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 17 décembre 2026 — Traversée et commandes
+
+Baptiste a précisé le but du jeu, survivre à un voyage de plusieurs heures entre deux points très éloignés. La première zone restera petite pour évaluer le déplacement entre dynamique et arcade, la physique, le rendu et le plaisir de jeu avec les deux modes de contrôle. Mise à jour documentaire uniquement. Aucun contrôleur ni parcours implémenté ou testé.
+
 ## 17 décembre 2026 — Reprise
 
 ### Compilation et ouverture

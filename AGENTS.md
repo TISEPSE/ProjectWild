@@ -10,6 +10,8 @@ Demander validation avant tout choix majeur de gameplay ou de direction artistiq
 
 ## Développement
 
+La priorité est de rendre la traversée agréable sur une petite zone avant d’étendre le monde. Prévoir chaque action jouable au clavier-souris et à la manette dès sa conception. Consigner séparément les tests effectués avec chaque périphérique et signaler ceux qui restent à faire.
+
 - Utiliser UE 5.8.4, C++ et Blueprints. Ne jamais modifier les sources du moteur.
 - Écrire du code complet sans commentaires. Utiliser des noms anglais et les [conventions Unreal](Docs/ARCHITECTURE.md). Documenter les choix dans les fichiers Markdown.
 - Garder un module simple. Réutiliser les composants, éviter les doublons et préserver les systèmes fonctionnels.

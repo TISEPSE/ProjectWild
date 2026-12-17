@@ -8,6 +8,12 @@ Le descripteur `ProjectWild.uproject` déclare un module Runtime, `ProjectWild`.
 
 Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le registre de World Partition s’initialise au lancement. La carte moteur Entry ne valide ni le streaming d’un monde ni les commandes du joueur.
 
+## Commandes à prévoir avec Enhanced Input
+
+Partager les actions de jeu entre clavier-souris et manette. Pour le déplacement, conserver la progressivité du stick et limiter la longueur du vecteur pour éviter un gain de vitesse en diagonale. Pour la caméra, distinguer le déplacement relatif de la souris de la vitesse de rotation commandée au stick. Prévoir des sensibilités indépendantes et tester les zones mortes pour éviter la dérive au repos.
+
+Vérifier sur chaque périphérique que toutes les actions sont accessibles. Tester les diagonales, les petites corrections, les demi-tours et la stabilité de la rotation à différentes fréquences d’affichage. Ces contrôles restent à implémenter.
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

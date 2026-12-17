@@ -8,7 +8,10 @@
 | --- | --- |
 | Jeu | FPS fantastique original en monde ouvert, avec des éléments de RPG et une vue exclusivement subjective. |
 | Rendu | Décor et végétation en 3D stylisée. Créatures, animaux et PNJ en pixel art à huit directions. |
-| Priorité | Petit prototype fluide et soigné avant extension du monde. |
+| Objectif du jeu | Survivre entre un point A et un point B très éloignés, sur plusieurs heures de jeu. |
+| Déplacement | Compromis entre dynamique et arcade, avec des changements de direction rapides et une légère inertie. |
+| Commandes | Jeu entièrement jouable au clavier-souris et à la manette. Prévoir les deux dès le prototype. |
+| Priorité | Tester la physique, les déplacements, les graphismes, la fluidité et le plaisir de jeu dans une petite zone avant toute extension. |
 | Performance | **120 FPS minimum en 1080p**. Cette validation remplace la mention de 60 images par seconde du document initial. Aucun résultat mesuré. |
 | Technique | UE 5.8.4, C++ et Blueprints, un module au départ. Paper2D et Enhanced Input prévus pour le prototype. World Partition et PCG pour l’extension. |
 | Travail | Français, code sans commentaires, Git et Git LFS locaux. Gérer directement la documentation, les vérifications et les commits locaux associés. Obtenir l’accord de Baptiste avant de modifier le jeu. |
@@ -18,6 +21,9 @@
 Conserver une direction artistique commune sur tous les PC. Démarrer avec un [profil léger](PERFORMANCE.md) et préserver les paliers de qualité supérieurs pour les machines puissantes. Le rendu des sprites et du décor devra être évalué à chaque palier.
 
 ## À soumettre avant mise en œuvre
+
+- Valeurs de déplacement, caméra, affectation des commandes et éventuel coût du sprint.
+- Dangers de la traversée, mécaniques de survie et conséquences d’un échec.
 
 - Protocole de mesure, choix du brouillard dans la scène et éventuelles options graphiques supplémentaires.
 - Composition de la forêt, palette, niveau de détail, rendu des mains et des armes.

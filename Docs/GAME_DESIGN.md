@@ -4,9 +4,28 @@
 
 ProjectWild est le nom provisoire d’un FPS fantastique original avec des éléments de RPG. Le joueur explore librement un monde en relief, exclusivement à la première personne. Guns ’n Goblins sert de référence pour le mélange de 2D et de 3D. Le jeu doit développer son identité propre.
 
-## Première expérience recherchée
+## Survivre à la traversée
 
-Une petite forêt jouable doit permettre de juger les sensations de déplacement, la lisibilité des créatures et la fluidité avant d’étendre le monde. Le premier test technique peut se faire dans une scène simple.
+Le joueur part d’un point A et cherche à atteindre vivant un point B très éloigné. Le voyage doit occuper plusieurs heures de jeu. Cette durée concerne l’expérience complète. La distance exacte, les menaces, les règles de survie et les conséquences d’un échec restent ouvertes.
+
+## Premier test sur une petite zone
+
+Le déplacement doit être amusant en lui-même. Entre dynamisme et arcade, on recherche un démarrage franc, des changements de direction rapides et une légère inertie qui laisse au joueur le contrôle de ses arrêts. Les valeurs devront être réglées en jouant.
+
+Parcours court proposé, à répéter au clavier-souris puis à la manette avant d’agrandir la carte.
+
+| Épreuve | Ce qu’on cherche à vérifier |
+| --- | --- |
+| Partir, slalomer entre deux obstacles et s’arrêter près d’un repère | Peut-on corriger sa trajectoire rapidement et s’arrêter précisément sans glisser ? |
+| Monter, descendre et traverser une pente en biais | Le contact au sol et les collisions sont-ils prévisibles, sans rebond ni blocage ? |
+| Contourner un obstacle en gardant un repère en vue | Peut-on déplacer le personnage et ajuster la caméra simultanément avec précision ? |
+| Refaire le trajet à vitesse normale puis en changeant souvent de direction | Le décor reste-t-il beau et lisible en mouvement ? La caméra reste-t-elle confortable ? |
+
+Relever les temps par image et le ressenti séparément. Après plusieurs passages, noter ce qui donne envie de refaire le trajet et ce qui fatigue ou gêne. Les créatures, le combat et les systèmes de survie peuvent attendre ce premier bilan.
+
+## Étape ultérieure proposée
+
+Une petite forêt jouable permettra ensuite de juger l’intégration des créatures dans le décor.
 
 Le parcours suivant reste à valider avant développement.
 
@@ -15,9 +34,13 @@ Le parcours suivant reste à valider avant développement.
 3. Le regarder marcher derrière un arbre, puis réapparaître sans rupture du cycle de marche.
 4. Dans une phase ultérieure, tester une rencontre simple avec détection, poursuite, attaque, dégâts, mort et objet récupérable.
 
-## Commandes et progression envisagées
+## Commandes
 
-Tester une caméra stable à la souris et les déplacements ZQSD et WASD via Enhanced Input. Saut, sprint, accroupissement, interactions, sensibilité et champ de vision réglables restent à préciser. Les mouvements de caméra additionnels devront rester discrets et configurables.
+Chaque action doit être accessible au clavier-souris et à la manette. Les futurs menus doivent aussi pouvoir se parcourir entièrement à la manette. Proposition de départ à tester avec Enhanced Input — déplacements ZQSD ou WASD et visée à la souris, déplacement au stick gauche et caméra au stick droit.
+
+Les touches et boutons définitifs, les vitesses, le saut, le sprint, l’endurance, l’accroupissement, les interactions et le champ de vision restent à préciser. Les mouvements de caméra additionnels devront rester discrets et configurables.
+
+## Combat et progression envisagés
 
 Les armes, la magie, le rythme et la difficulté restent ouverts. Si le combat est retenu, les impacts suivront les volumes physiques et les animations seront synchronisées avec les dégâts. Inventaire, équipement, artisanat, quêtes, dialogues et progression sont des pistes à long terme.
 

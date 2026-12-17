@@ -19,6 +19,10 @@
 | 11. Versionnement | Documentation permanente intégrée au suivi Git et règles de validation actualisées. |
 | 12. Profil graphique | Profil initial appliqué. Réglages vérifiés sans rendu en mode jeu, dont le passage des ombres de Moyen à Épique. |
 
+## Priorité du premier prototype
+
+Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. Pour chaque mode, noter la précision du déplacement, la stabilité de la caméra, les réactions physiques, la qualité du rendu en mouvement et le plaisir de jeu. Évaluer ces points avant de passer à la traversée de plusieurs heures.
+
 ## Vérifications restantes
 
 - [ ] Mesurer les temps par image sur le PC cible pour vérifier l’objectif de **120 FPS minimum en 1080p**.
@@ -33,10 +37,10 @@ Les étapes ci-dessus appartiennent à la phase 1. Les phases suivantes restent 
 | Phase | État | Prochain résultat attendu |
 | --- | --- | --- |
 | 1. Fondations | En cours | Traiter les vérifications de démarrage et préparer les dossiers utiles. |
-| 2. Contrôleur FPS | À venir | Vérifier caméra, déplacements et collisions sur une petite carte de test. |
+| 2. Contrôleur FPS | À venir | Tester le compromis dynamique et arcade, la physique, les graphismes et la fluidité sur une petite carte avec les deux modes de contrôle. |
 | 3. Sprites | À venir | Tourner autour d’une créature et vérifier les huit vues et la continuité des animations. |
 | 4. Direction artistique | À venir | Évaluer une première forêt, l’intégration des sprites et les temps par image. |
 | 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
-| 7. Monde ouvert | Ultérieure | Évaluer le chargement par zones, PCG, HLOD et les nouveaux environnements. |
+| 7. Monde ouvert | Ultérieure | Étendre progressivement le trajet de A à B, tester le rythme de la traversée et le chargement par zones. |
 | 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

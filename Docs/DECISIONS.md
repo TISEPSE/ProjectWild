@@ -13,9 +13,13 @@
 | Technique | UE 5.8.4, C++ et Blueprints, un module au départ. Paper2D et Enhanced Input prévus pour le prototype. World Partition et PCG pour l’extension. |
 | Travail | Français, code sans commentaires, Git et Git LFS locaux. Gérer directement la documentation, les vérifications et les commits locaux associés. Obtenir l’accord de Baptiste avant de modifier le jeu. |
 
+## Profil graphique validé le 17 décembre 2026
+
+Conserver une direction artistique commune sur tous les PC. Démarrer avec un [profil léger](PERFORMANCE.md) et préserver les paliers de qualité supérieurs pour les machines puissantes. Le rendu des sprites et du décor devra être évalué à chaque palier.
+
 ## À soumettre avant mise en œuvre
 
-- Réglages précis du [profil graphique](PERFORMANCE.md) et protocole de mesure.
+- Protocole de mesure, choix du brouillard dans la scène et éventuelles options graphiques supplémentaires.
 - Composition de la forêt, palette, niveau de détail, rendu des mains et des armes.
 - Gobelin comme première rencontre, comportement, combat, difficulté et butin.
 - Systèmes de progression, météo, cycle jour et nuit et ampleur du monde.

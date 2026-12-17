@@ -17,6 +17,7 @@
 | 9. Cible et audit | Cible actualisée dans `0639930`. Plugins et réglages examinés dans le journal de lancement. |
 | 10. Continuité du projet | Consignes et documents permanents rédigés. Voir le [journal](DEVELOPMENT_LOG.md). |
 | 11. Versionnement | Documentation permanente intégrée au suivi Git et règles de validation actualisées. |
+| 12. Profil graphique | Profil initial appliqué. Réglages vérifiés sans rendu en mode jeu, dont le passage des ombres de Moyen à Épique. |
 
 ## Vérifications restantes
 
@@ -31,7 +32,7 @@ Les étapes ci-dessus appartiennent à la phase 1. Les phases suivantes restent 
 
 | Phase | État | Prochain résultat attendu |
 | --- | --- | --- |
-| 1. Fondations | En cours | Traiter les vérifications de démarrage, valider le profil graphique et préparer les dossiers utiles. |
+| 1. Fondations | En cours | Traiter les vérifications de démarrage et préparer les dossiers utiles. |
 | 2. Contrôleur FPS | À venir | Vérifier caméra, déplacements et collisions sur une petite carte de test. |
 | 3. Sprites | À venir | Tourner autour d’une créature et vérifier les huit vues et la continuité des animations. |
 | 4. Direction artistique | À venir | Évaluer une première forêt, l’intégration des sprites et les temps par image. |

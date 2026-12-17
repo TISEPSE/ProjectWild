@@ -29,3 +29,7 @@ Le journal confirme le chargement des trois plugins et l’initialisation du reg
 Ajout des consignes permanentes et des documents de conception, d’architecture, de rendu, de performance et de suivi. Aucun réglage Unreal ni code modifié pendant cette étape. Aucune nouvelle compilation ou mesure en jeu.
 
 Les 41 liens internes des 11 documents ont été vérifiés. Baptiste a autorisé le suivi courant et les commits locaux associés sans confirmation supplémentaire. Les modifications du jeu restent soumises à son accord.
+
+### Profil graphique du jeu
+
+Après le commit documentaire `9c3c591`, configuration du profil initial et conservation des niveaux supérieurs. Test séparé de la carte Entry avec UnrealEditor-Cmd en mode jeu sans rendu, préférences isolées, sortie 0. Le journal `Saved/Logs/ProfileCheck.log` confirme FXAA, ray tracing désactivé et valeurs nulles pour le flou, les deux options Lumen et le brouillard volumétrique. Le passage temporaire des ombres de Moyen à Épique fait passer la résolution maximale de 1024 à 2048 et autorise le brouillard volumétrique. Aucun test visuel ni mesure de FPS. L’éditeur ouvert n’a pas été redémarré.

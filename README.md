@@ -56,6 +56,12 @@ Pour tester hors de l’interface de l’éditeur, lancer depuis la même consol
 
 Le [test automatisé](Docs/ARCHITECTURE.md) utilise des entrées simulées. Les sensations sont à vérifier au clavier-souris et avec une manette physique reconnue par Unreal.
 
+## Essayer les sprites
+
+Ouvrir `Content/ProjectWild/Maps/L_Directions` dans le navigateur de contenu puis cliquer sur **Jouer**. Tourner autour du personnage central en suivant les huit repères. Le repère orange indique sa face. Observer aussi le second personnage qui traverse la scène derrière deux piliers. Son déplacement est une boucle de test.
+
+Le [test des sprites](Docs/DIRECTIONAL_SPRITES.md) reste séparé du parcours de déplacement, qui conserve son rôle de carte de démarrage.
+
 ## Versionnement
 
 Le dépôt local utilise la branche `main`. Sur une nouvelle copie, exécuter `git lfs install --local` puis `git lfs pull` si des ressources LFS sont disponibles sur le dépôt distant.

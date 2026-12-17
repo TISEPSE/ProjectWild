@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 17 décembre 2026 — Sprites directionnels
+
+Ajout de Paper2D au module, du composant directionnel et de la carte indépendante L_Directions. Les deux textures de test ont été créées pour le projet et leurs sources PNG sont dans SourceArt/Scout. Le mannequin provisoire ne fixe ni le style du jeu ni le choix du premier ennemi.
+
+Compilation ProjectWildEditor réussie. Le test ProjectWild.Sprites.Orbit a réussi avec rendu à 960 × 540. Les captures montrent les différentes vues, le masquage par les piliers et l’ombre de contact. Après ajout de l’ombre, le test des sprites et celui des déplacements sur L_Movement ont tous deux réussi. Les performances à grande échelle, le rendu des pentes et l’éclairage des sprites restent à évaluer.
+
 ## 17 décembre 2026 — Accroupissement
 
 Ajout de l’accroupissement maintenu au clavier et à la manette avec transition de caméra. La compilation de ProjectWildEditor Win64 Development a réussi. Le test `ProjectWild.Player.Movement` est passé en mode jeu avec rendu et entrées simulées. Il vérifie la baisse et le retour de la caméra, la limitation du sprint, la réduction de la capsule, le blocage sous un plafond temporaire et le redressement automatique à la sortie. Le ressenti sur les périphériques physiques reste à évaluer.

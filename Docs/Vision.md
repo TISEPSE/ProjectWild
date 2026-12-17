@@ -21,7 +21,7 @@ Le déplacement doit rester plaisant sur la durée, à mi-chemin entre dynamisme
 | Moteur | Unreal Engine 5.8.4 |
 | Développement | C++ et Blueprints |
 
-Enhanced Input a été testé en jeu avec des entrées simulées. Paper2D et PCG sont chargés. Le registre de World Partition est initialisé. Voir l’[architecture](ARCHITECTURE.md) et la [conception du jeu](GAME_DESIGN.md).
+Enhanced Input a été testé en jeu avec des entrées simulées. Les [sprites Paper2D](DIRECTIONAL_SPRITES.md) ont une carte de test dédiée. PCG est chargé et le registre de World Partition est initialisé. Voir l’[architecture](ARCHITECTURE.md) et la [conception du jeu](GAME_DESIGN.md).
 
 ## Objectif de performance
 

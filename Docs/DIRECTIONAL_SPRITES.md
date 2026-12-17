@@ -2,7 +2,9 @@
 
 [Accueil](../README.md) · [Critères visuels](ART_DIRECTION.md)
 
-Spécification à implémenter et à tester. Commencer par le repos (Idle) et la marche (Walk).
+Le prototype de la carte `L_Directions` utilise le composant `UDirectionalSpriteComponent` et deux acteurs `AWildSpriteTarget`. Le premier est immobile, le second avance à 110 cm/s sur un trajet de 12 m avant de faire demi-tour. Ce mouvement scripté sert uniquement au test.
+
+La planche originale [T_Scout.png](../SourceArt/Scout/T_Scout.png) contient huit colonnes dans l’ordre du tableau et six lignes de 48 pixels. Les deux premières lignes forment le repos à 2 images/s, les quatre suivantes la marche à 7 images/s. Le foulard et la plume aident à reconnaître les côtés. Les 16 Flipbooks sont affectés dans la carte via les tableaux IdleViews et WalkViews.
 
 ## Sélection de la vue
 
@@ -25,7 +27,19 @@ Spécification à implémenter et à tester. Commencer par le repos (Idle) et la
 
 La droite est celle de la créature. Pour une même action, transférer la progression relative du cycle au changement de vue, même si les Flipbooks ont des durées différentes. Prévoir des réglages de cadence, durée, boucle, priorité, ancrage et échelle. Éviter le miroir automatique pour les détails asymétriques.
 
-## Tests à réaliser
+## Test en mode jeu
+
+Avec les variables du [README](../README.md), après compilation de ProjectWildEditor.
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project /Game/ProjectWild/Maps/L_Directions -game -windowed -unattended -nosound -UseFixedTimeStep -fps=60 -CaptureOrbit '-ExecCmds=Automation RunTests ProjectWild.Sprites.Orbit' '-TestExit=Automation Test Queue Empty'
+```
+
+Le test contrôle les huit vues sur les deux acteurs, le franchissement de la limite angulaire avec une marge de 3°, le passage à 0°, la conservation de la phase de lecture et la vue en surplomb. Il place ensuite le joueur aux huit repères autour de la cible. Vérifier `Test Completed. Result={Success}` dans le journal. L’option `-CaptureOrbit` produit huit captures dans `Saved/Screenshots/WindowsEditor`.
+
+Le matériau masqué sans éclairage conserve les couleurs du sprite. L’ombre de contact est une image translucide horizontale prévue pour le sol plat du test. La caméra utilisée est celle du premier joueur local. Le comportement en pente et l’éclairage dynamique restent à étudier.
+
+## Essais complémentaires
 
 - Tour complet autour d’une créature immobile, puis rotation de la créature seule. Vérifier les huit vues, la transition 359°/0° et les frontières de secteur.
 - Déplacement simultané, recul et pas latéraux. Contrôler que la direction du mouvement ne remplace pas l’orientation réelle et que la marche reste continue.

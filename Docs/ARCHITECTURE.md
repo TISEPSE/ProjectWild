@@ -4,7 +4,9 @@
 
 ## État observé
 
-Les cibles Game et Editor utilisent le module Runtime `ProjectWild`, qui dépend de Core, CoreUObject, Engine, InputCore et EnhancedInput. Le point d’entrée reste dans `Source/ProjectWild/ProjectWild.cpp`.
+Les cibles Game et Editor utilisent le module Runtime `ProjectWild`, qui dépend de Core, CoreUObject, Engine, InputCore, EnhancedInput et Paper2D. Le point d’entrée reste dans `Source/ProjectWild/ProjectWild.cpp`.
+
+Sur `L_Directions`, le [composant directionnel](DIRECTIONAL_SPRITES.md) met à jour le Flipbook après le calcul de la caméra. Le corps et sa capsule restent indépendants de la rotation du plan visuel. Le mouvement de démonstration est propre à l’acteur de test.
 
 La carte de démarrage `L_Movement` mesure 60 × 40 m. Le mode `AWildGameMode` utilise le contrôleur standard d’Unreal et fait apparaître `AWildCharacter` au PlayerStart. La capsule gère les collisions. Le composant CharacterMovement gère accélération, freinage, sol et saut. La caméra suit la rotation du contrôleur.
 

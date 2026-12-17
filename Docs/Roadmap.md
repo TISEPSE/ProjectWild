@@ -20,6 +20,7 @@
 | 12. Profil graphique | Profil initial appliqué. Réglages vérifiés sans rendu en mode jeu, dont le passage des ombres de Moyen à Épique. |
 | 13. Premier parcours | Joueur FPS et carte L_Movement compilés et chargés. Test en mode jeu avec entrées simulées réussi. |
 | 14. Accroupissement | Ajout des commandes clavier et manette. Transition de caméra, vitesse et dégagement sous plafond testés en simulation. |
+| 15. Sprites | Carte L_Directions séparée, huit vues au repos et en marche. Test de rotation réussi en mode jeu. |
 
 ## Priorité du premier prototype
 
@@ -35,13 +36,13 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 ## Phases du projet
 
-Les étapes 1 à 12 concernent les fondations. La phase 2 a commencé à l’étape 13. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
+Les étapes 1 à 12 concernent les fondations. La phase 2 a commencé à l’étape 13 et la phase 3 à l’étape 15. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
 
 | Phase | État | Prochain résultat attendu |
 | --- | --- | --- |
 | 1. Fondations | En place | Poursuivre le suivi des messages de démarrage de l’éditeur. |
 | 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
-| 3. Sprites | À venir | Tourner autour d’une créature et vérifier les huit vues et la continuité des animations. |
+| 3. Sprites | En cours | Évaluer les transitions en jouant, puis vérifier pentes, éclairage et lisibilité à distance. |
 | 4. Direction artistique | À venir | Évaluer une première forêt, l’intégration des sprites et les temps par image. |
 | 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |

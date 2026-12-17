@@ -1,0 +1,28 @@
+# Vision de ProjectWild
+
+[Accueil](../README.md) · [Suivi du prototype](Roadmap.md)
+
+## Jeu et direction artistique
+
+ProjectWild est un FPS fantastique en monde ouvert. Les décors sont en 3D stylisée. Les créatures, les animaux et les PNJ sont représentés en pixel art avec huit directions de vue.
+
+Le premier prototype doit rester petit pour permettre de mesurer la fluidité sur le PC cible avant d’étendre le monde.
+
+## Cadre technique
+
+| Élément | Choix retenu |
+| --- | --- |
+| Plateforme | PC Windows 64 bits |
+| Processeur | AMD Ryzen 5 3600 |
+| Carte graphique | NVIDIA GeForce GTX 1660 SUPER |
+| Mémoire | 16 Go |
+| Moteur | Unreal Engine 5.8.4 |
+| Développement | C++ et Blueprints |
+
+Paper2D, Enhanced Input, World Partition et PCG sont prévus. Leur intégration au prototype reste à vérifier.
+
+## Décisions ouvertes
+
+La cible de 60 images par seconde en 1080p reste une proposition. Aucune mesure de performance en jeu n’a encore été réalisée.
+
+Tout choix majeur de gameplay ou de direction artistique demande un accord préalable. Le développement avance par étapes validées séparément, avec du code sans commentaires et une documentation tenue à jour.

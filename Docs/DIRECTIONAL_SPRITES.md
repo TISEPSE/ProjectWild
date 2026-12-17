@@ -39,6 +39,12 @@ Le test contrôle les huit vues sur les deux acteurs, le franchissement de la li
 
 Le matériau masqué sans éclairage conserve les couleurs du sprite. L’ombre de contact est une image translucide horizontale prévue pour le sol plat du test. La caméra utilisée est celle du premier joueur local. Le comportement en pente et l’éclairage dynamique restent à étudier.
 
+## Marche de trois quarts — correction différée
+
+Sur L_Directions, Baptiste observe que le mannequin avance mais que le mouvement des pieds donne parfois l’impression d’une marche arrière lorsqu’il est vu de trois quarts. La cause reste à identifier. Le test Orbit vérifie la sélection des vues et la continuité du cycle, sans contrôler visuellement les appuis.
+
+Pour reproduire, observer le marcheur depuis un point fixe dans les deux sens de son trajet, hors demi-tour. Comparer les quatre vues de trois quarts au profil. Suivre un pied image par image pendant l’appui et vérifier qu’il reste proche du même point au sol pendant que le corps avance.
+
 ## Essais complémentaires
 
 - Tour complet autour d’une créature immobile, puis rotation de la créature seule. Vérifier les huit vues, la transition 359°/0° et les frontières de secteur.

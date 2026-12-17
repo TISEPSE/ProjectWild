@@ -2,6 +2,8 @@
 
 ProjectWild est un FPS fantastique en monde ouvert pour PC. Le premier objectif est un petit prototype fluide associant des décors 3D stylisés à des personnages et créatures en pixel art.
 
+Le prototype vise **120 FPS minimum en 1080p** sur le PC cible. Les performances restent à mesurer.
+
 Consulter la [vision du jeu](Docs/Vision.md) et le [suivi du prototype](Docs/Roadmap.md).
 
 ## Préparer le poste Windows

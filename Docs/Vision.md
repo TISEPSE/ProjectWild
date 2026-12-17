@@ -21,8 +21,10 @@ Le premier prototype doit rester petit pour permettre de mesurer la fluidité su
 
 Paper2D, Enhanced Input, World Partition et PCG sont prévus. Leur intégration au prototype reste à vérifier.
 
-## Décisions ouvertes
+## Objectif de performance
 
-La cible de 60 images par seconde en 1080p reste une proposition. Aucune mesure de performance en jeu n’a encore été réalisée.
+Le prototype vise **120 FPS minimum en 1080p** (1920 × 1080) sur le PC cible, soit environ 8,33 ms par image. Aucune mesure de performance en jeu n’a encore été réalisée.
+
+## Méthode de travail
 
 Tout choix majeur de gameplay ou de direction artistique demande un accord préalable. Le développement avance par étapes validées séparément, avec du code sans commentaires et une documentation tenue à jour.

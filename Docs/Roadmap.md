@@ -16,6 +16,7 @@
 
 ## Vérifications restantes
 
+- [ ] Mesurer les temps par image sur le PC cible pour vérifier l’objectif de **120 FPS minimum en 1080p**.
 - [ ] Confirmer visuellement que la carte Entry s’affiche et que l’éditeur répond.
 - [ ] Identifier le test à l’origine des 20 messages et évaluer son impact.
 - [ ] Vérifier le suivi LFS sur une première ressource Unreal réelle.
@@ -23,7 +24,7 @@
 ## Suite proposée, à valider étape par étape
 
 1. Relever les fonctionnalités et plugins déjà actifs dans le projet.
-2. Définir le périmètre de la première scène jouable et les critères de fluidité.
+2. Définir le périmètre de la première scène jouable et le protocole de mesure des performances.
 3. Tester le déplacement et la caméra à la première personne dans une petite scène.
 4. Vérifier la lisibilité d’un sprite à huit directions dans le décor 3D.
 5. Mesurer les performances sur le PC cible avant d’étendre la scène.

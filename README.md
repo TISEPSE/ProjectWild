@@ -4,7 +4,7 @@ ProjectWild est un FPS fantastique en monde ouvert pour PC. Le joueur doit survi
 
 Le premier prototype se limite à une petite zone pour évaluer la physique, le plaisir de se déplacer, le rendu et la fluidité avec les deux modes de contrôle.
 
-Le prototype vise **120 FPS minimum en 1080p** sur le PC cible. Les performances restent à mesurer.
+Le prototype vise **120 FPS minimum en 1080p** sur le PC cible. Le premier relevé court ne suffit pas à valider ce minimum.
 
 ## Documentation
 
@@ -32,7 +32,26 @@ Après une compilation réussie, lancer l’éditeur.
 & "$engine\Binaries\Win64\UnrealEditor.exe" $project
 ```
 
-La carte de démarrage est `/Engine/Maps/Entry`. Elle sert à vérifier l’ouverture de l’éditeur. Le journal se trouve dans `Saved/Logs/ProjectWild.log`.
+## Essayer le parcours
+
+La carte de démarrage est `/Game/ProjectWild/Maps/L_Movement`. Cliquer sur **Jouer** dans l’éditeur, puis dans la vue pour capturer la souris. Échap arrête la session dans l’éditeur. Le journal se trouve dans `Saved/Logs/ProjectWild.log`.
+
+| Action | Clavier et souris | Manette |
+| --- | --- | --- |
+| Se déplacer | ZQSD ou WASD | Stick gauche |
+| Regarder | Souris | Stick droit |
+| Sprinter | Maintenir Maj gauche | Maintenir le clic du stick gauche |
+| Sauter | Espace | Bouton inférieur de la face avant (A sur Xbox, croix sur PlayStation) |
+
+Slalomer entre les plots orange, franchir le portique, puis monter la rampe et redescendre par les marches. À droite du départ, quatre obstacles de hauteur croissante permettent de comparer les franchissements. Les formes et les couleurs servent de repères de test.
+
+Pour tester hors de l’interface de l’éditeur, lancer depuis la même console PowerShell après compilation.
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor.exe" $project -game -windowed -ResX=1920 -ResY=1080
+```
+
+Le [test automatisé](Docs/ARCHITECTURE.md) utilise des entrées simulées. Les sensations sont à vérifier au clavier-souris et avec une manette physique reconnue par Unreal.
 
 ## Versionnement
 

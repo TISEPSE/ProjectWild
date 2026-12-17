@@ -12,7 +12,7 @@
 | Déplacement | Compromis entre dynamique et arcade, avec des changements de direction rapides et une légère inertie. |
 | Commandes | Jeu entièrement jouable au clavier-souris et à la manette. Prévoir les deux dès le prototype. |
 | Priorité | Tester la physique, les déplacements, les graphismes, la fluidité et le plaisir de jeu dans une petite zone avant toute extension. |
-| Performance | **120 FPS minimum en 1080p**. Cette validation remplace la mention de 60 images par seconde du document initial. Aucun résultat mesuré. |
+| Performance | **120 FPS minimum en 1080p**. Cette validation remplace la mention de 60 images par seconde du document initial. Voir les [mesures](PERFORMANCE.md). |
 | Technique | UE 5.8.4, C++ et Blueprints, un module au départ. Paper2D et Enhanced Input prévus pour le prototype. World Partition et PCG pour l’extension. |
 | Travail | Français, code sans commentaires, Git et Git LFS locaux. Gérer directement la documentation, les vérifications et les commits locaux associés. Obtenir l’accord de Baptiste avant de modifier le jeu. |
 
@@ -20,9 +20,13 @@
 
 Conserver une direction artistique commune sur tous les PC. Démarrer avec un [profil léger](PERFORMANCE.md) et préserver les paliers de qualité supérieurs pour les machines puissantes. Le rendu des sprites et du décor devra être évalué à chaque palier.
 
+## Essai du contrôleur au 17 décembre 2026
+
+Le développement du joueur et de sa carte de test a été autorisé. Les [valeurs de départ](GAME_DESIGN.md), l’affectation des boutons et les formes simples du parcours sont provisoires. Les commandes et la caméra doivent être évaluées en jeu.
+
 ## À soumettre avant mise en œuvre
 
-- Valeurs de déplacement, caméra, affectation des commandes et éventuel coût du sprint.
+- Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.
 - Dangers de la traversée, mécaniques de survie et conséquences d’un échec.
 
 - Protocole de mesure, choix du brouillard dans la scène et éventuelles options graphiques supplémentaires.

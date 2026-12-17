@@ -4,15 +4,25 @@
 
 ## État observé
 
-Le descripteur `ProjectWild.uproject` déclare un module Runtime, `ProjectWild`. Les cibles Game et Editor utilisent ce module. Son fichier `Build.cs` dépend de Core, CoreUObject et Engine. Le point d’entrée est dans `Source/ProjectWild/ProjectWild.cpp`. Aucun contrôleur de jeu ni niveau personnalisé n’est encore présent.
+Les cibles Game et Editor utilisent le module Runtime `ProjectWild`, qui dépend de Core, CoreUObject, Engine, InputCore et EnhancedInput. Le point d’entrée reste dans `Source/ProjectWild/ProjectWild.cpp`.
 
-Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le registre de World Partition s’initialise au lancement. La carte moteur Entry ne valide ni le streaming d’un monde ni les commandes du joueur.
+La carte de démarrage `L_Movement` mesure 60 × 40 m. Le mode `AWildGameMode` utilise le contrôleur standard d’Unreal et fait apparaître `AWildCharacter` au PlayerStart. La capsule gère les collisions. Le composant CharacterMovement gère accélération, freinage, sol et saut. La caméra suit la rotation du contrôleur.
 
-## Commandes à prévoir avec Enhanced Input
+Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le registre de World Partition s’initialise au lancement. Le parcours ne fait pas appel au streaming du monde.
 
-Partager les actions de jeu entre clavier-souris et manette. Pour le déplacement, conserver la progressivité du stick et limiter la longueur du vecteur pour éviter un gain de vitesse en diagonale. Pour la caméra, distinguer le déplacement relatif de la souris de la vitesse de rotation commandée au stick. Prévoir des sensibilités indépendantes et tester les zones mortes pour éviter la dérive au repos.
+## Commandes Enhanced Input
 
-Vérifier sur chaque périphérique que toutes les actions sont accessibles. Tester les diagonales, les petites corrections, les demi-tours et la stabilité de la rotation à différentes fréquences d’affichage. Ces contrôles restent à implémenter.
+`AWildCharacter` crée son contexte et ses cinq actions en mémoire. Le déplacement, le sprint et le saut sont communs aux deux périphériques. La souris fournit un déplacement relatif et le stick droit une vitesse angulaire intégrée sur le temps de l’image. Les sticks utilisent une zone morte radiale. Le déplacement est limité à une norme de 1 et projeté selon le lacet. Le contexte est retiré quand le joueur quitte le personnage.
+
+## Test automatisé
+
+Depuis la racine du dépôt avec les variables du [README](../README.md), après compilation de ProjectWildEditor.
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project -game -nullrhi -unattended -nosound -UseFixedTimeStep -fps=60 '-ExecCmds=Automation RunTests ProjectWild.Player.Movement' '-TestExit=Automation Test Queue Empty'
+```
+
+Vérifier la ligne `Test Completed. Result={Success}` pour `ProjectWild.Player.Movement`. Le test injecte des événements dans le contrôleur, déplace le joueur et le repositionne pour isoler la montée et la collision. Le pas fixe sert à reproduire le test et ne mesure pas les performances.
 
 ## Organisation progressive
 

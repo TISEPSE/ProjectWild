@@ -21,11 +21,11 @@ Le déplacement doit rester plaisant sur la durée, à mi-chemin entre dynamisme
 | Moteur | Unreal Engine 5.8.4 |
 | Développement | C++ et Blueprints |
 
-Paper2D, Enhanced Input et PCG sont chargés. Le registre de World Partition est initialisé. Les tests en jeu restent à réaliser. Voir l’[architecture](ARCHITECTURE.md) et la [conception du jeu](GAME_DESIGN.md).
+Enhanced Input a été testé en jeu avec des entrées simulées. Paper2D et PCG sont chargés. Le registre de World Partition est initialisé. Voir l’[architecture](ARCHITECTURE.md) et la [conception du jeu](GAME_DESIGN.md).
 
 ## Objectif de performance
 
-Le prototype vise **120 FPS minimum en 1080p** (1920 × 1080) sur le PC cible, soit environ 8,33 ms par image. Aucune mesure de performance en jeu n’a encore été réalisée.
+Le prototype vise **120 FPS minimum en 1080p** (1920 × 1080) sur le PC cible, soit environ 8,33 ms par image. Un [premier relevé sur le parcours](PERFORMANCE.md) est disponible. La cible reste à valider sur la durée.
 
 ## Méthode de travail
 

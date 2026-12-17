@@ -12,7 +12,7 @@ Le joueur part d’un point A et cherche à atteindre vivant un point B très é
 
 Le déplacement doit être amusant en lui-même. Entre dynamisme et arcade, on recherche un démarrage franc, des changements de direction rapides et une légère inertie qui laisse au joueur le contrôle de ses arrêts. Les valeurs devront être réglées en jouant.
 
-Parcours court proposé, à répéter au clavier-souris puis à la manette avant d’agrandir la carte.
+Le parcours court [L_Movement](../README.md) est disponible. Le répéter au clavier-souris puis à la manette avant d’agrandir la carte.
 
 | Épreuve | Ce qu’on cherche à vérifier |
 | --- | --- |
@@ -36,9 +36,9 @@ Le parcours suivant reste à valider avant développement.
 
 ## Commandes
 
-Chaque action doit être accessible au clavier-souris et à la manette. Les futurs menus doivent aussi pouvoir se parcourir entièrement à la manette. Proposition de départ à tester avec Enhanced Input — déplacements ZQSD ou WASD et visée à la souris, déplacement au stick gauche et caméra au stick droit.
+Chaque action doit être accessible au clavier-souris et à la manette. Les futurs menus doivent aussi pouvoir se parcourir entièrement à la manette. Les [commandes du prototype](../README.md) utilisent Enhanced Input.
 
-Les touches et boutons définitifs, les vitesses, le saut, le sprint, l’endurance, l’accroupissement, les interactions et le champ de vision restent à préciser. Les mouvements de caméra additionnels devront rester discrets et configurables.
+Réglages d’essai du personnage — marche à 4,5 m/s, sprint maintenu à 7,5 m/s, saut d’environ un mètre en théorie, caméra à 1,70 m du bas de la capsule et champ de vision de 95°. Le sprint n’a pas de coût pour ce test. Les réglages définitifs, l’endurance, l’accroupissement et les interactions restent à préciser. Les mouvements de caméra additionnels devront rester discrets et configurables.
 
 ## Combat et progression envisagés
 

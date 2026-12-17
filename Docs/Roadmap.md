@@ -18,6 +18,7 @@
 | 10. Continuité du projet | Consignes et documents permanents rédigés. Voir le [journal](DEVELOPMENT_LOG.md). |
 | 11. Versionnement | Documentation permanente intégrée au suivi Git et règles de validation actualisées. |
 | 12. Profil graphique | Profil initial appliqué. Réglages vérifiés sans rendu en mode jeu, dont le passage des ombres de Moyen à Épique. |
+| 13. Premier parcours | Joueur FPS et carte L_Movement compilés et chargés. Test en mode jeu avec entrées simulées réussi. |
 
 ## Priorité du premier prototype
 
@@ -25,19 +26,20 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 ## Vérifications restantes
 
-- [ ] Mesurer les temps par image sur le PC cible pour vérifier l’objectif de **120 FPS minimum en 1080p**.
-- [ ] Confirmer visuellement que la carte Entry s’affiche et que l’éditeur répond.
+- [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
+- [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
+- [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.
 - [ ] Identifier le test à l’origine des 20 messages et évaluer son impact.
-- [ ] Vérifier le suivi LFS sur une première ressource Unreal réelle.
+- [x] Vérifier le suivi LFS de la carte et des neuf instances de matériau.
 
 ## Phases du projet
 
-Les étapes ci-dessus appartiennent à la phase 1. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
+Les étapes 1 à 12 concernent les fondations. La phase 2 a commencé à l’étape 13. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
 
 | Phase | État | Prochain résultat attendu |
 | --- | --- | --- |
-| 1. Fondations | En cours | Traiter les vérifications de démarrage et préparer les dossiers utiles. |
-| 2. Contrôleur FPS | À venir | Tester le compromis dynamique et arcade, la physique, les graphismes et la fluidité sur une petite carte avec les deux modes de contrôle. |
+| 1. Fondations | En place | Poursuivre le suivi des messages de démarrage de l’éditeur. |
+| 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
 | 3. Sprites | À venir | Tourner autour d’une créature et vérifier les huit vues et la continuité des animations. |
 | 4. Direction artistique | À venir | Évaluer une première forêt, l’intégration des sprites et les temps par image. |
 | 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |

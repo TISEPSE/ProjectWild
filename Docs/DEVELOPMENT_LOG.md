@@ -2,6 +2,18 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 17 décembre 2026 — Premier parcours jouable
+
+Création de `AWildGameMode`, de `AWildCharacter` et du test `ProjectWild.Player.Movement`. Carte `L_Movement` et neuf instances de matériau créées dans Unreal à partir des formes et du matériau BasicShapes du moteur. Git LFS reconnaît les dix fichiers. Le parcours est un décor d’essai.
+
+La compilation finale de ProjectWildEditor Win64 Development a réussi avec deux actions parallèles. Les avertissements d’outillage MSVC et Visual Studio restent présents. Le premier essai sans rendu a validé le déplacement de base. Le test étendu a détecté une double réduction de la sensibilité de la souris. Après correction dans DefaultInput.ini, une impulsion horizontale de 50 unités produit les 5° attendus.
+
+Le test en mode jeu avec rendu a réussi en 1080p à pas fixe puis en temps réel. Entrées simulées vérifiées pour les déplacements, la diagonale, le freinage, le changement de direction, le stick à amplitude partielle, la rotation horizontale, le sprint et les sauts. La montée de la rampe et la collision avec le mur ont réussi. Capture de départ contrôlée et [premier relevé de performances](PERFORMANCE.md) enregistré.
+
+Les sensations, la précision verticale et le confort au clavier-souris et à la manette physique restent à évaluer. Aucun test de version Windows empaquetée.
+
+À la réouverture de l’éditeur, le contrôle de L_Movement indique zéro erreur et zéro avertissement. Les 20 messages génériques de démarrage déjà présents sur Entry persistent. Unreal a régénéré le jeton Android, retiré avant le commit.
+
 ## 17 décembre 2026 — Traversée et commandes
 
 Baptiste a précisé le but du jeu, survivre à un voyage de plusieurs heures entre deux points très éloignés. La première zone restera petite pour évaluer le déplacement entre dynamique et arcade, la physique, le rendu et le plaisir de jeu avec les deux modes de contrôle. Mise à jour documentaire uniquement. Aucun contrôleur ni parcours implémenté ou testé.

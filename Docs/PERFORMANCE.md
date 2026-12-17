@@ -4,7 +4,28 @@
 
 ## Cible validée
 
-**120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM. Aucune mesure en jeu disponible.
+**120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
+
+## Premier relevé du 17 décembre 2026
+
+Carte `L_Movement`, profil initial, mode jeu d’UnrealEditor-Cmd en Development, fenêtre de 1920 × 1080, échelle de rendu 100 %, VSync désactivée. Le test automatisé a déclenché le profileur CSV pendant ses actions après le chargement, sans pas fixe. Le parcours comprend deux repositionnements du personnage.
+
+| Mesure | Valeur |
+| --- | --- |
+| Durée et nombre d’images | 6,03 s et 1 409 images |
+| Moyenne | 4,28 ms par image, soit 233,7 FPS |
+| 99e centile du temps par image | 5,53 ms |
+| Temps maximal | 10,37 ms sur la première image |
+| Images au-delà de 8,33 ms | 1 sur 1 409 |
+| Temps moyens du fil de jeu, du fil de rendu et du GPU | 2,16 ms, 4,26 ms et 4,04 ms |
+
+Le minimum demandé reste à démontrer. L’échantillon est court et la scène utilise des formes simples sans créature. Il faudra répéter le trajet plus longtemps, puis sur une version Windows autonome et avec du contenu représentatif.
+
+Source locale ignorée par Git — `Saved/Profiling/CSV/Profile(20261217_212119).csv`. Pour reproduire le relevé après compilation, utiliser les variables du [README](../README.md).
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project -game -windowed -ResX=1920 -ResY=1080 -NoVSync -ProfileCourse -unattended -nosound '-ExecCmds=r.ScreenPercentage,Automation RunTests ProjectWild.Player.Movement' '-TestExit=Automation Test Queue Empty'
+```
 
 ## État initial de l’éditeur avant configuration
 

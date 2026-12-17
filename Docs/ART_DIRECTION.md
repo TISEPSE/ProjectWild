@@ -16,6 +16,14 @@ Les paysages, la végétation, les bâtiments et les objets du décor sont en 3D
 
 Comparer les matériaux sur une même scène, avec un cadrage identique. Examiner les contours en mouvement avant de retenir un anticrénelage ou un post-traitement.
 
+## Piste d’ambiance — le chemin vers le moulin
+
+L’image partagée par Baptiste le 17 décembre 2026 est une référence exploratoire. Dans cette scène, deux grands arbres encadrent une ouverture lumineuse. Le chemin de terre serpente entre des ruines et mène à un village dominé par un moulin. Les bords du sentier sont riches en fougères, herbes et pierres, tandis que le centre reste dégagé. Les verts profonds du sous-bois contrastent avec la lumière dorée sur le chemin.
+
+Pour la traversée de ProjectWild, essayer un repère visible de loin qui disparaît derrière le relief puis réapparaît au détour du chemin. Observer si le joueur retrouve naturellement sa direction. Sur une courte portion, comparer la lisibilité d’un sprite en plein soleil et à l’ombre des arbres. Garder des pixels nets et vérifier l’ombre au sol pendant la marche.
+
+La forêt, le moulin, les gobelins et l’arme en bois et laiton illustrent cette ambiance. Leur présence dans le jeu, le rendu des mains et le niveau de détail restent ouverts.
+
 ## Pistes à valider
 
 Explorer des formes low poly lisibles, des textures stylisées, des ombres douces et une végétation légèrement animée. Comparer le gain d’ambiance et le coût du brouillard, du vent, des particules et des variations de lumière. Les sons localisés et les pas selon la surface peuvent renforcer l’immersion.

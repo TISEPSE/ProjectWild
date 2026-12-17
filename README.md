@@ -4,7 +4,11 @@ ProjectWild est un FPS fantastique en monde ouvert pour PC. Le premier objectif 
 
 Le prototype vise **120 FPS minimum en 1080p** sur le PC cible. Les performances restent à mesurer.
 
-Consulter la [vision du jeu](Docs/Vision.md) et le [suivi du prototype](Docs/Roadmap.md).
+## Documentation
+
+- Pour reprendre le projet, lire les [consignes](AGENTS.md), les [décisions](Docs/DECISIONS.md), le [suivi du prototype](Docs/Roadmap.md) et le [journal de développement](Docs/DEVELOPMENT_LOG.md).
+- Pour comprendre le jeu, consulter la [synthèse](Docs/Vision.md), la [conception du jeu](Docs/GAME_DESIGN.md) et la [direction artistique](Docs/ART_DIRECTION.md).
+- Pour préparer une fonctionnalité, consulter l’[architecture](Docs/ARCHITECTURE.md), les [sprites directionnels](Docs/DIRECTIONAL_SPRITES.md) et les [performances](Docs/PERFORMANCE.md).
 
 ## Préparer le poste Windows
 

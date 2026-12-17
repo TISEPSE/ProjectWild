@@ -19,7 +19,7 @@ Le premier prototype doit rester petit pour permettre de mesurer la fluidité su
 | Moteur | Unreal Engine 5.8.4 |
 | Développement | C++ et Blueprints |
 
-Paper2D, Enhanced Input, World Partition et PCG sont prévus. Leur intégration au prototype reste à vérifier.
+Paper2D, Enhanced Input et PCG sont chargés. Le registre de World Partition est initialisé. Les tests en jeu restent à réaliser. Voir l’[architecture](ARCHITECTURE.md) et la [conception du jeu](GAME_DESIGN.md).
 
 ## Objectif de performance
 
@@ -27,4 +27,4 @@ Le prototype vise **120 FPS minimum en 1080p** (1920 × 1080) sur le PC cible, s
 
 ## Méthode de travail
 
-Tout choix majeur de gameplay ou de direction artistique demande un accord préalable. Le développement avance par étapes validées séparément, avec du code sans commentaires et une documentation tenue à jour.
+Le développement avance par étapes, avec du code sans commentaires et une documentation tenue à jour. Baptiste valide les modifications du jeu avant leur mise en œuvre. Les tâches courantes de suivi sont réalisées directement.

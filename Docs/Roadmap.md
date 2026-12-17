@@ -13,6 +13,10 @@
 | 5. Dépôt | Branche main créée. Exclusions et attributs LFS vérifiés sur des chemins de test. |
 | 6. Premier commit | Commit local `476d21f` de 10 fichiers, après retrait du jeton Android. |
 | 7. Documentation | Guide de démarrage, vision et suivi du prototype rédigés. |
+| 8. Versionnement des documents | Commit local `e9de104`. |
+| 9. Cible et audit | Cible actualisée dans `0639930`. Plugins et réglages examinés dans le journal de lancement. |
+| 10. Continuité du projet | Consignes et documents permanents rédigés. Voir le [journal](DEVELOPMENT_LOG.md). |
+| 11. Versionnement | Documentation permanente intégrée au suivi Git et règles de validation actualisées. |
 
 ## Vérifications restantes
 
@@ -21,10 +25,17 @@
 - [ ] Identifier le test à l’origine des 20 messages et évaluer son impact.
 - [ ] Vérifier le suivi LFS sur une première ressource Unreal réelle.
 
-## Suite proposée, à valider étape par étape
+## Phases du projet
 
-1. Relever les fonctionnalités et plugins déjà actifs dans le projet.
-2. Définir le périmètre de la première scène jouable et le protocole de mesure des performances.
-3. Tester le déplacement et la caméra à la première personne dans une petite scène.
-4. Vérifier la lisibilité d’un sprite à huit directions dans le décor 3D.
-5. Mesurer les performances sur le PC cible avant d’étendre la scène.
+Les étapes ci-dessus appartiennent à la phase 1. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
+
+| Phase | État | Prochain résultat attendu |
+| --- | --- | --- |
+| 1. Fondations | En cours | Traiter les vérifications de démarrage, valider le profil graphique et préparer les dossiers utiles. |
+| 2. Contrôleur FPS | À venir | Vérifier caméra, déplacements et collisions sur une petite carte de test. |
+| 3. Sprites | À venir | Tourner autour d’une créature et vérifier les huit vues et la continuité des animations. |
+| 4. Direction artistique | À venir | Évaluer une première forêt, l’intégration des sprites et les temps par image. |
+| 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
+| 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
+| 7. Monde ouvert | Ultérieure | Évaluer le chargement par zones, PCG, HLOD et les nouveaux environnements. |
+| 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

@@ -35,7 +35,7 @@ footer{padding-top:16px;font-size:.83rem}
 @media(max-width:680px){figcaption{grid-template-columns:1fr}nav button{padding:.44rem .75rem}.bar{display:none}td,th{white-space:nowrap}small{font-size:.68rem}}
 </style>
 <main>
-<header><small>ProjectWild  /  L_Amberwood</small><small>18 décembre 2026 · UE 5.8.4</small></header>
+<header><small>ProjectWild  /  L_Amberwood</small><small>18–19 décembre 2026 · UE 5.8.4</small></header>
 <h1>Le sentier du moulin</h1>
 <nav id="views" aria-label="Point de vue"></nav>
 <figure>
@@ -45,10 +45,10 @@ footer{padding-top:16px;font-size:.83rem}
 <div class="controls"><button id="prev" aria-label="Vue précédente">←</button><span id="index"></span><button id="next" aria-label="Vue suivante">→</button></div>
 </figcaption>
 </figure>
-<footer><span>Captures de jeu · 1 280 × 720 · pas fixe de 45 Hz</span><span>Flèches gauche et droite pour naviguer</span></footer>
+<footer><span id="source"></span><span>Flèches gauche et droite pour naviguer</span></footer>
 <section>
 <h2>Fluidité sur le trajet</h2>
-<p>Mesures séparées des captures, en 1 920 × 1 080 à 100 % dans UnrealEditor-Cmd. Les entrées sont simulées. La cible de 120 FPS laisse 8,33 ms par image. Une seule image au-delà de cette durée suffit à dépasser le budget.</p>
+<p>Windows Development le 19 décembre et UnrealEditor-Cmd le 18 décembre. Mesures séparées des captures, en 1 920 × 1 080 à 100 %, entrées simulées. À 120 FPS, chaque image dispose de 8,33 ms.</p>
 <nav id="modes" aria-label="Série mesurée"></nav>
 <div class="scroll"><table>
 <thead><tr><th>Aller-retour</th><th>FPS moyens</th><th>99ᵉ centile</th><th>Pic</th><th>Hors budget</th></tr></thead>
@@ -59,6 +59,11 @@ footer{padding-top:16px;font-size:.83rem}
 </main>
 <script>
 const views = [
+  [
+    "Arche Windows",
+    "WindowsArche",
+    "Premier parcours autonome en 1080p. Lierre, pollen et végétation au passage de l’arche. La vue Arche dans l’éditeur est prise au sprint, avec un cadrage différent."
+  ],
   [
     "Départ",
     "Depart",
@@ -111,6 +116,238 @@ const views = [
   ]
 ]
 const runs = [
+  {
+    "total": {
+      "frames": 28428,
+      "seconds": 160.191,
+      "fps": 177.46,
+      "gpu_ms": 5.384,
+      "p99_ms": 6.4176,
+      "max_ms": 21.3548,
+      "over_budget": 10,
+      "over_16_67": 1,
+      "physical_mb_start_peak_end": [
+        1015.6,
+        1021.3,
+        975.1
+      ],
+      "gpu_local_mb_peak": 487.1
+    },
+    "laps": [
+      {
+        "frames": 4740,
+        "seconds": 26.66,
+        "fps": 177.8,
+        "gpu_ms": 5.373,
+        "p99_ms": 6.5715,
+        "max_ms": 10.1477,
+        "over_budget": 6,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1015.6,
+          1021.3,
+          974.2
+        ],
+        "gpu_local_mb_peak": 486.8
+      },
+      {
+        "frames": 4724,
+        "seconds": 26.699,
+        "fps": 176.93,
+        "gpu_ms": 5.4,
+        "p99_ms": 6.5829,
+        "max_ms": 21.3548,
+        "over_budget": 1,
+        "over_16_67": 1,
+        "physical_mb_start_peak_end": [
+          974.2,
+          976.2,
+          970.8
+        ],
+        "gpu_local_mb_peak": 487.1
+      },
+      {
+        "frames": 4732,
+        "seconds": 26.703,
+        "fps": 177.21,
+        "gpu_ms": 5.39,
+        "p99_ms": 6.4689,
+        "max_ms": 9.1838,
+        "over_budget": 2,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          970.8,
+          974.2,
+          974.1
+        ],
+        "gpu_local_mb_peak": 487.1
+      },
+      {
+        "frames": 4747,
+        "seconds": 26.712,
+        "fps": 177.71,
+        "gpu_ms": 5.376,
+        "p99_ms": 6.3043,
+        "max_ms": 7.9895,
+        "over_budget": 0,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          974.1,
+          975.9,
+          975.8
+        ],
+        "gpu_local_mb_peak": 487.1
+      },
+      {
+        "frames": 4737,
+        "seconds": 26.707,
+        "fps": 177.37,
+        "gpu_ms": 5.386,
+        "p99_ms": 6.3377,
+        "max_ms": 10.1618,
+        "over_budget": 1,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          975.8,
+          976.4,
+          973.1
+        ],
+        "gpu_local_mb_peak": 487.1
+      },
+      {
+        "frames": 4748,
+        "seconds": 26.71,
+        "fps": 177.76,
+        "gpu_ms": 5.375,
+        "p99_ms": 6.2659,
+        "max_ms": 7.2341,
+        "over_budget": 0,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          973.1,
+          976.2,
+          975.1
+        ],
+        "gpu_local_mb_peak": 487.1
+      }
+    ]
+  },
+  {
+    "total": {
+      "frames": 28304,
+      "seconds": 160.204,
+      "fps": 176.67,
+      "gpu_ms": 5.408,
+      "p99_ms": 6.4009,
+      "max_ms": 14.9719,
+      "over_budget": 7,
+      "over_16_67": 0,
+      "physical_mb_start_peak_end": [
+        1098.7,
+        1104.7,
+        1073.1
+      ],
+      "gpu_local_mb_peak": 484.8
+    },
+    "laps": [
+      {
+        "frames": 4728,
+        "seconds": 26.664,
+        "fps": 177.32,
+        "gpu_ms": 5.39,
+        "p99_ms": 6.3813,
+        "max_ms": 8.6947,
+        "over_budget": 2,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1098.7,
+          1104.7,
+          1068.5
+        ],
+        "gpu_local_mb_peak": 484.6
+      },
+      {
+        "frames": 4719,
+        "seconds": 26.705,
+        "fps": 176.71,
+        "gpu_ms": 5.407,
+        "p99_ms": 6.531,
+        "max_ms": 14.9719,
+        "over_budget": 2,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1068.5,
+          1072.4,
+          1070.9
+        ],
+        "gpu_local_mb_peak": 484.8
+      },
+      {
+        "frames": 4726,
+        "seconds": 26.703,
+        "fps": 176.99,
+        "gpu_ms": 5.399,
+        "p99_ms": 6.3273,
+        "max_ms": 7.3761,
+        "over_budget": 0,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1070.9,
+          1071.8,
+          1070.6
+        ],
+        "gpu_local_mb_peak": 484.8
+      },
+      {
+        "frames": 4719,
+        "seconds": 26.712,
+        "fps": 176.66,
+        "gpu_ms": 5.408,
+        "p99_ms": 6.3325,
+        "max_ms": 8.8348,
+        "over_budget": 1,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1070.6,
+          1072.7,
+          1071.1
+        ],
+        "gpu_local_mb_peak": 484.8
+      },
+      {
+        "frames": 4707,
+        "seconds": 26.712,
+        "fps": 176.21,
+        "gpu_ms": 5.421,
+        "p99_ms": 6.4528,
+        "max_ms": 7.9905,
+        "over_budget": 0,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1071.1,
+          1072.6,
+          1071.7
+        ],
+        "gpu_local_mb_peak": 484.8
+      },
+      {
+        "frames": 4705,
+        "seconds": 26.709,
+        "fps": 176.16,
+        "gpu_ms": 5.424,
+        "p99_ms": 6.5062,
+        "max_ms": 10.8865,
+        "over_budget": 2,
+        "over_16_67": 0,
+        "physical_mb_start_peak_end": [
+          1071.7,
+          1073.6,
+          1073.1
+        ],
+        "gpu_local_mb_peak": 484.8
+      }
+    ]
+  },
   {
     "total": {
       "frames": 27637,
@@ -385,6 +622,7 @@ function show(i){
  el('frame').alt=name+' · '+desc
  el('place').textContent=name
  el('note').textContent=desc
+ el('source').textContent=file==='WindowsArche'?'Windows Development · 1 920 × 1 080 · 19 décembre':'UnrealEditor-Cmd · 1 280 × 720 · pas fixe de 45 Hz · 18 décembre'
  el('index').textContent=(current+1)+' / '+views.length
  active('views',current)
 }
@@ -409,10 +647,10 @@ function report(i){
   })
  })
  const t=run.total
- el('summary').textContent=format(t.seconds,1)+' s de mesure · '+format(t.frames)+' images · '+format(t.over_budget)+' hors budget · '+format(t.over_16_67)+' au-dessus de 16,67 ms.'
+ el('summary').textContent=format(t.seconds,1)+' s · '+format(t.frames)+' images · '+format(t.fps,1)+' FPS en moyenne · pic de '+format(t.max_ms,2)+' ms · '+format(t.over_budget)+' hors budget · '+format(t.over_16_67)+' au-dessus de 16,67 ms.'
 }
 buttons('views',views.map(v=>v[0]),show)
-buttons('modes',['Clavier simulé','Stick simulé','Contrôle clavier'],report)
+buttons('modes',['Windows · clavier','Windows · stick','Éditeur · clavier','Éditeur · stick','Éditeur · contrôle clavier'],report)
 el('prev').onclick=()=>show(current-1)
 el('next').onclick=()=>show(current+1)
 document.addEventListener('keydown',e=>{

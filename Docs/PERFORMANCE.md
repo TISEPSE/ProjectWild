@@ -179,6 +179,28 @@ py -3 Tools/AnalyzeForest.py 'Saved/Profiling/CSV/Profile(20261219_000644).csv' 
 
 Le champ `trace_collections` regroupe les phases du fil de jeu contenues dans `ConditionalCollectGarbage` et comportant une analyse des objets accessibles. Les temps sont inclusifs. Ne pas additionner le temps total et ses sous-phases. Le CSV de jeu et la trace ont des origines temporelles différentes. Utiliser des fichiers de la même session et vérifier la concordance des événements.
 
+## Amberwood en version Windows autonome le 19 décembre 2026
+
+Paquet Win64 Development `e00273c`, UE 5.8.4, PC cible, Direct3D 12. Fenêtre de 1 920 × 1 080 à 100 %, profil initial du projet, sans VSync ni son. [Protocole et commandes](ARCHITECTURE.md). Deux processus successifs, six allers-retours chacun, caméra automatisée. Mesure CSV pendant la marche, hors chargement initial et sans captures ni trace CPU. Les premiers passages sont compris dans le tableau. La [galerie](Amberwood.html) détaille les boucles.
+
+| Entrée simulée | Durée | Images | FPS moyens | 99ᵉ centile | Pic | Au-delà de 8,33 ms | Au-delà de 16,67 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clavier | 160,191 s | 28 428 | 177,46 | 6,42 ms | 21,35 ms | 10 | 1 |
+| Stick | 160,204 s | 28 304 | 176,67 | 6,40 ms | 14,97 ms | 7 | 0 |
+
+**Le minimum de 120 FPS n’est pas tenu.** Sur 56 732 images, 17 dépassent 1 000 / 120 ms. Après retrait du premier aller-retour, il reste quatre dépassements au clavier et cinq au stick. Le pic de chaque série se situe au deuxième aller. Le maximum clavier survient après 34,52 s vers X = 32,22 m, le maximum stick après 32,30 s vers X = 22,81 m. À un mètre près dans le même sens, les cinq autres passages de chaque série restent sous 6,41 ms à ces emplacements respectifs.
+
+- Dans les fenêtres de deux images de part et d’autre des marqueurs de nettoyage et de demi-tour, aucune image ne dépasse le budget. Quatre nettoyages observés au total. Les compteurs de chargement ne signalent aucune transition pendant les images échantillonnées, alors que le test confirme le changement des secteurs. Ces compteurs ne permettent pas d’écarter un coût de chargement entre deux relevés.
+- Sur la pire image au clavier, le compteur `RenderThreadIdle/Total` vaut 10,50 ms et `CsvProfiler/ProcessCSVStats` vaut 7,12 ms. Ces durées peuvent se chevaucher. Comparer les attentes et l’effet du profileur dans une trace indépendante avant d’attribuer les pics à une cause.
+- L’arrêt du troisième aller et la pointe de 597,61 ms vus dans l’éditeur ne se sont pas reproduits. Les tests physiques, le son et les longues sessions en conditions de jeu restent à vérifier. Le protocole définitif est ouvert dans Q-3.
+
+| Entrée simulée | Mémoire physique début / pic / fin (Mo) | Pic GPU local (Mo) | Temps GPU moyen |
+| --- | ---: | ---: | ---: |
+| Clavier | 1 015,6 / 1 021,3 / 975,1 | 487,1 | 5,38 ms |
+| Stick | 1 098,7 / 1 104,7 / 1 073,1 | 484,8 | 5,41 ms |
+
+Ces valeurs sont celles des compteurs CSV du processus. Les deux essais ne suffisent pas pour conclure sur la stabilité mémoire à long terme. Fichiers locaux dans `Saved/Packages/e00273c/Windows/ProjectWild/Saved/Profiling/CSV` avec les noms `Profile(20261219_002455).csv` et `Profile(20261219_002746).csv`, respectivement clavier et stick.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

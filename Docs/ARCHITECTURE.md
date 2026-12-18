@@ -119,6 +119,31 @@ Geometry Script reconstruit les chênes à partir de la même graine que la vall
 
 Lancer `FinishAmberwood.py` avec `-CheckTrees` dans une nouvelle session pour relire les maillages sauvegardés. La collision complexe utilise le niveau 0 à toutes les distances. La section du bois y est active et celle des feuilles inactive. Les niveaux 1 et 2 générés automatiquement ont les deux sections cochées après rechargement. Ils servent uniquement au rendu. Revoir ces options avant tout changement du niveau utilisé pour la collision.
 
+## Version Windows Development
+
+Depuis la racine du dépôt, définir `$engine` et `$project` comme dans le [guide](../README.md). Utiliser un nouveau dossier de sortie pour chaque version. Conserver le dossier Windows complet avec les données du jeu. L’option `-culture=en` vise le processus de cuisson pour éviter les échecs de tests internes en français. Elle ne modifie pas la langue par défaut du projet.
+
+```powershell
+$out = "$PWD\Saved\Packages\$(git rev-parse --short HEAD)"
+if (Test-Path -LiteralPath $out) { throw "Archive existante $out" }
+$maps = '/Game/ProjectWild/Maps/L_Movement+/Game/ProjectWild/Maps/L_Directions+/Game/ProjectWild/Maps/L_Amberwood'
+& "$engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -noP4 -unattended -utf8output -platform=Win64 -clientconfig=Development -build -cook -stage -pak -iostore -archive "-archivedirectory=$out" "-map=$maps" '-UbtArgs=-MaxParallelActions=2' '-AdditionalCookerOptions=-culture=en'
+if ($LASTEXITCODE -ne 0) { throw "Échec de la création du paquet" }
+```
+
+Le script [TestWindows.ps1](../Tools/TestWindows.ps1) lance le binaire Development depuis le paquet, sans éditeur. Les entrées sont simulées, la fenêtre est demandée masquée et le son désactivé. Lancer un seul essai à la fois. Ne pas ouvrir une seconde instance du même paquet pendant une mesure.
+
+```powershell
+$package = "$out\Windows"
+.\Tools\TestWindows.ps1 -Package $package -Test Movement
+.\Tools\TestWindows.ps1 -Package $package -Test Directions
+.\Tools\TestWindows.ps1 -Package $package -Test Forest
+.\Tools\TestWindows.ps1 -Package $package -Test Keyboard -Loops 6
+.\Tools\TestWindows.ps1 -Package $package -Test Gamepad -Loops 6
+```
+
+`Movement` utilise la carte par défaut. `Directions` contrôle les huit orientations des sprites. `Forest` demande des captures pendant l’aller-retour. Les deux derniers essais mesurent le sentier sans capture d’écran et utilisent Python 3 avec le lanceur Windows `py` pour lire les CSV. Les journaux, captures et mesures restent dans `ProjectWild/Saved` sous le dossier Windows. Vérifier la réussite du test dans le journal même si le programme renvoie 0. Voir les [résultats](PERFORMANCE.md).
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

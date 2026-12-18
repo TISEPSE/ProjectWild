@@ -30,10 +30,12 @@
 | 22. Inspection et endurance | Douze allers-retours mesurés et deux inspections à pas fixe, entrées simulées. [Dix captures et mesures](Amberwood.html). Quatre pics proches des nettoyages mémoire et une pointe isolée de 597,61 ms. |
 | 23. Démarrage en français et en anglais | [Trois tests internes Unreal](ARCHITECTURE.md) expliquent les 20 messages en français. Contrôles de carte propres dans les deux langues sur Amberwood. |
 | 24. Trace CPU du sentier | [Deux séries de trois allers-retours](PERFORMANCE.md) au clavier simulé. Collecte de 24,2 ms en configuration habituelle et de 7,1 ms avec Python désactivé pour ce test. |
+| 25. Paquet Windows | Version Development du commit `e00273c` lancée sans éditeur. Les [tests automatisés des trois cartes](ARCHITECTURE.md) réussissent. [Capture de l’arche en 1080p](Amberwood/WindowsArche.png). |
+| 26. Mesures Windows | [Douze allers-retours en 1080p](PERFORMANCE.md). Sur 56 732 images, 17 dépassent le budget de 8,33 ms. Les pics de chaque série se produisent au deuxième aller. |
 
 ## Priorité du premier prototype
 
-Le jalon courant au 18 décembre est `MS-5` dans le Hub. Il couvre les trois cartes de test. L’étude de la première rencontre (`MS-6`) dépend du bilan de traversée et de l’accord de Baptiste. Les mesures en version Windows autonome (`MS-7`) peuvent porter sur la traversée seule.
+Au 19 décembre, les jalons `MS-5` (traversée) et `MS-7` (Windows) sont en cours dans le Hub. Les tests autonomes portent sur le prototype actuel. L’étude de la première rencontre (`MS-6`) dépend du bilan de traversée et de l’accord de Baptiste.
 
 Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. Pour chaque mode, noter la précision du déplacement, la stabilité de la caméra, les réactions physiques, la qualité du rendu en mouvement et le plaisir de jeu. Évaluer ces points avant de passer à la traversée de plusieurs heures.
 
@@ -44,6 +46,8 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [ ] Examiner en jeu le raccord herbe-pierre au virage et la forme sombre au retour sous l’arche. Revoir la lisibilité du Scout et les racines avec les deux périphériques réels.
 - [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
+- [x] Construire la version Windows Development et vérifier le lancement, les commandes simulées, les sprites et les secteurs du sous-bois.
+- [ ] Rechercher l’origine des pics du deuxième aller dans la version autonome avec une trace indépendante du profileur CSV.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
 - [x] Relever les temps par image, la mémoire et les nettoyages sur plusieurs minutes de trajets répétés entre le départ et le moulin.
 - [x] Examiner les collectes et les attentes du fil de jeu avec Unreal Insights.

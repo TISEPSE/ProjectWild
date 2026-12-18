@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Premier paquet Windows autonome
+
+- **Compilation et cuisson (TSK-17)**. UE 5.8.4, Win64 Development, sources `e00273c`, deux actions parallèles. Avertissements de version MSVC, d’intégration Visual Studio et C4864 dans le moteur. Cuisson de 617 paquets en anglais sans erreur ni avertissement. BuildCookRun réussi en 215,44 s. Archive locale d’environ 920 Mio avec symboles. Aucun réglage du jeu modifié.
+- **Lancement**. Six exécutions réussies hors éditeur, dont une par le lanceur avec les arguments du [raccourci local](../README.md) et les options de test. Vérification des journaux, de la carte chargée et du résultat d’automatisation. [Outil de répétition](../Tools/TestWindows.ps1).
+- **Fonctionnel**. Sur L_Movement, clavier-souris simulé et manette simulée réussissent notamment le saut, le sprint et l’accroupissement. Huit vues vérifiées sur L_Directions. Le défaut visuel de marche de trois quarts reste à examiner. Sur L_Amberwood, tests des troncs, du feuillage et des secteurs réussis. Cinq secteurs au départ, six au moulin puis cinq au retour. Une [capture Windows](Amberwood/WindowsArche.png) conservée dans la galerie, hors chronométrage.
+- **Performance (TSK-18)**. Six allers-retours au clavier simulé puis six au stick simulé, sans perte de contact au sol. Respectivement 10 et 7 images au-delà de 8,33 ms. [Mesures Windows](PERFORMANCE.md) distinctes des essais dans l’éditeur. Minimum de 120 FPS non tenu. Clavier-souris et manette physiques non testés.
+- **Suite (TSK-23)**. Examiner les pics du deuxième aller, notamment les attentes du fil de rendu et le coût de la mesure. Aucun changement de gameplay ou de rendu.
+
 ## 19 décembre 2026 — Origine des messages de démarrage et temps de collecte
 
 - **TSK-13**. Les 20 messages en français viennent de trois [tests internes Unreal](ARCHITECTURE.md). Même résultat sur Entry et Amberwood. Sur Amberwood les trois réussissent en anglais et les contrôles de carte sont propres dans les deux langues. Les messages persistent en français. Le premier processus de diagnostic sur Entry a nécessité une fermeture forcée après le contrôle. Les deux essais sur Amberwood se sont fermés normalement.

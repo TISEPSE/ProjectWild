@@ -66,7 +66,7 @@ Le [test des sprites](Docs/DIRECTIONAL_SPRITES.md) reste séparé du parcours de
 
 ## Essayer la forêt
 
-Ouvrir la [galerie du sentier](Docs/Amberwood.html) depuis le dépôt local pour comparer les dix vues du parcours et les mesures de fluidité. Les flèches du clavier changent de vue. Les images de la galerie sont suivies par Git LFS.
+Ouvrir la [galerie du sentier](Docs/Amberwood.html) depuis le dépôt local pour comparer les onze vues du parcours, dont une [capture Windows en 1080p](Docs/Amberwood/WindowsArche.png), et les mesures de fluidité. Les flèches du clavier changent de vue. Les images de la galerie sont suivies par Git LFS.
 
 Ouvrir `Content/ProjectWild/Maps/L_Amberwood` puis cliquer sur **Jouer**. Au départ, longer les racines du grand chêne de gauche et vérifier le contact avec le bois. Revenir sur le sentier, passer sous l’arche et suivre la montée vers le moulin. Refaire le trajet à la manette. Les [mesures de fluidité](Docs/PERFORMANCE.md) et les [tests automatisés](Docs/ARCHITECTURE.md) sont documentés séparément.
 
@@ -77,6 +77,16 @@ Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte pr
 ```powershell
 & "$engine\Binaries\Win64\UnrealEditor.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1920 -ResY=1080
 ```
+
+## Jouer hors éditeur sous Windows
+
+Sur le poste de développement, double-cliquer sur le raccourci local `Saved\Packages\e00273c\Windows\Amberwood.lnk`. Il ouvre directement la forêt en 1080p. Pour démarrer le même paquet depuis PowerShell, exécuter cette commande dans `C:\Dev\ProjectWild`.
+
+```powershell
+& ".\Saved\Packages\e00273c\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
+```
+
+Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
 
 ## Versionnement
 

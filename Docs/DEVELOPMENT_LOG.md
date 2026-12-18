@@ -2,6 +2,17 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 18 décembre 2026 — Lumière et effets de promenade
+
+Travail limité à `L_Amberwood`. Ajout de lumière filtrée, brume, vitres lumineuses, pollen et brise sur 1 027 touffes et fougères. Création de quatre matériaux et d’un maillage avec Unreal. Aucun changement C++, de caméra, de commandes ou de profil graphique global.
+
+Après comparaison des captures, réduction du contraste des taches de soleil, de la taille et de l’éclat du pollen. Le moyeu du moulin est exclu de la lueur des fenêtres. Le [contrôle au rechargement](ARCHITECTURE.md) a réussi. Le comparatif local `Saved/Amberwood-Comparatif.html` contient cinq paires de captures en 1280 × 720, hors Git.
+
+- Clavier simulé en 1080p, traversée réussie jusqu’au moulin, 171,3 FPS en moyenne.
+- Stick gauche simulé, traversée et captures réussies au pas fixe de 45 Hz. Second passage sans pas fixe en 1080p, 172,1 FPS en moyenne.
+
+Les trois traversées ont conservé le contact avec le sol. Réouverture de la carte dans l’éditeur, zéro erreur et zéro avertissement au contrôle de carte. Les 20 messages de tests déjà connus au démarrage persistent. La [mesure](PERFORMANCE.md) ne valide pas les 120 FPS minimum. Reste à évaluer le confort visuel sur la durée avec chaque périphérique réel et à tester la version autonome.
+
 ## 17 et 18 décembre 2026 — Première traversée en forêt
 
 Ajout de `L_Amberwood` et de 17 ressources Unreal créées pour le projet avec le [générateur](../Tools/BuildAmberwood.py). Le sentier passe sous une arche et monte jusqu’au moulin. Le personnage Scout est réutilisé comme repère visuel. La carte de démarrage reste `L_Movement`. Aucun changement des commandes.

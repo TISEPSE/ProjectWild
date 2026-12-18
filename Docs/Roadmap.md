@@ -22,6 +22,7 @@
 | 14. Accroupissement | Ajout des commandes clavier et manette. Transition de caméra, vitesse et dégagement sous plafond testés en simulation. |
 | 15. Sprites | Carte L_Directions séparée, huit vues au repos et en marche. Test de rotation réussi en mode jeu. |
 | 16. Forêt | Carte L_Amberwood séparée, sentier jusqu’au moulin, chênes et personnage de test. Vérification automatisée des collisions et de la traversée. |
+| 17. Éclairage | Trouées de soleil, lanternes et fenêtres, brise dans les plantes basses et pollen dans L_Amberwood. Revue visuelle à faire. |
 
 ## Priorité du premier prototype
 
@@ -31,6 +32,7 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 - [ ] Reproduire et corriger plus tard l’[impression de marche arrière de trois quarts](DIRECTIONAL_SPRITES.md) signalée sur L_Directions.
 - [ ] Examiner les racines, le feuillage et la lisibilité du personnage en longeant les bords du sentier de L_Amberwood, debout et accroupi.
+- [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
 - [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.

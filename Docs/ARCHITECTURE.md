@@ -38,6 +38,24 @@ Les quatre chênes séparent le bois et le feuillage en deux sections. Seul le b
 
 La [commande de mesure](PERFORMANCE.md) utilise W simulé. Pour le test visuel à la manette, remplacer `-ProfileForest` par `-ForestPad -CaptureForest -UseFixedTimeStep -fps=45`. Le stick gauche est simulé. La caméra suit le chemin automatiquement dans les deux cas. Les captures sont dans `Saved/Screenshots/WindowsEditor`.
 
+## Lumière et effets d’Amberwood
+
+Après la création du niveau, [AmberwoodLight.py](../Tools/AmberwoodLight.py) applique les réglages locaux, crée les ressources sous `Art/Environment/Amberwood/Atmosphere` et réutilise les acteurs identifiés par leurs libellés. Les matériaux sont générés avec les outils Unreal et des expressions HLSL écrites pour le projet. Aucun plugin supplémentaire ni traitement Python en jeu.
+
+Pour contrôler la carte enregistrée sans la modifier, utiliser les variables du [README](../README.md) et lancer la commande suivante.
+
+```powershell
+$script = (Resolve-Path .\Tools\AmberwoodLight.py).Path
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$script" -nullrhi -unattended -NoSaveConfig -CheckAmberwood
+```
+
+Le marqueur `PW_CHECK` confirme le nombre d’acteurs, les limites de distance des éclairages locaux, la présence du filtre de lumière et l’absence de collisions et d’ombres du pollen. Sans `-CheckAmberwood`, la commande reconstruit les graphes des quatre matériaux générés et sauvegarde la carte. Vérifier les modifications locales et fermer la carte avant de régénérer.
+
+- `M_Sunbreak` filtre sept projecteurs orientés comme le soleil. Les projecteurs et les quatre lumières de lanternes s’atténuent à distance et ne calculent pas d’ombres supplémentaires.
+- `M_AmberGlass` utilise la couleur des sommets et la hauteur pour isoler les vitres des lanternes et du moulin.
+- `M_MeadowBreeze` déplace les sommets en fonction de leur hauteur au-dessus du pied de la plante. Le mouvement reste visuel.
+- `M_SunlitPollen` anime sept exemplaires du même maillage de 25 particules. Chaque grain fait face à la caméra et s’efface entre 2,85 et 1,20 m à l’approche et entre 10 et 17,50 m à distance.
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

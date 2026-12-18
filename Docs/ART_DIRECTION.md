@@ -26,7 +26,15 @@ Pour la traversée de ProjectWild, essayer un repère visible de loin qui dispar
 
 Deux chênes encadrent le départ. Une arche en pierre, des lanternes et un moulin fixe jalonnent le sentier. Les volumes à facettes utilisent des couleurs par sommet, une lumière chaude et une brume légère. Le personnage de test en pixel art permet de juger sa lisibilité dans le sous-bois. Les gobelins, les mains et l’arme de la référence restent à discuter.
 
-Les petites feuilles des chênes sont rattachées à la couronne. Au départ, vérifier de près que les feuilles ne traversent plus l’écorce, notamment à gauche. Observer aussi le raccord entre les fougères et les racines en s’accroupissant. La végétation reste statique.
+Les petites feuilles des chênes sont rattachées à la couronne. Au départ, vérifier de près que les feuilles ne traversent plus l’écorce, notamment à gauche. Observer aussi le raccord entre les fougères et les racines en s’accroupissant.
+
+## Lumière en mouvement
+
+L’essai du 18 décembre alterne l’ombre des chênes et sept trouées de lumière chaude. La brume donne de la profondeur aux plans successifs. Les lanternes et les fenêtres éclairées du moulin attirent le regard à l’approche de la clairière.
+
+Les herbes et les fougères oscillent doucement, avec une base fixe. Quelques grains de pollen dérivent dans la lumière et s’effacent à proximité du regard. Les chênes restent immobiles. Aucun mouvement de caméra ajouté.
+
+Pour la revue, rester immobile quelques secondes au départ, puis passer sous l’arche dans les deux sens et sprinter vers le moulin. Repérer un éventuel scintillement de l’herbe, une variation gênante de luminosité ou des particules qui détournent le regard. Comparer debout et accroupi.
 
 ## Pistes à valider
 

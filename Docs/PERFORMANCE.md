@@ -48,6 +48,25 @@ Source locale ignorée par Git — `Saved/Profiling/CSV/Profile(20261218_114234)
 & "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1920 -ResY=1080 -NoVSync -ProfileForest -NoScreenMessages -unattended -nosound -NoSaveConfig '-ExecCmds=r.ScreenPercentage,Automation RunTests ProjectWild.Forest.Traverse' '-TestExit=Automation Test Queue Empty'
 ```
 
+## Amberwood après éclairage et effets du 18 décembre 2026
+
+Même PC et même trajet que le relevé précédent, en mode jeu UnrealEditor-Cmd Development. Fenêtre de 1920 × 1080, échelle confirmée à 100 %, VSync désactivée, sans pas fixe ni captures. Reprendre la commande précédente et ajouter `-ForestPad` pour le second passage.
+
+| Mesure | Clavier simulé | Stick gauche simulé |
+| --- | --- | --- |
+| Durée du relevé | 13,32 s | 13,32 s |
+| Images | 2 281 | 2 292 |
+| Moyenne | 171,3 FPS | 172,1 FPS |
+| Temps moyen par image | 5,84 ms | 5,81 ms |
+| 99e centile | 7,84 ms | 7,73 ms |
+| Temps maximal | 11,59 ms | 10,99 ms |
+| Images hors budget de 120 FPS | 3 | 4 |
+| Temps GPU moyen | 5,58 ms | 5,56 ms |
+
+Le relevé clavier passe de 5,27 à 5,84 ms par image. Cet écart inclut les variations entre passages. Sur les deux essais, 7 images sur 4 573 dépassent le budget, dont la première de chaque relevé. **Le minimum de 120 FPS reste à atteindre.** Les essais longs et la version Windows autonome restent à tester.
+
+Sources locales dans `Saved/Profiling/CSV` — `Profile(20261218_115236).csv` et `Profile(20261218_115315).csv`.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

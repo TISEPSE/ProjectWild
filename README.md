@@ -66,6 +66,8 @@ Le [test des sprites](Docs/DIRECTIONAL_SPRITES.md) reste séparé du parcours de
 
 Ouvrir `Content/ProjectWild/Maps/L_Amberwood` puis cliquer sur **Jouer**. Au départ, longer les racines du grand chêne de gauche et vérifier le contact avec le bois. Revenir sur le sentier, passer sous l’arche et suivre la montée vers le moulin. Refaire le trajet à la manette. Les [mesures de fluidité](Docs/PERFORMANCE.md) et les [tests automatisés](Docs/ARCHITECTURE.md) sont documentés séparément.
 
+Pour évaluer [la lumière et les effets](Docs/ART_DIRECTION.md), observer les herbes et le pollen au départ, puis marcher vers l’arche. Au retour, vérifier la transition de la clairière vers l’ombre des chênes.
+
 ## Versionnement
 
 Le dépôt local utilise la branche `main`. Sur une nouvelle copie, exécuter `git lfs install --local` puis `git lfs pull` si des ressources LFS sont disponibles sur le dépôt distant.

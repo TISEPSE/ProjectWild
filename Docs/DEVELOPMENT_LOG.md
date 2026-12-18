@@ -2,6 +2,19 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 18 décembre 2026 — Chargement par secteurs et refonte du feuillage
+
+Ajout de `AWildFoliageBatch`, de neuf sous-niveaux et de leurs volumes de chargement dans Amberwood. Les 1 302 plantes sont regroupées en 41 ensembles instanciés. Le terrain et les collisions restent disponibles. Les chênes conservent leurs deux sections et disposent de trois niveaux de détail. Désactivation de la capture continue du ciel fixe et report du nettoyage des secteurs au cycle normal du moteur. Le réglage mémoire concerne le projet entier.
+
+Après le retour de Baptiste sur les feuilles noires, remplacement des couronnes rondes des 275 noisetiers par des tiges et des feuilles pliées, avec les outils Unreal. Les trois maillages partagent la même disposition des rameaux. Vues rapprochées avant et après dans `Saved/Screenshots/WindowsEditor/ScreenShot00103.png` et `ScreenShot00104.png`. Comparatif local hors Git dans `Saved/Amberwood-Buissons.html`.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Carte rouverte dans l’éditeur, zéro erreur et zéro avertissement au contrôle de carte. Les 20 messages de tests au démarrage persistent. Lors de la première compilation des matériaux, quelques captures intermédiaires affichaient une végétation grise. Les dernières captures montrent les couleurs attendues.
+
+- Clavier simulé en 1080p, aller réussi puis aller-retour réussi en temps réel. Les secteurs chargés passent de 5 à 6 puis reviennent aux 5 d’origine, avec 824, 839 puis 824 plantes actives.
+- Stick gauche simulé, aller-retour au pas fixe avec captures puis aller en temps réel en 1080p réussis. Les tests de collision du bois et de la végétation passent. Le personnage reste au sol.
+
+Les [mesures](PERFORMANCE.md) ne valident pas encore les 120 FPS minimum. Les essais physiques au clavier-souris et à la manette, les sessions longues, la consommation mémoire et la version autonome restent à vérifier.
+
 ## 18 décembre 2026 — Lumière et effets de promenade
 
 Travail limité à `L_Amberwood`. Ajout de lumière filtrée, brume, vitres lumineuses, pollen et brise sur 1 027 touffes et fougères. Création de quatre matériaux et d’un maillage avec Unreal. Aucun changement C++, de caméra, de commandes ou de profil graphique global.

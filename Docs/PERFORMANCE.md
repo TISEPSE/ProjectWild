@@ -67,6 +67,27 @@ Le relevé clavier passe de 5,27 à 5,84 ms par image. Cet écart inclut les var
 
 Sources locales dans `Saved/Profiling/CSV` — `Profile(20261218_115236).csv` et `Profile(20261218_115315).csv`.
 
+## Sous-bois par secteurs et nouveaux buissons du 18 décembre 2026
+
+Même PC cible, mode jeu d’UnrealEditor-Cmd Development en 1920 × 1080 à 100 %, VSync désactivée. Commande de traversée ci-dessus sans pas fixe, sans capture et sans `-CheckShrubs`. Les deux premières colonnes utilisent les mêmes entrées simulées que les mesures après éclairage. La troisième ajoute `-ForestReturn` au trajet clavier.
+
+| Mesure | Clavier | Stick gauche | Aller-retour clavier |
+| --- | --- | --- | --- |
+| Durée du trajet | 13,32 s | 13,32 s | 26,67 s |
+| Images | 2 360 | 2 329 | 4 597 |
+| Moyenne | 177,2 FPS | 174,8 FPS | 172,4 FPS |
+| Temps moyen par image | 5,64 ms | 5,72 ms | 5,80 ms |
+| 99e centile | 7,05 ms | 6,80 ms | 7,36 ms |
+| Maximum | 10,82 ms | 9,79 ms | 12,04 ms |
+| Images au-delà du budget de 120 FPS | 1 | 4 | 5 |
+| Temps GPU moyen | 5,39 ms | 5,47 ms | 5,54 ms |
+
+Sur l’aller clavier, le compteur moyen `RHI/PrimitivesDrawn` passe d’environ 1 105 117 à 696 852 par image (−37 %). Le nombre moyen d’acteurs passe de 1 604 à 356. Les appels de rendu `RHI/DrawCalls` augmentent de 134 à 147 avec les variantes de détail. Les écarts de FPS entre essais courts sont modestes et dépendent aussi de la charge du PC. Le minimum de 120 FPS n’est pas encore tenu.
+
+Le premier essai de chargement a produit des pointes de 27 à 47 ms lors du retrait des secteurs. Désactiver seulement le nettoyage forcé a laissé des collectes aux mêmes étapes. Les deux variables de projet `s.ForceGCAfterLevelStreamedOut` et `s.ContinuouslyIncrementalGCWhileLevelsPendingPurge` sont donc réglées à zéro. Le moteur conserve son nettoyage périodique. Les objets des secteurs quittés peuvent attendre le prochain cycle avant de libérer leur mémoire. Mesurer la mémoire et les pointes sur plusieurs minutes, puis en version autonome, avant de généraliser ce réglage à une grande carte.
+
+Sources dans `Saved/Profiling/CSV` — `Profile(20261218_164313).csv`, `Profile(20261218_164352).csv` et `Profile(20261218_164447).csv`. Avant la refonte des buissons, un essai au stick a aussi présenté une pointe de 29,39 ms sans événement de collecte associé. Sa cause reste indéterminée.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

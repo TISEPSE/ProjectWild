@@ -68,6 +68,12 @@ Ouvrir `Content/ProjectWild/Maps/L_Amberwood` puis cliquer sur **Jouer**. Au dé
 
 Pour évaluer [la lumière et les effets](Docs/ART_DIRECTION.md), observer les herbes et le pollen au départ, puis marcher vers l’arche. Au retour, vérifier la transition de la clairière vers l’ombre des chênes.
 
+Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte principale `L_Amberwood`. Les neuf sous-niveaux du dossier `Maps/Amberwood` contiennent uniquement la végétation. Lancer le mode jeu séparé depuis la console préparée plus haut. La commande `stat levels` dans la console du jeu permet de suivre le changement de secteurs.
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1920 -ResY=1080
+```
+
 ## Versionnement
 
 Le dépôt local utilise la branche `main`. Sur une nouvelle copie, exécuter `git lfs install --local` puis `git lfs pull` si des ressources LFS sont disponibles sur le dépôt distant.

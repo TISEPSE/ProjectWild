@@ -495,18 +495,70 @@ def scenery():
         a.static_mesh_component.set_visibility(False)
         a.set_actor_label("PrototypeBoundary")
 
+def hazel_leaf(m, origin, angle, length, width, rise, lean, color, lod):
+    def blade(t, side, height, light):
+        middle = add(origin, radial(length*t, angle, rise*t+length*height))
+        p = add(middle, radial(side*width, angle+pi/2, lean*side*width))
+        return m.point(p, mul(color,light))
+
+    start = blade(0,0,0,0.48)
+    if lod == 2:
+        blade(0.44,1.3,0.12,0.94)
+        blade(1,0,0,1.29)
+        blade(0.44,-1.3,0.12,0.85)
+        m.quad(start,start+3,start+2,start+1)
+        return
+    tip = blade(1,0,0,1.32)
+    ridge = blade(0.43,0,0.19,1.15)
+    for sign in (-1,1):
+        shoulder = blade(0.39,sign,0.092,0.85+0.07*sign)
+        outer = blade(0.73,0.68*sign,0.072,1.05+0.09*sign) if lod == 0 else tip
+        edge = [start,shoulder,outer,tip] if lod == 0 else [start,shoulder,tip]
+        if sign == 1:
+            edge.reverse()
+        for a,b in zip(edge,edge[1:]):
+            m.tri(a,b,ridge)
+
+
+def hazel(lod=0):
+    seed = random.Random(2735)
+    m = Mesh()
+    for i in range(16):
+        angle = i*2.39996 + seed.uniform(-0.15,0.15)
+        tier = i/15
+        radius = (1.21-0.98*tier) * seed.uniform(0.84,1.18)
+        height = (0.66+0.91*tier) * seed.uniform(0.89,1.13)
+        base = radial(radius*0.14, angle, -0.32)
+        fork = radial(radius*0.52, angle-0.16, height*0.51)
+        end = radial(radius, angle, height)
+        stem = [base,fork,end]
+        stem_color = (0.13,0.112,0.036)
+        for j in range(3):
+            for corner in range(3):
+                offset = radial([0.038,0.021,0.01][j],corner*2*pi/3)
+                m.point(add(stem[j],offset),mul(stem_color,0.5+j*0.22))
+            if j:
+                m.strip(len(m.v)-6,len(m.v)-3,3)
+        hue = seed.uniform(-0.02,0.022)
+        for j,t in enumerate([0.37,0.58,0.8,1]):
+            p = mix(base,fork,2*t) if t<0.5 else mix(fork,end,2*t-1)
+            shade = clamp((p[2]-0.18)/1.62)
+            color = mix((0.026,0.116,0.035),(0.196+hue,0.332,0.057),shade)
+            for k in range(3):
+                direction = angle+2*pi*k/3+j*2.88+seed.uniform(-0.24,0.24)
+                length = seed.uniform(0.36,0.55)*(1.08-0.21*tier)
+                width = length*seed.uniform(0.29,0.44)
+                rise = length*(seed.uniform(-0.41,0.18)+0.36*tier+0.18*(t-0.5))
+                lean = seed.uniform(-0.48,0.48)
+                tint = mul(color,seed.uniform(0.74,1.22))
+                if lod == 2 and j == 0:
+                    continue
+                hazel_leaf(m,p,direction,length,width,rise,lean,tint,lod)
+    return m
+
+
 def undergrowth():
-    m=Mesh()
-    for i in range(9):
-        x,y,h=rand(-1.3,1.3),rand(-0.74,0.74),rand(0.32,1.23)
-        m.tube([(0,0,-0.23),(x,y,h)],[0.067,0.012],wood,4)
-        color=choice([(0.12,0.265,0.035),(0.035,0.138,0.041),(0.081,0.215,0.053)])
-        m.crown((x,y,h),(0.84,0.7,0.65),color,6)
-        for k in range(25):
-            a=k*2.41
-            p=add((x,y,h),radial(rand(0.34,0.83),a,rand(-0.56,0.57)))
-            leaf(m,p,a,0.12,0.39,rand(0.08,0.29),mul(color,rand(0.45,1.64)))
-    shrub=m.save("Hazel")
+    shrub=hazel().save("Hazel")
     for i in range(220):
         x=rand(-8,69)
         y=trail(x)+choice([-1,1])*rand(4.5,17)
@@ -600,7 +652,7 @@ def setup():
     sky=spawn(u.SkyLight,(0,0,15))
     sl=sky.get_component_by_class(u.SkyLightComponent)
     sl.set_mobility(u.ComponentMobility.MOVABLE)
-    sl.set_editor_property("real_time_capture",True)
+    sl.set_editor_property("real_time_capture",False)
     sl.set_intensity(1.23)
     fog=spawn(u.ExponentialHeightFog,(0,0,3))
     fc=fog.get_component_by_class(u.ExponentialHeightFogComponent)

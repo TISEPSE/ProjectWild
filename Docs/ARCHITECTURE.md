@@ -10,7 +10,7 @@ Sur `L_Directions`, le [composant directionnel](DIRECTIONAL_SPRITES.md) met à j
 
 La carte de démarrage `L_Movement` mesure 60 × 40 m. Le mode `AWildGameMode` utilise le contrôleur standard d’Unreal et fait apparaître `AWildCharacter` au PlayerStart. La capsule gère les collisions. Le composant CharacterMovement gère accélération, freinage, sol et saut. La caméra suit la rotation du contrôleur.
 
-Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le registre de World Partition s’initialise au lancement. Le parcours ne fait pas appel au streaming du monde.
+Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le parcours `L_Movement` reste monolithique. Amberwood utilise des sous-niveaux Unreal. World Partition reste prévu pour l’extension du monde.
 
 ## Commandes Enhanced Input
 
@@ -55,6 +55,20 @@ Le marqueur `PW_CHECK` confirme le nombre d’acteurs, les limites de distance d
 - `M_AmberGlass` utilise la couleur des sommets et la hauteur pour isoler les vitres des lanternes et du moulin.
 - `M_MeadowBreeze` déplace les sommets en fonction de leur hauteur au-dessus du pied de la plante. Le mouvement reste visuel.
 - `M_SunlitPollen` anime sept exemplaires du même maillage de 25 particules. Chaque grain fait face à la caméra et s’efface entre 2,85 et 1,20 m à l’approche et entre 10 et 17,50 m à distance.
+
+## Chargement progressif du sous-bois
+
+Le niveau persistant `L_Amberwood` conserve le sol, les collisions, les chênes, les pierres, les bâtiments et les repères visuels. Les 1 302 plantes basses sont réparties en 41 groupes de maillages instanciés dans neuf sous-niveaux `Maps/Amberwood/L_Undergrowth_0` à `8`. Chaque `AWildFoliageBatch` porte un `UInstancedStaticMeshComponent` sans collision ni mise à jour individuelle.
+
+Le chemin suit principalement l’axe X. Les secteurs font 10 m de large sur cet axe. Un volume de chargement par secteur couvre la largeur jouable et dépasse de 37 m à chaque extrémité. Les cinq secteurs proches du départ sont demandés dès le chargement initial. Unreal gère les entrées et sorties selon le point de vue du joueur. Les ressources partagées peuvent rester en mémoire même après le retrait d’un secteur.
+
+Les limites de distance des instances vont de 15,5 à 21,5 m pour les herbes et fougères et de 26,5 à 33 m pour les buissons, avant application du profil de distance. Le matériau réduit les plantes autour de leur propre pied en fin de portée. Les quatre chênes et les buissons utilisent trois niveaux de détail selon la taille à l’écran. La collision des chênes reste sur le bois.
+
+Pour reconstruire depuis une carte vierge, exécuter dans l’ordre `BuildAmberwood.py`, `AmberwoodLight.py` puis [StreamAmberwood.py](../Tools/StreamAmberwood.py) avec le même commandlet Python. La dernière étape remplace les acteurs de végétation après vérification du nombre d’instances. Elle refuse une carte déjà convertie. Sur la carte convertie, `-DetailsOnly` régénère uniquement les matériaux de végétation et les niveaux de détail.
+
+Les noisetiers utilisent trois variantes de maillage générées explicitement par Geometry Script. Les budgets sont de 1 344, 960 et 480 triangles, avec des feuilles entières aux trois distances. L’option `-HazelOnly` de `StreamAmberwood.py` reconstruit uniquement le maillage et le matériau du noisetier. Les chênes utilisent la réduction native d’Unreal. Le ciel de cette scène est fixe et la Sky Light ne le recapture plus en continu.
+
+Le test `ProjectWild.Forest.Traverse` journalise les secteurs chargés et les instances actives au départ et au moulin. Ajouter `-ForestReturn` pour faire demi-tour et vérifier que les mêmes secteurs reviennent au départ. Ajouter `-CheckShrubs` hors profilage pour contrôler les trois niveaux de détail et photographier le buisson proche avant le départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
 
 ## Organisation progressive
 

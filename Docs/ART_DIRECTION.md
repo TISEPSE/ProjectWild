@@ -36,6 +36,12 @@ Les herbes et les fougères oscillent doucement, avec une base fixe. Quelques gr
 
 Pour la revue, rester immobile quelques secondes au départ, puis passer sous l’arche dans les deux sens et sprinter vers le moulin. Repérer un éventuel scintillement de l’herbe, une variation gênante de luminosité ou des particules qui détournent le regard. Comparer debout et accroupi.
 
+## Buissons du sous-bois
+
+L’essai du 18 décembre remplace les masses arrondies et les petits triangles noirs des noisetiers. Chaque buisson a 16 tiges coudées. Les 192 feuilles du modèle proche partent des tiges et présentent un pli central. Les verts sont plus sombres au cœur du buisson et tirent vers le jaune au sommet. Le matériau garde de la lumière sous les feuilles. Le nombre de buissons et leurs emplacements sont conservés.
+
+Vérifier la silhouette entre les rochers au départ, puis longer les buissons à droite de l’arche. Observer les changements de détail en s’éloignant et les éventuelles intersections avec le sol et les rochers.
+
 ## Pistes à valider
 
 Explorer des formes low poly lisibles, des textures stylisées, des ombres douces et une végétation légèrement animée. Comparer le gain d’ambiance et le coût du brouillard, du vent, des particules et des variations de lumière. Les sons localisés et les pas selon la surface peuvent renforcer l’immersion.

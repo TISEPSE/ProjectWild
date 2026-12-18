@@ -34,6 +34,14 @@ Baptiste a autorisé une petite scène forestière jouable et demandé de vérif
 
 Baptiste a confié en autonomie l’éclairage et les effets visuels légers de la promenade. L’essai se limite à Amberwood, sans changement des réglages globaux ni des commandes. L’intensité, les couleurs et la densité des effets restent à évaluer en jeu.
 
+## Optimisation du 18 décembre 2026
+
+Baptiste demande de limiter le chargement et le rendu des éléments lointains. L’essai utilise les volumes de chargement natifs d’Unreal le long du petit sentier. Les collisions restent dans le niveau persistant. Le découpage de la future carte ouverte et les distances définitives restent à valider après les [mesures](PERFORMANCE.md).
+
+## Feuillage du 18 décembre 2026
+
+À la demande de Baptiste, revoir les feuilles des buissons en conservant un sous-bois fourni et léger à afficher. Le nouveau modèle de noisetier est un essai à évaluer en jeu.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

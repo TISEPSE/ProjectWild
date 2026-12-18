@@ -86,25 +86,39 @@ return 0.055 + 0.69 * smoothstep(-0.82,1.14,a*0.6+b+c*0.42);
     return finish(mat)
 
 
-def vegetation():
-    mat = material("M_MeadowBreeze")
+def vegetation(shrub=False):
+    mat = material("M_Hazel" if shrub else "M_MeadowBreeze")
+    mat.set_editor_property("used_with_instanced_static_meshes", True)
     tint = node(mat, "VertexColor", -880, -400)
     connect(tint, P.MP_BASE_COLOR)
-    fill = shader(mat, "Leaf bounce", {"Tint": tint}, "return Tint.rgb * float3(0.042,0.043,0.022);", -400)
+    bounce = "float3(0.125,0.127,0.085)" if shrub else "float3(0.042,0.043,0.022)"
+    fill = shader(mat, "Leaf bounce", {"Tint": tint}, "return Tint.rgb * " + bounce + ";", -400)
     connect(fill, P.MP_EMISSIVE_COLOR)
     rough = node(mat, "Constant", -440, -205)
-    rough.set_editor_property("r", 0.87)
+    rough.set_editor_property("r", 0.94 if shrub else 0.87)
     connect(rough, P.MP_ROUGHNESS)
-    inputs = {"Pos": node(mat, "WorldPosition", -860, 0),
-              "Pivot": node(mat, "ActorPositionWS", -860, 235),
-              "Clock": node(mat, "Time", -860, 450)}
+    pivot = node(mat, "TransformPosition", -860, 0)
+    pivot.set_editor_property("transform_source_type", u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_INSTANCE)
+    pivot.set_editor_property("transform_type", u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD)
+    if not M.connect_material_expressions(node(mat, "Constant3Vector", -1280, 0), "", pivot, ""):
+        raise RuntimeError("Missing plant pivot")
+    inputs = {"Pivot": pivot, "Pos": node(mat, "WorldPosition", -860, 405),
+              "Fade": node(mat, "PerInstanceFadeAmount", -860, 220)}
+    if shrub:
+        sink = shader(mat, "Distant shrub", inputs, """
+return (Pivot-Pos)*(1-smoothstep(0,0.87,Fade));
+""")
+        connect(sink, P.MP_WORLD_POSITION_OFFSET)
+        return finish(mat)
+    inputs["Clock"] = node(mat, "Time", -860, 630)
     sway = shader(mat, "Sheltered breeze", inputs, """
 float2 p = Pos.xy * 0.01;
-float height = saturate((Pos.z - Pivot.z) * 0.021);
+float height = saturate((Pos.z-Pivot.z) * 0.021);
 float wave = sin(dot(p,float2(1.05,0.63)) - Clock*1.56);
 float gust = sin(dot(p,float2(0.31,-0.48)) - Clock*0.72);
 float bend = height*height * (1.7*wave + 1.15*gust + 0.53*sin(3.9*p.y-Clock*2.35));
-return float3(0.84*bend,0.62*bend,-0.032*bend*bend);
+float keep = smoothstep(0,0.9,Fade);
+return (Pivot-Pos)*(1-keep) + keep*float3(0.84*bend,0.62*bend,-0.032*bend*bend);
 """)
     connect(sway, P.MP_WORLD_POSITION_OFFSET)
     return finish(mat)
@@ -222,6 +236,7 @@ def daylight(world):
     sun.set_light_color(C(1, 0.755, 0.49, 1))
     sun.set_intensity(5.15)
     sky = component(world, u.SkyLight, u.SkyLightComponent)
+    sky.set_editor_property("real_time_capture", False)
     sky.set_intensity(1.38)
     sky.set_light_color(C(0.96, 0.94, 0.94, 1))
     fog = component(world, u.ExponentialHeightFog, u.ExponentialHeightFogComponent)
@@ -307,6 +322,8 @@ def apply(world):
     pools(placed)
     pollen(placed)
     breeze = vegetation()
+    if assets.does_asset_exist(folder + "/M_Hazel"):
+        vegetation(True)
     glass = lanterns()
     count = 0
     for actor in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor):
@@ -316,7 +333,7 @@ def apply(world):
             count += 1
         elif mesh.static_mesh.get_name() in ("SM_Wayside", "SM_Windmill"):
             mesh.set_material(0, glass)
-    print("PW_BREEZE", count)
+    print("PW_BREEZE", count, "individual plants")
 
 
 if __name__ == "__main__":

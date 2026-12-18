@@ -1,0 +1,175 @@
+import os
+import sys
+import unreal as u
+from collections import defaultdict
+from math import floor
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import BuildAmberwood as forest
+import AmberwoodLight as lighting
+
+prefix = "/Game/ProjectWild/Maps/Amberwood/L_Undergrowth_"
+cell_width = 1000
+origin = -1200
+margin = 3700
+
+
+def collect(world):
+    groups = defaultdict(lambda: defaultdict(list))
+    plants = []
+    for actor in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor):
+        comp = actor.static_mesh_component
+        name = comp.static_mesh.get_name()
+        if not name.startswith(("SM_WildGrass", "SM_Fern", "SM_Hazel")):
+            continue
+        if comp.get_collision_enabled() != u.CollisionEnabled.NO_COLLISION:
+            raise RuntimeError("Unexpected blocking plant " + name)
+        transform = actor.get_actor_transform()
+        index = floor((transform.translation.x - origin) / cell_width)
+        groups[index][name].append(transform)
+        plants.append(actor)
+    if not plants:
+        raise RuntimeError("Expected unbatched Amberwood plants")
+    return groups, plants
+
+
+def make_volume(index, center):
+    volume = forest.actors.spawn_actor_from_class(u.LevelStreamingVolume, u.Vector(center,0,400))
+    volume.set_actor_label("UndergrowthVolume_" + str(index))
+    volume.set_folder_path("Amberwood/Streaming")
+    volume.set_editor_property("streaming_usage", u.StreamingVolumeUsage.SVB_LOADING_AND_VISIBILITY)
+    extent = volume.get_actor_bounds(False)[1]
+    volume.set_actor_scale3d(u.Vector((cell_width/2+margin)/extent.x, 3200/extent.y, 2400/extent.z))
+    return volume
+
+
+def make_batch(index, center, name, transforms, materials):
+    actor = forest.actors.spawn_actor_from_class(u.WildFoliageBatch, u.Vector(center,0,0))
+    actor.set_actor_label("Cell_" + str(index) + "_" + name)
+    comp = actor.instances
+    mesh = u.load_asset(forest.art + "/" + name)
+    comp.set_static_mesh(mesh)
+    shrub = name == "SM_Hazel"
+    comp.set_material(0, materials[shrub])
+    comp.set_cast_shadow(name == "SM_Fern")
+    comp.set_cull_distances(2650 if shrub else 1550, 3300 if shrub else 2150)
+    comp.add_instances(transforms, False, True, False)
+    if comp.get_instance_count() != len(transforms):
+        raise RuntimeError(name)
+    return actor
+
+
+def shrub_levels():
+    mesh = u.load_asset(forest.art + "/SM_Hazel")
+    mat = u.load_asset(lighting.folder + "/M_Hazel")
+    subsystem = u.get_default_object(u.StaticMeshEditorSubsystem)
+    options = u.StaticMeshReductionOptions()
+    options.auto_compute_lod_screen_size = False
+    settings = []
+    for size in (1.0, 0.31, 0.17):
+        reduction = u.StaticMeshReductionSettings()
+        reduction.screen_size = size
+        reduction.percent_triangles = 1.0
+        settings.append(reduction)
+    options.reduction_settings = settings
+    subsystem.set_lods_with_notification(mesh, options, True)
+    for index in range(3):
+        source = forest.hazel(index)
+        dynamic = u.DynamicMesh()
+        source.append(dynamic, 0)
+        dynamic.set_per_face_normals()
+        edit = u.GeometryScriptCopyMeshToAssetOptions()
+        edit.enable_recompute_tangents = True
+        edit.replace_materials = index == 0
+        edit.new_materials = [mat]
+        edit.new_material_slot_names = ["Hazel"]
+        lod = u.GeometryScriptMeshWriteLOD()
+        lod.lod_index = index
+        _, result = u.GeometryScript_AssetUtils.copy_mesh_to_static_mesh(dynamic, mesh, edit, lod, False)
+        if result != u.GeometryScriptOutcomePins.SUCCESS or mesh.get_num_sections(index) != 1:
+            raise RuntimeError("Failed to build shrub level " + str(index))
+        print("PW_HAZEL", index, len(source.f))
+    lighting.save(mesh)
+
+
+def detail_levels():
+    subsystem = u.get_default_object(u.StaticMeshEditorSubsystem)
+    shrub_levels()
+    for name in ["Oak0", "Oak1", "Oak2", "Oak3"]:
+        mesh = u.load_asset(forest.art + "/SM_" + name)
+        sizes = [1.0, 0.52, 0.29]
+        options = u.StaticMeshReductionOptions()
+        options.auto_compute_lod_screen_size = False
+        reductions = []
+        for size, fraction in zip(sizes, [1.0, 0.52, 0.23]):
+            reduction = u.StaticMeshReductionSettings()
+            reduction.screen_size = size
+            reduction.percent_triangles = fraction
+            reductions.append(reduction)
+        options.reduction_settings = reductions
+        subsystem.set_lods_with_notification(mesh, options, True)
+        if subsystem.get_lod_count(mesh) != 3:
+            raise RuntimeError(name)
+        for lod in range(3):
+            if mesh.get_num_sections(lod) != 2:
+                raise RuntimeError("Missing oak sections")
+            for section, solid in enumerate([True, False]):
+                if subsystem.is_section_collision_enabled(mesh, lod, section) != solid:
+                    subsystem.enable_section_collision(mesh, solid, lod, section)
+        lighting.save(mesh)
+        print("PW_LOD", name, list(subsystem.get_lod_screen_sizes(mesh)))
+
+
+def convert(world):
+    groups, plants = collect(world)
+    materials = {kind: lighting.vegetation(kind) for kind in (False, True)}
+    volumes = {}
+    for index in sorted(groups):
+        center = origin + (index+0.5)*cell_width
+        volumes[index] = make_volume(index, center)
+    for index, meshes in sorted(groups.items()):
+        center = origin + (index+0.5)*cell_width
+        path = prefix + str(index)
+        if u.EditorAssetLibrary.does_asset_exist(path):
+            stream = u.EditorLevelUtils.add_level_to_world(world, path, u.LevelStreamingDynamic)
+        else:
+            stream = u.EditorLevelUtils.create_new_streaming_level(u.LevelStreamingDynamic, path)
+        if not stream:
+            raise RuntimeError(path)
+        stream.set_editor_property("editor_streaming_volumes", [volumes[index]])
+        initial = abs(volumes[index].get_actor_location().x) < cell_width/2+margin
+        stream.set_editor_property("initially_loaded", initial)
+        stream.set_editor_property("initially_visible", initial)
+        u.EditorLevelUtils.make_level_current(stream)
+        for name, transforms in sorted(meshes.items()):
+            batch = make_batch(index, center, name, transforms, materials)
+            if batch.get_level() != stream.get_loaded_level():
+                raise RuntimeError("Wrong level " + batch.get_level().get_path_name())
+        print("PW_CELL", index, len(meshes), initial, volumes[index].get_actor_bounds(False)[1].x)
+    all_batches = u.GameplayStatics.get_all_actors_of_class(world, u.WildFoliageBatch)
+    count = sum(a.instances.get_instance_count() for a in all_batches)
+    if count != len(plants):
+        raise RuntimeError("Instance count mismatch " + str(count))
+    if not forest.actors.destroy_actors(plants):
+        raise RuntimeError("Could not replace the original plants")
+    if not u.EditorLoadingAndSavingUtils.save_dirty_packages(True, False):
+        raise RuntimeError("Could not save sublevels")
+    print("PW_BATCHED", count, len(all_batches), len(groups))
+
+
+if __name__ == "__main__":
+    level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
+    if not level:
+        raise RuntimeError(forest.target)
+    if "-hazelonly" in u.SystemLibrary.get_command_line().lower():
+        lighting.vegetation(True)
+        shrub_levels()
+    else:
+        if "-detailsonly" in u.SystemLibrary.get_command_line().lower():
+            lighting.vegetation(False)
+            lighting.vegetation(True)
+        else:
+            convert(level)
+        detail_levels()
+    print("PW_DETAILS", "Ready")

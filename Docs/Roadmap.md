@@ -23,6 +23,8 @@
 | 15. Sprites | Carte L_Directions séparée, huit vues au repos et en marche. Test de rotation réussi en mode jeu. |
 | 16. Forêt | Carte L_Amberwood séparée, sentier jusqu’au moulin, chênes et personnage de test. Vérification automatisée des collisions et de la traversée. |
 | 17. Éclairage | Trouées de soleil, lanternes et fenêtres, brise dans les plantes basses et pollen dans L_Amberwood. Revue visuelle à faire. |
+| 18. Chargement du sous-bois | Neuf secteurs et 41 groupes de végétation instanciée. Aller-retour automatisé réussi. Les chênes et buissons changent de niveau de détail à distance. |
+| 19. Buissons | 275 noisetiers conservés. Feuilles attachées aux tiges, trois maillages et contrôle visuel au départ. |
 
 ## Priorité du premier prototype
 
@@ -35,6 +37,7 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
+- [ ] Mesurer sur plusieurs minutes la mémoire, les nettoyages périodiques et les transitions en faisant demi-tour aux limites de secteur. Vérifier les changements de détail en sprint et sur les profils supérieurs.
 - [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.
 - [ ] Identifier le test à l’origine des 20 messages et évaluer son impact.
 - [x] Vérifier le suivi LFS de la carte et des neuf instances de matériau.
@@ -51,5 +54,5 @@ Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commenc�
 | 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |
 | 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
-| 7. Monde ouvert | Ultérieure | Étendre progressivement le trajet de A à B, tester le rythme de la traversée et le chargement par zones. |
+| 7. Monde ouvert | Ultérieure | Évaluer World Partition et les HLOD sur un terrain étendu. Les sous-niveaux actuels couvrent uniquement le sous-bois de la zone d’essai. |
 | 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

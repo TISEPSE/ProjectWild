@@ -21,13 +21,14 @@ def save(asset):
         raise RuntimeError(asset.get_name())
 
 
-def material(name, domain=None, additive=False):
-    path = folder + "/" + name
+def material(name, domain=None, additive=False, directory=None):
+    directory = directory or folder
+    path = directory + "/" + name
     if assets.does_asset_exist(path):
         mat = u.load_asset(path)
         M.delete_all_material_expressions(mat)
     else:
-        mat = forest.tools.create_asset(name, folder, u.Material, u.MaterialFactoryNew())
+        mat = forest.tools.create_asset(name, directory, u.Material, u.MaterialFactoryNew())
     if domain:
         mat.set_editor_property("material_domain", domain)
     else:

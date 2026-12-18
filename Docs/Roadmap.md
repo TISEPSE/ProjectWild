@@ -25,6 +25,7 @@
 | 17. Éclairage | Trouées de soleil, lanternes et fenêtres, brise dans les plantes basses et pollen dans L_Amberwood. Revue visuelle à faire. |
 | 18. Chargement du sous-bois | Neuf secteurs et 41 groupes de végétation instanciée. Aller-retour automatisé réussi. Les chênes et buissons changent de niveau de détail à distance. |
 | 19. Buissons | 275 noisetiers conservés. Feuilles attachées aux tiges, trois maillages et contrôle visuel au départ. |
+| 20. Finitions du sentier | Quatre silhouettes de chêne, racines ramifiées, sol, écorce et pierres texturés. Petites fleurs et débris végétaux au bord du chemin. Rendu à évaluer en mouvement. |
 
 ## Priorité du premier prototype
 

@@ -2,6 +2,18 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 18 décembre 2026 — Finitions low poly du sentier
+
+Création d’une texture de masques originale dans Blender 5.3 et de quatre matériaux Unreal pour le sol, les pierres, l’écorce et les couronnes. Les quatre chênes conservent leurs emplacements. Leurs silhouettes, les attaches des feuilles et les racines ont été retravaillées avec Geometry Script. Le maillage de bord de chemin compte 18 497 triangles avec galets, brindilles, feuilles et petites fleurs. Aucun changement de code C++ ni de commandes.
+
+Le premier essai visuel montrait une mousse étirée sur certaines faces des rochers. La projection utilise désormais la normale des faces. Le premier aller-retour à pas fixe au stick simulé a vérifié la traversée et les collisions des quatre chênes, dont celui de gauche à l’entrée.
+
+Les contrôles ont été séparés après une tentative de compilation de matériaux en cours de construction et une vérification trop stricte des collisions des modèles lointains. Après rechargement, les chênes ont trois niveaux de détail et le niveau utilisé pour les collisions ne bloque que sur le bois. L’aller-retour final au stick simulé réussit. Les secteurs chargés passent de cinq à six puis reviennent à cinq. Les six vues de référence et les six nouvelles captures sont comparables dans `Saved/Amberwood-Finitions.html` hors Git. Une petite intersection d’herbe avec la pierre de gauche reste visible au virage.
+
+Les traversées en 1080p au clavier simulé et au stick simulé sont consignées dans [Performances](PERFORMANCE.md). Restent à essayer le clavier-souris et la manette physiques, la marche accroupie contre les racines et la version autonome.
+
+Réouverture de L_Amberwood dans l’éditeur réussie. Le contrôle de carte indique zéro erreur et zéro avertissement. Les 20 messages de tests déjà connus au démarrage persistent. Aucun échec de compilation des matériaux dans les journaux des sessions finales en jeu et dans l’éditeur.
+
 ## 18 décembre 2026 — Chargement par secteurs et refonte du feuillage
 
 Ajout de `AWildFoliageBatch`, de neuf sous-niveaux et de leurs volumes de chargement dans Amberwood. Les 1 302 plantes sont regroupées en 41 ensembles instanciés. Le terrain et les collisions restent disponibles. Les chênes conservent leurs deux sections et disposent de trois niveaux de détail. Désactivation de la capture continue du ciel fixe et report du nettoyage des secteurs au cycle normal du moteur. Le réglage mémoire concerne le projet entier.

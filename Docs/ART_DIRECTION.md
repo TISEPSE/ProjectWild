@@ -42,8 +42,14 @@ L’essai du 18 décembre remplace les masses arrondies et les petits triangles 
 
 Vérifier la silhouette entre les rochers au départ, puis longer les buissons à droite de l’arche. Observer les changements de détail en s’éloignant et les éventuelles intersections avec le sol et les rochers.
 
+## Finitions du sentier
+
+L’essai conserve les facettes visibles. Quatre profils de chêne varient en hauteur, en largeur et en inclinaison. Les feuilles partent de la surface des couronnes. Les racines se ramifient près du sol. Le grain du bois suit le tronc, la mousse se concentre au pied des arbres et sur le haut des pierres.
+
+Sur le chemin, la terre est plus claire aux endroits de passage. De petits groupes de galets, de feuilles pliées, de brindilles et de fleurs violettes soulignent les bords. Pour juger la densité, regarder le premier virage depuis le départ puis longer les pierres avant la montée. Vérifier que le personnage en pixel art se détache toujours.
+
 ## Pistes à valider
 
 Explorer des formes low poly lisibles, des textures stylisées, des ombres douces et une végétation légèrement animée. Comparer le gain d’ambiance et le coût du brouillard, du vent, des particules et des variations de lumière. Les sons localisés et les pas selon la surface peuvent renforcer l’immersion.
 
-La palette, le niveau de détail, les mains et les armes en vue subjective restent à définir avec Baptiste. Blender et Aseprite ou un équivalent sont des outils envisagés. Consigner la source et la licence de chaque ressource externe avant intégration.
+La palette, le niveau de détail, les mains et les armes en vue subjective restent à définir avec Baptiste. Blender sert à produire la texture de cet essai. Consigner la source et la licence de chaque ressource externe avant intégration.

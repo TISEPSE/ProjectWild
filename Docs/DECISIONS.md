@@ -42,6 +42,10 @@ Baptiste demande de limiter le chargement et le rendu des éléments lointains. 
 
 À la demande de Baptiste, revoir les feuilles des buissons en conservant un sous-bois fourni et léger à afficher. Le nouveau modèle de noisetier est un essai à évaluer en jeu.
 
+## Finitions du 18 décembre 2026
+
+Baptiste valide un essai plus soigné du décor low poly sur le trajet existant. Les variations des arbres, les détails du sentier et les textures de cet essai restent à évaluer en jeu avant de fixer le style.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

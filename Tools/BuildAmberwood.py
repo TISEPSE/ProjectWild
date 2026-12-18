@@ -83,9 +83,9 @@ class Mesh:
         buf.set_editor_property("vertex_colors",self.c)
         buf.set_editor_property("uv0",[u.Vector2D((v.x+0.29*v.z)/500,(v.y+0.48*v.z)/500) for v in self.v])
         dm.append_buffers_to_mesh(buf,material_id=section)
-    def save(self,name,collision=False,smooth=False,foliage=None):
+    def save(self,name,collision=False,smooth=False,foliage=None,materials=None):
         path=art+"/SM_"+name
-        if lib.does_asset_exist(path) and not foliage:
+        if lib.does_asset_exist(path) and not foliage and not materials:
             return u.load_asset(path)
         dm=u.DynamicMesh()
         self.append(dm,0)
@@ -106,20 +106,20 @@ class Mesh:
             mesh,result=u.GeometryScript_NewAssetUtils.create_new_static_mesh_asset_from_mesh(dm,path,opt)
         if not mesh:
             raise RuntimeError(path)
-        if foliage:
+        if foliage or materials:
             edit=u.GeometryScriptCopyMeshToAssetOptions()
             edit.enable_recompute_tangents=True
             edit.replace_materials=True
-            edit.new_materials=[mat,mat]
-            edit.new_material_slot_names=["Wood","Leaves"]
+            edit.new_materials=materials or [mat,mat]
+            edit.new_material_slot_names=["Wood","Leaves"] if foliage else ["Details"]
             _,result=u.GeometryScript_AssetUtils.copy_mesh_to_static_mesh(dm,mesh,edit,u.GeometryScriptMeshWriteLOD(),False)
             subsystem=u.get_default_object(u.StaticMeshEditorSubsystem)
-            if mesh.get_num_sections(0)!=2:
+            if result!=u.GeometryScriptOutcomePins.SUCCESS or mesh.get_num_sections(0)!=len(edit.new_materials):
                 raise RuntimeError(str(result)+" "+str(mesh.get_num_sections(0)))
-            for idx,solid in enumerate([True,False]):
+            for idx,solid in enumerate([True,False] if foliage else [collision]):
                 subsystem.enable_section_collision(mesh,solid,0,idx)
                 assert subsystem.is_section_collision_enabled(mesh,0,idx)==solid
-            print("PW_OAK",name,len(self.f),len(foliage.f))
+            print("PW_MESH",name,len(self.f),len(foliage.f) if foliage else 0)
         else:
             mesh.set_material(0,mat)
         if not lib.save_loaded_asset(mesh,False):
@@ -205,7 +205,7 @@ def ground(x,y):
     h+=0.7*max(0,abs(y)-17)+0.55*max(0,-x-7)+0.62*max(0,x-68)
     return h
 
-def valley():
+def valley(source_only=False):
     m=Mesh()
     for i in range(181):
         x=-12+i*0.5
@@ -223,6 +223,8 @@ def valley():
             n=m.point((xx,y,ground(xx,y)),col)
             if i and j:
                 m.quad(n-114,n-1,n,n-113)
+    if source_only:
+        return m
     place(m.save("Valley",True,True))
 
 wood=(0.133,0.060,0.025)
@@ -239,16 +241,45 @@ def leaf(m,p,a,w,l,h,col):
     m.point(add(mid,radial(w,a-pi/2)),mul(col,0.91))
     m.quad(nd,nd+3,nd+2,nd+1)
 
-def oak(idx):
+def oak_silhouette(idx,wood_mesh,foliage,roots,bark):
+    spread,depth,height,lean,twist=[
+        (1.08,0.93,0.94,0.72,0.16),
+        (0.86,0.92,1.14,-0.87,-0.23),
+        (1.03,1.08,0.89,-1.16,0.27),
+        (0.93,0.84,1.09,1.29,-0.16)
+    ][idx]
+    for mesh in (wood_mesh,foliage):
+        for i,v in enumerate(mesh.v):
+            t=clamp((v.z-250)/920)
+            if t==0:
+                continue
+            a=twist*t
+            x=(v.x*cos(a)-v.y*sin(a))*(1+(spread-1)*t)
+            y=(v.x*sin(a)+v.y*cos(a))*(1+(depth-1)*t)
+            mesh.v[i]=V(x+lean*100*t,y+lean*41*sin(t*pi),250+(v.z-250)*height)
+    state=random.getstate()
+    random.seed(3217+idx)
+    for i,(a,end) in enumerate(roots):
+        if (i+idx)%3==0:
+            continue
+        bend=rand(0.25,0.49)*(-1 if i%2 else 1)
+        path=[radial(0.93,a,0.35),radial(1.31,a+bend*0.52,0.17),
+              radial(end*0.79,a+bend,0.024),radial(end,a+bend*0.83,-0.55)]
+        wood_mesh.tube(path,[0.19,0.138,0.079,0.027],mul(bark,rand(0.77,1.13)),5)
+    random.setstate(state)
+
+def oak(idx,source_only=False):
     m=Mesh()
     canopy=Mesh()
     hue=[(0.13,0.28,0.035),(0.059,0.174,0.045),(0.28,0.37,0.042),(0.084,0.226,0.082)][idx]
     bark=wood if idx!=3 else (0.32,0.25,0.145)
     p=[(0,0,-0.65),(0,0,0.23),(0.13,0,1.5),(0.42,0.16,3.55),(0.27,0.08,4.7),(-0.3,-0.16,6.1),(-0.93,0,8.35)]
     m.tube(p,[1.32,1.06,0.76,0.65,0.64,0.46,0.12],bark,12)
+    roots=[]
     for i in range(9):
         a=i*pi*2/9+rand(-0.28,0.28)
         end=rand(1.7,2.7)
+        roots.append((a,end))
         m.tube([radial(0.37,a,1.5),radial(0.92,a,0.37),radial(end*0.78,a+0.12,0.05),radial(end,a,-0.48)],[0.25,0.47,0.23,0.065],bark)
     for k in range(8):
         a=2.4*k+idx
@@ -269,10 +300,15 @@ def oak(idx):
             for j in range(5):
                 ang=a+j*1.257
                 v=add(center,radial(r*0.71,ang,rand(-0.54,0.42)))
+                rim=len(canopy.v)+5
                 canopy.crown(v,(0.99,0.88,0.72),mul(col,rand(0.72,1.22)),5)
                 for l in range(8):
-                    yaw=rand(0,pi*2)
-                    leaf(canopy,add(v,radial(rand(0.48,0.91),yaw,rand(-0.74,0.48))),yaw,rand(0.1,0.21),rand(0.3,0.62),rand(-0.32,0.34),mul(col,rand(0.73,1.42)))
+                    anchor=canopy.v[rim+l]
+                    origin=(anchor.x/100,anchor.y/100,anchor.z/100)
+                    yaw=atan2(origin[1]-v[1],origin[0]-v[0])+rand(-0.52,0.52)
+                    size=rand(0.72,1.06)
+                    fall=rand(-0.17,0.05)
+                    leaf(canopy,origin,yaw,size*rand(0.08,0.16),size*rand(0.25,0.47),fall+rand(-0.16,0.11),mul(col,rand(0.84,1.24)))
     crown_base=len(canopy.v)
     canopy.crown((-0.6,0,10.36),(3.3,3.1,2.4),mul(hue,1.38),11)
     for i in range(3):
@@ -282,6 +318,9 @@ def oak(idx):
             v=(anchor.x/100,anchor.y/100,anchor.z/100)
             angle=atan2(v[1],v[0]+0.6)+0.68*sin(a+j*2.4)
             leaf(canopy,v,angle,0.11,0.42,rand(-0.16,0.2),mul(hue,rand(0.74,1.37)))
+    oak_silhouette(idx,m,canopy,roots,bark)
+    if source_only:
+        return m,canopy
     return m.save("Oak"+str(idx),True,foliage=canopy)
 
 def rocks():

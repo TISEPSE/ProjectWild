@@ -70,6 +70,22 @@ Les noisetiers utilisent trois variantes de maillage générées explicitement p
 
 Le test `ProjectWild.Forest.Traverse` journalise les secteurs chargés et les instances actives au départ et au moulin. Ajouter `-ForestReturn` pour faire demi-tour et vérifier que les mêmes secteurs reviennent au départ. Ajouter `-CheckShrubs` hors profilage pour contrôler les trois niveaux de détail et photographier le buisson proche avant le départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
 
+## Finitions du sentier
+
+Après la conversion du sous-bois, exécuter [FinishAmberwood.py](../Tools/FinishAmberwood.py) avec le même commandlet Python et `-nullrhi` pour éviter la compilation de graphes incomplets pendant leur construction. Contrôler les matériaux sauvegardés dans une session de jeu séparée. Sur la scène déjà finalisée, `-MaterialsOnly` régénère les matériaux sans reconstruire la géométrie des chênes et du sentier.
+
+Le script réutilise la texture `Finish/T_Woodland` du dépôt. Pour la recréer, exécuter depuis la racine du projet la commande suivante avec Blender 5.3 installé, puis passer `-ReimportWoodland` au commandlet.
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --background --factory-startup --python-exit-code 1 --python .\Tools\AmberwoodSurface.py
+```
+
+[AmberwoodSurface.py](../Tools/AmberwoodSurface.py) génère `Saved/T_Woodland.tga` avec NumPy inclus dans Blender. Cette étape hors jeu regroupe les variations de pierre, de terre et d’écorce dans les canaux rouge, vert et bleu d’une texture de 1 024 × 1 024 pixels importée en masques linéaires. Les motifs et les maillages sont originaux. Aucune ressource externe à installer pour jouer.
+
+Geometry Script reconstruit les chênes à partir de la même graine que la vallée. Les détails du sentier sont placés par interpolation sur les triangles du terrain et regroupés dans `SM_TrailDetails`, sans collision. Ce maillage reste chargé sur ce parcours court. Le découper par secteurs avant de réutiliser cette méthode sur un trajet étendu.
+
+Lancer `FinishAmberwood.py` avec `-CheckTrees` dans une nouvelle session pour relire les maillages sauvegardés. La collision complexe utilise le niveau 0 à toutes les distances. La section du bois y est active et celle des feuilles inactive. Les niveaux 1 et 2 générés automatiquement ont les deux sections cochées après rechargement. Ils servent uniquement au rendu. Revoir ces options avant tout changement du niveau utilisé pour la collision.
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

@@ -88,6 +88,26 @@ Le premier essai de chargement a produit des pointes de 27 à 47 ms lors du retr
 
 Sources dans `Saved/Profiling/CSV` — `Profile(20261218_164313).csv`, `Profile(20261218_164352).csv` et `Profile(20261218_164447).csv`. Avant la refonte des buissons, un essai au stick a aussi présenté une pointe de 29,39 ms sans événement de collecte associé. Sa cause reste indéterminée.
 
+## Finitions du sentier du 18 décembre 2026
+
+Même trajet de 13,32 s avec caméra guidée en mode jeu d’UnrealEditor-Cmd Development. Résolution de 1 920 × 1 080 à 100 %, VSync désactivée. Les entrées sont simulées.
+
+| Mesure | Clavier | Stick gauche | Second passage clavier |
+| --- | --- | --- | --- |
+| Images | 2 153 | 2 221 | 2 209 |
+| Moyenne | 161,7 FPS | 166,7 FPS | 165,8 FPS |
+| Temps moyen par image | 6,19 ms | 6,00 ms | 6,03 ms |
+| Temps GPU moyen | 5,87 ms | 5,68 ms | 5,75 ms |
+| 99e centile | 7,88 ms | 8,29 ms | 7,95 ms |
+| Maximum | 41,18 ms | 21,97 ms | 11,07 ms |
+| Images au-delà de 8,33 ms | 15 | 20 | 8 |
+
+Le minimum de 120 FPS reste à atteindre. Les premiers passages clavier et stick sont plus lents que les essais précédents à 177,2 et 174,8 FPS. Le nombre moyen d’appels de rendu passe de 147 à 148. Ces trajets courts ne permettent pas d’attribuer les pointes aux matériaux. Refaire une série longue sur une version autonome.
+
+Sources locales dans `Saved/Profiling/CSV` — `Profile(20261218_170620).csv`, `Profile(20261218_170701).csv` et `Profile(20261218_170751).csv`.
+
+Les deux images de plus de 40 ms du premier passage clavier ne coïncident pas avec un chargement de secteur signalé dans le CSV. Le deuxième passage clavier ne reproduit pas ces pointes. La cause reste à identifier.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

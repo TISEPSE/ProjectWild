@@ -94,8 +94,12 @@ def shrub_levels():
 
 
 def detail_levels():
-    subsystem = u.get_default_object(u.StaticMeshEditorSubsystem)
     shrub_levels()
+    oak_levels()
+
+
+def oak_levels():
+    subsystem = u.get_default_object(u.StaticMeshEditorSubsystem)
     for name in ["Oak0", "Oak1", "Oak2", "Oak3"]:
         mesh = u.load_asset(forest.art + "/SM_" + name)
         sizes = [1.0, 0.52, 0.29]

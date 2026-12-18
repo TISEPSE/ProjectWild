@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Référence Guns ’n Goblins
+
+Baptiste a précisé l’importance de cette inspiration, déjà citée dans le document de conception. Consultation de la fiche Steam et de dix captures. Les [observations et la comparaison proposée](ART_DIRECTION.md) sont consignées dans le Hub sous ART-3. La traversée reste prioritaire. Aucun changement de jeu, aucune ressource externe importée et aucun nouveau test Unreal.
+
 ## 19 décembre 2026 — Premier paquet Windows autonome
 
 - **Compilation et cuisson (TSK-17)**. UE 5.8.4, Win64 Development, sources `e00273c`, deux actions parallèles. Avertissements de version MSVC, d’intégration Visual Studio et C4864 dans le moteur. Cuisson de 617 paquets en anglais sans erreur ni avertissement. BuildCookRun réussi en 215,44 s. Archive locale d’environ 920 Mio avec symboles. Aucun réglage du jeu modifié.

@@ -50,6 +50,10 @@ Baptiste valide un essai plus soigné du décor low poly sur le trajet existant.
 
 Baptiste demande de centraliser le suivi et la connaissance du projet dans ProjectWild Hub. Le développement et les tests restent locaux. Consulter le Hub à la reprise et actualiser les fiches après chaque étape. Les fiches importées reprennent l’historique du dépôt. Les validations dans le Hub sont réservées à Baptiste.
 
+## Référence indiquée le 19 décembre 2026
+
+Baptiste a insisté sur Guns ’n Goblins comme [inspiration principale](ART_DIRECTION.md). Le trajet de survie entre deux points éloignés reste le principe de ProjectWild. Les essais graphiques et les mécaniques de combat demandent un accord séparé.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

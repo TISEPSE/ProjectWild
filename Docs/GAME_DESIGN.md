@@ -2,7 +2,9 @@
 
 [Accueil](../README.md) · [Décisions](DECISIONS.md)
 
-ProjectWild est le nom provisoire d’un FPS fantastique original avec des éléments de RPG. Le joueur explore librement un monde en relief, exclusivement à la première personne. Guns ’n Goblins sert de référence pour le mélange de 2D et de 3D. Le jeu doit développer son identité propre.
+ProjectWild est le nom provisoire d’un FPS fantastique original avec des éléments de RPG. Le joueur explore librement un monde en relief, exclusivement à la première personne.
+
+Guns ’n Goblins est la [référence d’inspiration principale](ART_DIRECTION.md). Sa présentation sur Steam met en avant la survie face à des hordes et la reconstruction d’un bastion. Dans ProjectWild, la traversée reste l’objectif. La nature des rencontres, les armes et la progression restent à définir avec Baptiste.
 
 ## Survivre à la traversée
 

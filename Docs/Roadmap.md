@@ -32,6 +32,7 @@
 | 24. Trace CPU du sentier | [Deux séries de trois allers-retours](PERFORMANCE.md) au clavier simulé. Collecte de 24,2 ms en configuration habituelle et de 7,1 ms avec Python désactivé pour ce test. |
 | 25. Paquet Windows | Version Development du commit `e00273c` lancée sans éditeur. Les [tests automatisés des trois cartes](ARCHITECTURE.md) réussissent. [Capture de l’arche en 1080p](Amberwood/WindowsArche.png). |
 | 26. Mesures Windows | [Douze allers-retours en 1080p](PERFORMANCE.md). Sur 56 732 images, 17 dépassent le budget de 8,33 ms. Les pics de chaque série se produisent au deuxième aller. |
+| 27. Inspiration | [Guns ’n Goblins](ART_DIRECTION.md) devient la référence principale. Un essai visuel sous l’arche est proposé à Baptiste. |
 
 ## Priorité du premier prototype
 
@@ -43,6 +44,7 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 - [ ] Reproduire et corriger plus tard l’[impression de marche arrière de trois quarts](DIRECTIONAL_SPRITES.md) signalée sur L_Directions.
 - [x] Tester en simulation les deux postures près du chêne de gauche et le sprint sous l’arche dans les deux sens.
+- [ ] Recueillir l’avis de Baptiste sur la variante visuelle proposée pour l’arche avant de toucher aux textures ou à la lumière.
 - [ ] Examiner en jeu le raccord herbe-pierre au virage et la forme sombre au retour sous l’arche. Revoir la lisibilité du Scout et les racines avec les deux périphériques réels.
 - [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.

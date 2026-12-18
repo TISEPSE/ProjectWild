@@ -4,6 +4,18 @@
 
 Les paysages, la végétation, les bâtiments et les objets du décor sont en 3D stylisée. Les créatures, animaux et PNJ, y compris les boss et marchands, sont visibles en pixel art 2D. Les volumes 3D de navigation et de collision restent invisibles.
 
+## Inspiration principale — Guns ’n Goblins
+
+Baptiste a précisé cette priorité le 19 décembre 2026. La [fiche Steam de Guns ’n Goblins](https://store.steampowered.com/app/881940/Guns_n_Goblins/) présente le jeu de Lance et Argl. Voir également la fiche ART-3 du Hub. Les dix captures ont été consultées comme références visuelles. Aucune ressource du jeu n’a été importée.
+
+| Observation sur les captures | Piste pour ProjectWild, à valider |
+| --- | --- |
+| Au camp, le feu éclaire quelques personnages devant une forêt bleu-vert sombre. | Guider le regard vers une halte sur le chemin avec une lumière chaude localisée. |
+| Le sol, la maçonnerie et les armes présentent des motifs pixelisés. | Tester une taille de motif cohérente entre la terre, les pierres de l’arche et le sprite. Garder les volumes 3D lisibles en mouvement. |
+| Les créatures se détachent par leurs contours et leur contraste avec les plans lointains. | Vérifier que le Scout se repère sur fond de feuillage, même en dehors d’une zone éclairée. |
+
+**Premier essai proposé, en attente d’accord.** Garder la [vue actuelle de l’arche](Amberwood/WindowsArche.png) comme témoin. À cadrage identique, comparer une variante avec des textures de terre et de pierre plus pixelisées, un sous-bois plus sombre et une touche de lumière chaude. Refaire le trajet dans les deux sens pour vérifier les contours du Scout, le scintillement du sol et le budget de 8,33 ms par image en 1080p. Conserver le tracé, les collisions et les commandes.
+
 ## Vérifier l’intégration dans le décor
 
 | Situation | Résultat recherché |

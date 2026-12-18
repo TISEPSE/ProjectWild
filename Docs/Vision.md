@@ -6,6 +6,8 @@
 
 ProjectWild est un FPS fantastique en monde ouvert. Les décors sont en 3D stylisée. Les créatures, les animaux et les PNJ sont représentés en pixel art avec huit directions de vue.
 
+**Guns ’n Goblins** est la référence d’inspiration principale indiquée par Baptiste. Les [repères visuels](ART_DIRECTION.md) guident l’intégration des sprites dans le paysage et la lecture de la scène en vue subjective.
+
 Le joueur doit survivre pour rejoindre un point B très éloigné de son point de départ A. Cette traversée prendra plusieurs heures de jeu. Le monde ouvert doit donner de l’intérêt au trajet lui-même.
 
 Le déplacement doit rester plaisant sur la durée, à mi-chemin entre dynamisme et arcade. Le premier prototype se limite à une petite zone pour évaluer la physique, les sensations, la qualité visuelle et la fluidité au clavier-souris comme à la manette.

@@ -62,6 +62,10 @@ Ouvrir `Content/ProjectWild/Maps/L_Directions` dans le navigateur de contenu pui
 
 Le [test des sprites](Docs/DIRECTIONAL_SPRITES.md) reste séparé du parcours de déplacement, qui conserve son rôle de carte de démarrage.
 
+## Essayer la forêt
+
+Ouvrir `Content/ProjectWild/Maps/L_Amberwood` puis cliquer sur **Jouer**. Au départ, longer les racines du grand chêne de gauche et vérifier le contact avec le bois. Revenir sur le sentier, passer sous l’arche et suivre la montée vers le moulin. Refaire le trajet à la manette. Les [mesures de fluidité](Docs/PERFORMANCE.md) et les [tests automatisés](Docs/ARCHITECTURE.md) sont documentés séparément.
+
 ## Versionnement
 
 Le dépôt local utilise la branche `main`. Sur une nouvelle copie, exécuter `git lfs install --local` puis `git lfs pull` si des ressources LFS sont disponibles sur le dépôt distant.

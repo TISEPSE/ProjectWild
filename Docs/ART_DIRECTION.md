@@ -22,7 +22,11 @@ L’image partagée par Baptiste le 17 décembre 2026 est une référence explor
 
 Pour la traversée de ProjectWild, essayer un repère visible de loin qui disparaît derrière le relief puis réapparaît au détour du chemin. Observer si le joueur retrouve naturellement sa direction. Sur une courte portion, comparer la lisibilité d’un sprite en plein soleil et à l’ombre des arbres. Garder des pixels nets et vérifier l’ombre au sol pendant la marche.
 
-La forêt, le moulin, les gobelins et l’arme en bois et laiton illustrent cette ambiance. Leur présence dans le jeu, le rendu des mains et le niveau de détail restent ouverts.
+## Essai jouable dans L_Amberwood
+
+Deux chênes encadrent le départ. Une arche en pierre, des lanternes et un moulin fixe jalonnent le sentier. Les volumes à facettes utilisent des couleurs par sommet, une lumière chaude et une brume légère. Le personnage de test en pixel art permet de juger sa lisibilité dans le sous-bois. Les gobelins, les mains et l’arme de la référence restent à discuter.
+
+Les petites feuilles des chênes sont rattachées à la couronne. Au départ, vérifier de près que les feuilles ne traversent plus l’écorce, notamment à gauche. Observer aussi le raccord entre les fougères et les racines en s’accroupissant. La végétation reste statique.
 
 ## Pistes à valider
 

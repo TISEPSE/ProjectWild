@@ -26,13 +26,17 @@ Le développement du joueur et de sa carte de test a été autorisé. Les [valeu
 
 Baptiste a demandé l’accroupissement. Le prototype utilise une commande maintenue et une vitesse de 2,25 m/s, à ajuster après essai.
 
+## Essai de forêt des 17 et 18 décembre 2026
+
+Baptiste a autorisé une petite scène forestière jouable et demandé de vérifier les intersections du feuillage avec les arbres. La carte séparée `L_Amberwood` conserve le contrôleur existant. L’image fournie sert de référence exploratoire. La palette, l’éclairage et la composition de cet essai restent provisoires.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.
 - Dangers de la traversée, mécaniques de survie et conséquences d’un échec.
 
-- Protocole de mesure, choix du brouillard dans la scène et éventuelles options graphiques supplémentaires.
-- Composition de la forêt, palette, niveau de détail, rendu des mains et des armes.
+- Protocole de validation des performances, choix définitif du brouillard et éventuelles options graphiques supplémentaires.
+- Composition finale de la forêt, palette, niveau de détail, rendu des mains et des armes.
 - Gobelin comme première rencontre, comportement, combat, difficulté et butin.
 - Systèmes de progression, météo, cycle jour et nuit et ampleur du monde.
 

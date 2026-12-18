@@ -28,6 +28,16 @@ Depuis la racine du dépôt avec les variables du [README](../README.md), après
 
 Vérifier la ligne `Test Completed. Result={Success}` pour `ProjectWild.Player.Movement`. Le test injecte des événements dans le contrôleur, déplace le joueur et le repositionne pour isoler la montée et la collision. Le pas fixe sert à reproduire le test et ne mesure pas les performances.
 
+## Forêt de test
+
+`L_Amberwood` utilise le même personnage que `L_Movement`. Le [générateur](../Tools/BuildAmberwood.py) crée le relief, les éléments du décor et le matériau avec Python et Geometry Script fournis par Unreal. Le jeu charge les ressources enregistrées dans `Art/Environment/Amberwood`. Il ne lance aucun script Python. Le personnage de démonstration réutilise les ressources Scout du projet. Les limites invisibles utilisent le cube du moteur.
+
+Le générateur est destiné à une copie de travail où la carte et son dossier de ressources sont absents. Utiliser le commandlet Unreal `-run=pythonscript` avec `-script=<chemin absolu vers BuildAmberwood.py>`. Il refuse de remplacer la scène existante. Les coordonnées du script sont en mètres avant conversion en centimètres.
+
+Les quatre chênes séparent le bois et le feuillage en deux sections. Seul le bois participe aux collisions. Les petites plantes utilisent le profil `NoCollision`. Le test `ProjectWild.Forest.Traverse` balaie le bois et la couronne avec la capsule du personnage pour chaque variante et pour le chêne de gauche. Il vérifie le profil des petites plantes puis suit le chemin jusqu’à la clairière.
+
+La [commande de mesure](PERFORMANCE.md) utilise W simulé. Pour le test visuel à la manette, remplacer `-ProfileForest` par `-ForestPad -CaptureForest -UseFixedTimeStep -fps=45`. Le stick gauche est simulé. La caméra suit le chemin automatiquement dans les deux cas. Les captures sont dans `Saved/Screenshots/WindowsEditor`.
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

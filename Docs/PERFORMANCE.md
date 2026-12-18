@@ -27,6 +27,27 @@ Source locale ignorée par Git — `Saved/Profiling/CSV/Profile(20261217_212119)
 & "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project -game -windowed -ResX=1920 -ResY=1080 -NoVSync -ProfileCourse -unattended -nosound '-ExecCmds=r.ScreenPercentage,Automation RunTests ProjectWild.Player.Movement' '-TestExit=Automation Test Queue Empty'
 ```
 
+## Traversée de L_Amberwood du 18 décembre 2026
+
+Sur le PC cible, UnrealEditor-Cmd en mode jeu Development, fenêtre de 1920 × 1080, échelle de rendu 100 %, VSync désactivée. Le test maintient W et oriente la caméra le long du sentier après le chargement, sans téléportation, capture d’écran ni pas fixe.
+
+| Mesure | Valeur |
+| --- | --- |
+| Durée et nombre d’images | 13,32 s et 2 525 images |
+| Moyenne | 5,27 ms par image, soit 189,6 FPS |
+| 99e centile du temps par image | 7,00 ms |
+| Temps maximal | 11,39 ms sur la première image |
+| Images au-delà du budget de 120 FPS | 1 sur 2 525 |
+| Temps moyens du fil de jeu, du fil de rendu et du GPU | 2,18 ms, 5,26 ms et 5,04 ms |
+
+Le minimum de 120 FPS n’est pas tenu sur la première image du relevé. La moyenne couvre un seul passage court. Les deux parcours ont des géométries et des actions différentes. Les essais longs et la version autonome restent à mesurer.
+
+Source locale ignorée par Git — `Saved/Profiling/CSV/Profile(20261218_114234).csv`. Pour reproduire le relevé avec les variables du [README](../README.md), fermer l’éditeur après sauvegarde puis lancer la commande suivante.
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1920 -ResY=1080 -NoVSync -ProfileForest -NoScreenMessages -unattended -nosound -NoSaveConfig '-ExecCmds=r.ScreenPercentage,Automation RunTests ProjectWild.Forest.Traverse' '-TestExit=Automation Test Queue Empty'
+```
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Vision du jeu](Vision.md)
 
-## État au 17 décembre 2026
+## État au 18 décembre 2026
 
 | Étape | Résultat |
 | --- | --- |
@@ -21,6 +21,7 @@
 | 13. Premier parcours | Joueur FPS et carte L_Movement compilés et chargés. Test en mode jeu avec entrées simulées réussi. |
 | 14. Accroupissement | Ajout des commandes clavier et manette. Transition de caméra, vitesse et dégagement sous plafond testés en simulation. |
 | 15. Sprites | Carte L_Directions séparée, huit vues au repos et en marche. Test de rotation réussi en mode jeu. |
+| 16. Forêt | Carte L_Amberwood séparée, sentier jusqu’au moulin, chênes et personnage de test. Vérification automatisée des collisions et de la traversée. |
 
 ## Priorité du premier prototype
 
@@ -29,7 +30,7 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 ## Vérifications restantes
 
 - [ ] Reproduire et corriger plus tard l’[impression de marche arrière de trois quarts](DIRECTIONAL_SPRITES.md) signalée sur L_Directions.
-
+- [ ] Examiner les racines, le feuillage et la lisibilité du personnage en longeant les bords du sentier de L_Amberwood, debout et accroupi.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
 - [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.
@@ -38,14 +39,14 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 ## Phases du projet
 
-Les étapes 1 à 12 concernent les fondations. La phase 2 a commencé à l’étape 13 et la phase 3 à l’étape 15. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
+Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commencé aux étapes 13, 15 et 16. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
 
 | Phase | État | Prochain résultat attendu |
 | --- | --- | --- |
 | 1. Fondations | En place | Poursuivre le suivi des messages de démarrage de l’éditeur. |
 | 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
 | 3. Sprites | En cours | Évaluer les transitions en jouant, puis vérifier pentes, éclairage et lisibilité à distance. |
-| 4. Direction artistique | À venir | Évaluer une première forêt, l’intégration des sprites et les temps par image. |
+| 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |
 | 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
 | 7. Monde ouvert | Ultérieure | Étendre progressivement le trajet de A à B, tester le rythme de la traversée et le chargement par zones. |

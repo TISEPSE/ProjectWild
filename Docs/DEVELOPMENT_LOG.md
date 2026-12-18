@@ -2,6 +2,25 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 17 et 18 décembre 2026 — Première traversée en forêt
+
+Ajout de `L_Amberwood` et de 17 ressources Unreal créées pour le projet avec le [générateur](../Tools/BuildAmberwood.py). Le sentier passe sous une arche et monte jusqu’au moulin. Le personnage Scout est réutilisé comme repère visuel. La carte de démarrage reste `L_Movement`. Aucun changement des commandes.
+
+Après le signalement de Baptiste, déplacement des feuilles qui traversaient l’écorce vers la couronne des quatre variantes de chêne. Séparation des collisions du bois et du feuillage. Le premier test a détecté 1 302 plantes dont le profil pouvait encore bloquer le joueur après rechargement. Application explicite de `NoCollision`, dégagement de la végétation autour des racines et des pierres, ajustement de l’assise des arbres sur les pentes.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Le compilateur MSVC 14.52 reste plus récent que la version recommandée par Unreal. Le [test de traversée](ARCHITECTURE.md) vérifie les quatre variantes, le chêne à gauche du départ et les profils des plantes. La caméra est pilotée par le test.
+
+Résultats de `ProjectWild.Forest.Traverse` dans UnrealEditor-Cmd en mode jeu après rechargement de la carte corrigée.
+
+| Entrée | Vérification |
+| --- | --- |
+| Stick gauche simulé | Réussite en 1280 × 720 au pas fixe de 45 Hz. Clairière atteinte en 13,31 s de simulation. Les captures du départ et de l’arche montrent le tronc gauche et les deux piliers dégagés. |
+| Clavier simulé | Réussite en 1920 × 1080 sans pas fixe. Clairière atteinte en 13,32 s. [Mesure](PERFORMANCE.md) de 189,6 FPS en moyenne, une image hors budget. |
+
+Les deux passages restent au sol. L’éditeur a ensuite ouvert `L_Amberwood`. Le contrôle de la carte indique zéro erreur et zéro avertissement. Les 20 messages d’erreur des tests automatiques au démarrage de l’éditeur persistent. Les 18 nouveaux fichiers Unreal sont suivis par Git LFS.
+
+À vérifier en jouant au clavier-souris puis avec une manette physique, notamment en longeant les racines. Aucune mesure en version autonome. Le problème de marche de trois quarts sur `L_Directions` reste différé.
+
 ## 17 décembre 2026 — Sprites directionnels
 
 Ajout de Paper2D au module, du composant directionnel et de la carte indépendante L_Directions. Les deux textures de test ont été créées pour le projet et leurs sources PNG sont dans SourceArt/Scout. Le mannequin provisoire ne fixe ni le style du jeu ni le choix du premier ennemi.

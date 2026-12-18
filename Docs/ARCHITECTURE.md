@@ -12,6 +12,25 @@ La carte de démarrage `L_Movement` mesure 60 × 40 m. Le mode `AWildGameMode` u
 
 Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le parcours `L_Movement` reste monolithique. Amberwood utilise des sous-niveaux Unreal. World Partition reste prévu pour l’extension du monde.
 
+## Diagnostic des tests internes au démarrage
+
+Avec les variables du README, exécuter la commande ci-dessous une fois avec `fr`, puis avec `en`. Le paramètre de langue vaut pour ce processus. L’éditeur de diagnostic se ferme une fois le démarrage terminé.
+
+```powershell
+$langue = 'fr'
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project /Game/ProjectWild/Maps/L_Amberwood -nullrhi -unattended -nosound -nosplash -NoSaveConfig -NoAutoLoadPackages "-culture=$langue" '-LogCmds=LogAutomationTest VeryVerbose,LogAutomationController VeryVerbose,LogAutomationCommandLine VeryVerbose' -ExecCmds=QUIT_EDITOR '-TestExit=Startup complete.' "-abslog=$PWD\Saved\Logs\Boot-$langue.log"
+```
+
+Le 19 décembre 2026, le journal détaillé associe les messages génériques à trois tests internes exécutés avant le chargement de la carte.
+
+| Test Unreal | Échecs de condition en français | En anglais |
+| --- | ---: | ---: |
+| `FUnifiedErrorTest_CreateErrorMessage` | 7 | 0 |
+| `FUnifiedErrorTest_CreateErrorMessageWithContext` | 4 | 0 |
+| `FStructuredLogFormatTest` | 9 | 0 |
+
+Les mêmes 20 messages existent sur Entry en français. Sur Amberwood, les trois tests réussissent avec `-culture=en`. Les deux contrôles de carte sont propres, avec code de sortie 0. Le résultat varie donc avec la culture de la session sur ce poste. Ce test n’isole pas la chaîne traduite ni le paramètre de formatage en cause. Ne pas filtrer globalement les erreurs des tests. Aucune modification du moteur ou de la langue par défaut.
+
 ## Commandes Enhanced Input
 
 `AWildCharacter` crée son contexte et ses six actions en mémoire. Le déplacement, le sprint, le saut et l’accroupissement sont communs aux deux périphériques. La souris fournit un déplacement relatif et le stick droit une vitesse angulaire intégrée sur le temps de l’image. Les sticks utilisent une zone morte radiale. Le déplacement est limité à une norme de 1 et projeté selon le lacet. Le contexte est retiré quand le joueur quitte le personnage.

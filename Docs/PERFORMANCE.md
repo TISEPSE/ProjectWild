@@ -136,7 +136,7 @@ Les [résultats par boucle](Amberwood.html) montrent la variabilité des passage
 - Les marqueurs de nettoyage mémoire coïncident avec des pointes distinctes. Sur la première série clavier, pics de 34,00 et 26,46 ms. Sur la série au stick, pic de 27,98 ms. Sur le contrôle clavier, pic de 28,55 ms. Ces quatre pics apparaissent une image après le marqueur. L’ordre des échantillons entre fils peut différer.
 - Sur les 56 002 images des trois séries, 96 dépassent le budget. Aucune des 105 images autour des demi-tours marqués ne dépasse le budget. Une des 105 images autour du chargement actif le dépasse. L’absence de marqueur ne permet pas d’exclure un travail asynchrone.
 - La comparaison porte sur les deux images précédant et suivant chaque événement, et sur l’image de l’événement. Les fenêtres peuvent se recouper. Le chargement actif comprend les niveaux en chargement, en cours d’affichage ou de masquage. Les niveaux en attente de nettoyage sont comptés séparément. Ces associations temporelles ne démontrent pas à elles seules une causalité.
-- Prochaine vérification proposée dans Unreal Insights, avec une trace CPU autour des collectes et des attentes du fil de jeu. Le seuil de 120 FPS minimum reste à atteindre. Les résultats décrivent des entrées simulées dans l’éditeur. Les périphériques réels et une version Windows autonome restent à tester.
+- Le relevé suivant examine le coût des collectes avec Unreal Insights. Le seuil de 120 FPS minimum reste à atteindre.
 
 ### Recalcul des mesures
 
@@ -145,6 +145,39 @@ Depuis la racine du dépôt, utiliser Python 3 et les CSV locaux. L’[analyseur
 ```powershell
 py -3 Tools/AnalyzeForest.py 'Saved/Profiling/CSV/Profile(20261218_172916).csv' 'Saved/Profiling/CSV/Profile(20261218_173232).csv' 'Saved/Profiling/CSV/Profile(20261218_173552).csv'
 ```
+
+## Collecte mémoire dans Amberwood le 19 décembre 2026
+
+Deux sessions réussies de trois allers-retours au clavier simulé, environ 80 s chacune. Éditeur en mode jeu, 1920 × 1080 à 100 %, trace CPU active, première boucle incluse. Séparer ces résultats des essais sans trace du 18 décembre.
+
+| Session | Images | FPS moyens | 99e centile | Pire image | Images au-delà de 8,33 ms | Collecte sur le fil de jeu |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AmberCPU19, réglages habituels | 13 843 | 172,87 | 7,64 ms | 26,33 ms | 24 | 24,201 ms |
+| AmberNoPyCheck, `-DisablePython` | 13 904 | 173,63 | 7,45 ms | 9,52 ms | 2 | 7,054 ms |
+
+La pire image de chaque session coïncide avec l’unique collecte repérée sur le trajet. Dans la première, Unreal Insights mesure 9,626 ms pour Python, 12,666 ms pour identifier les objets encore accessibles et 1,464 ms pour rassembler les objets inaccessibles. Dans la seconde, la phase Python est absente, les deux autres durent 5,205 et 1,461 ms. La variation de la durée totale dépasse donc le temps passé directement dans Python. Une seule paire de mesures ne permet pas de prévoir un gain reproductible.
+
+La plus longue attente nommée dans chaque collecte est `FTaskBase::WaitImpl_StateChangeEvent_WaitFor`, respectivement 1,043 et 1,256 ms. Ces durées sont déjà comprises dans le total. Pour les retrouver, exporter les mêmes colonnes en filtrant par `-timers=*Wait*,*Sleep*,*Stall*,*Sync*,*Idle*` puis examiner les intervalles contenus dans chaque collecte.
+
+Le premier essai sans Python, AmberNoPy19, est exclu. Le personnage s’est immobilisé vers X = 11,53 m au troisième aller et le test a expiré après 120 s malgré un code de sortie 0. La cause reste inconnue. La reprise avec les mêmes arguments a réussi. Le pic antérieur de 597,61 ms reste inexpliqué.
+
+Les exports CPU sont lisibles. Insights signale des erreurs `[MemAlloc] TagTracker` sans événements d’allocation enregistrés. Aucune conclusion sur les allocations. Le module Python est déclaré `UncookedOnly`. Le drapeau de diagnostic reste limité à ces processus. Mesurer ensuite la version Windows autonome et vérifier les commandes réelles. **Le minimum de 120 FPS reste à valider.**
+
+### Reproduire la comparaison
+
+Utiliser la commande de traversée en 1080p avec `-ProfileForest -ForestLoops=3 -trace=cpu,frame,bookmark` et un fichier de trace absolu `-tracefile=<chemin.utrace>`. Pour la seconde passe, ajouter uniquement `-DisablePython` et choisir un autre nom de fichier. Vérifier `Test Completed. Result={Success}` dans chaque journal avant de comparer les mesures. Les fichiers de trace restent locaux dans `Saved/Profiling`.
+
+Exemple PowerShell depuis la racine du dépôt, après avoir défini `$engine` comme dans le guide. Adapter le nom de la trace et du CSV de jeu. Utiliser un chemin de sortie sans espace pour cette commande.
+
+```powershell
+$trace = "$PWD\Saved\Profiling\AmberCPU19.utrace"
+$export = "$PWD\Saved\Profiling\AmberCPU19GC.csv"
+$commande = "TimingInsights.ExportTimingEvents $export -columns=ThreadName,TimerName,StartTime,EndTime,Duration,Depth -threads=GameThread -timers=*Garbage*,*Reachab*,*Purge*,*MarkAs*,*GC*,*Collect*"
+& "$engine\Binaries\Win64\UnrealInsights.exe" "-OpenTraceFile=$trace" -NoUI -AutoQuit -unattended "-ExecOnAnalysisCompleteCmd=$commande" | Out-Null
+py -3 Tools/AnalyzeForest.py 'Saved/Profiling/CSV/Profile(20261219_000644).csv' --insights $export
+```
+
+Le champ `trace_collections` regroupe les phases du fil de jeu contenues dans `ConditionalCollectGarbage` et comportant une analyse des objets accessibles. Les temps sont inclusifs. Ne pas additionner le temps total et ses sous-phases. Le CSV de jeu et la trace ont des origines temporelles différentes. Utiliser des fichiers de la même session et vérifier la concordance des événements.
 
 ## État initial de l’éditeur avant configuration
 

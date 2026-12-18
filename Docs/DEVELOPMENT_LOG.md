@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Origine des messages de démarrage et temps de collecte
+
+- **TSK-13**. Les 20 messages en français viennent de trois [tests internes Unreal](ARCHITECTURE.md). Même résultat sur Entry et Amberwood. Sur Amberwood les trois réussissent en anglais et les contrôles de carte sont propres dans les deux langues. Les messages persistent en français. Le premier processus de diagnostic sur Entry a nécessité une fermeture forcée après le contrôle. Les deux essais sur Amberwood se sont fermés normalement.
+- **TSK-22**. Ajout de `--insights` à `Tools/AnalyzeForest.py`. [Comparaison CPU](PERFORMANCE.md) de deux séries réussies de trois allers-retours en 1080p sous l’éditeur. Collecte de 24,201 ms avec Python dont 9,626 ms dans Python, puis 7,054 ms sans Python. Les traces ne permettent pas d’étudier les allocations.
+- **Clavier simulé**. Un autre essai sans Python a expiré après immobilisation au troisième aller. Série exclue. Le pic de 597,61 ms du 18 décembre reste à reproduire.
+- **Manette**. Aucun nouvel essai. Clavier-souris et manette physiques restent à tester.
+- Aucun changement du jeu, du moteur ou de la configuration. Aucune recompilation C++. Prochain contrôle proposé sur une version Windows autonome, avant de conclure sur les 120 FPS minimum.
+
 ## 18 décembre 2026 — Inspection et endurance dans Amberwood
 
 Tâches `TSK-11` et `TSK-12` du jalon `MS-5`. Extension de `ProjectWild.Forest.Traverse` dans les tests de développement. Ajout du [traitement des CSV](../Tools/AnalyzeForest.py) et d’une [galerie locale](Amberwood.html) avec dix captures originales suivies par LFS. Aucun changement de gameplay, de décor ni de réglage graphique.

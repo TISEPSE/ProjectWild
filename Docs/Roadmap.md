@@ -2,13 +2,13 @@
 
 [Accueil](../README.md) · [Vision du jeu](Vision.md)
 
-## État au 18 décembre 2026
+## État au 19 décembre 2026
 
 | Étape | Résultat |
 | --- | --- |
 | 1. Inspection | Structure, sources C++ et configuration vérifiées. Compilation de ProjectWildEditor Win64 Development réussie avant la reprise avec `-MaxParallelActions=2`. |
 | 2. Ouverture | UE 5.8.4 a chargé le module ProjectWild et la carte Entry. Le contrôle de la carte a signalé 0 erreur et 0 avertissement. |
-| 3. Diagnostic | Le journal contient 20 messages `LogAutomationTest: Error: Condition failed`. Le démarrage s’est terminé. Le test responsable reste inconnu. |
+| 3. Diagnostic | Le démarrage s’est terminé malgré 20 messages de tests internes. Voir le diagnostic à l’étape 23. |
 | 4. Outils | Git 2.56.1 et Git LFS 3.8.1 détectés dans PowerShell. |
 | 5. Dépôt | Branche main créée. Exclusions et attributs LFS vérifiés sur des chemins de test. |
 | 6. Premier commit | Commit local `476d21f` de 10 fichiers, après retrait du jeton Android. |
@@ -28,6 +28,8 @@
 | 20. Finitions du sentier | Quatre silhouettes de chêne, racines ramifiées, sol, écorce et pierres texturés. Petites fleurs et débris végétaux au bord du chemin. Rendu à évaluer en mouvement. |
 | 21. Suivi du projet | ProjectWild Hub centralise les jalons, les tâches et la documentation. La fiche de reprise est `AIW-2`. Le jeu reste développé et testé localement. |
 | 22. Inspection et endurance | Douze allers-retours mesurés et deux inspections à pas fixe, entrées simulées. [Dix captures et mesures](Amberwood.html). Quatre pics proches des nettoyages mémoire et une pointe isolée de 597,61 ms. |
+| 23. Démarrage en français et en anglais | [Trois tests internes Unreal](ARCHITECTURE.md) expliquent les 20 messages en français. Contrôles de carte propres dans les deux langues sur Amberwood. |
+| 24. Trace CPU du sentier | [Deux séries de trois allers-retours](PERFORMANCE.md) au clavier simulé. Collecte de 24,2 ms en configuration habituelle et de 7,1 ms avec Python désactivé pour ce test. |
 
 ## Priorité du premier prototype
 
@@ -44,9 +46,11 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
 - [x] Relever les temps par image, la mémoire et les nettoyages sur plusieurs minutes de trajets répétés entre le départ et le moulin.
-- [ ] Examiner les attentes du fil de jeu avec Unreal Insights. Tester des demi-tours aux limites exactes des secteurs et vérifier les changements de détail en sprint et sur les profils supérieurs.
+- [x] Examiner les collectes et les attentes du fil de jeu avec Unreal Insights.
+- [ ] Rechercher séparément la pointe de 597,61 ms et l’immobilisation au troisième aller lors d’un essai automatisé. Vérifier les entrées si le blocage revient.
+- [ ] Tester des demi-tours aux limites exactes des secteurs et vérifier les changements de détail en sprint et sur les profils supérieurs.
 - [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.
-- [ ] Identifier le test à l’origine des 20 messages et évaluer son impact.
+- [x] Identifier les tests à l’origine des 20 messages et vérifier leur effet sur le démarrage et le contrôle de carte.
 - [x] Vérifier le suivi LFS de la carte et des neuf instances de matériau.
 
 ## Phases du projet
@@ -55,7 +59,7 @@ Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commenc�
 
 | Phase | État | Prochain résultat attendu |
 | --- | --- | --- |
-| 1. Fondations | En place | Poursuivre le suivi des messages de démarrage de l’éditeur. |
+| 1. Fondations | En place | Surveiller les nouveaux messages de démarrage en distinguant les trois tests connus en français. |
 | 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
 | 3. Sprites | En cours | Évaluer les transitions en jouant, puis vérifier pentes, éclairage et lisibilité à distance. |
 | 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |

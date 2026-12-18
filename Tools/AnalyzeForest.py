@@ -49,6 +49,34 @@ def summary(frames):
     }
 
 
+def collection_scopes(path):
+    phases = {
+        "PyUtil::CollectGarbage": "python_ms",
+        "FRealtimeGC_PerformReachabilityAnalysis": "reachability_ms",
+        "GatherUnreachableObjects": "gather_ms",
+    }
+    scopes = []
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.DictReader(stream)
+        if not {"ThreadName", "TimerName", "StartTime", "EndTime", "Duration"}.issubset(rows.fieldnames or []):
+            raise ValueError("Missing timing columns in Insights export")
+        for row in rows:
+            name = row["TimerName"]
+            if row["ThreadName"] != "GameThread" or (name not in phases and name != "ConditionalCollectGarbage"):
+                continue
+            start = float(row["StartTime"])
+            end = float(row["EndTime"])
+            duration = float(row["Duration"])*1000
+            if not all(math.isfinite(x) for x in (start, end, duration)) or end < start or duration < 0:
+                raise ValueError(f"Invalid timing event at line {rows.line_num}")
+            if name == "ConditionalCollectGarbage":
+                scopes.append({"start_s": start, "end_s": end, "total_ms": round(duration, 3)})
+            elif scopes and scopes[-1]["start_s"] <= start and end <= scopes[-1]["end_s"]:
+                key = phases[name]
+                scopes[-1][key] = round(scopes[-1].get(key, 0) + duration, 3)
+    return [scope for scope in scopes if "reachability_ms" in scope]
+
+
 def analyze(path):
     frames = list(read_frames(path))
     if not frames or "csvprofile stop" not in frames[-1][-1].lower():
@@ -101,5 +129,17 @@ def analyze(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("files", nargs="+", type=Path)
-    for file in parser.parse_args().files:
-        print(json.dumps(analyze(file), ensure_ascii=False))
+    parser.add_argument("--insights", type=Path, help="GameThread timing events CSV for a single capture")
+    args = parser.parse_args()
+    if args.insights and len(args.files) != 1:
+        parser.error("Use one capture per Insights export")
+    for file in args.files:
+        result = analyze(file)
+        if args.insights:
+            try:
+                result["trace_collections"] = collection_scopes(args.insights)
+            except (OSError, ValueError) as error:
+                parser.error(str(error))
+            if not result["trace_collections"]:
+                parser.error("No complete reachability analysis found in the trace export")
+        print(json.dumps(result, ensure_ascii=False))

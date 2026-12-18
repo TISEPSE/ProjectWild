@@ -2,6 +2,15 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Variante jouable de l’arche
+
+- **TSK-24**. Essai autorisé par Baptiste, commit `f09e8cd`. [Matériaux et éclairage](ARCHITECTURE.md) locaux appliqués par Unreal, sans changement du contrôleur, des maillages ni des réglages globaux. Réutilisation de la texture du projet. Le deuxième essai atténue le damier de terre et l’éclairage du pilier droit.
+- **Éditeur**. Trois allers-retours à pas fixe au clavier simulé, témoin puis deux variantes successives. Rechargement de la carte finale et contrôle des matériaux, de la zone d’ombre et des lumières réussis. [Comparaison interactive](Arche.html) à cadrage identique avec quatre images sous Git LFS. Commandes du comparateur testées par script.
+- **Windows**. BuildCookRun réussi en 37,36 s. Avertissement d’intégration Visual Studio. Cuisson de 619 paquets sans erreur ni avertissement. Lancement vérifié avec la commande du raccourci et des options d’automatisation. Témoin `e00273c` conservé. Aucune modification des sources C++.
+- **Clavier simulé**. Aller-retour de contrôle puis deux séries chronométrées de trois boucles sur la variante. Trois boucles de contrôle sur le témoin.
+- **Stick simulé**. Trois allers-retours chronométrés sur la variante. [Résultats Windows](PERFORMANCE.md) séparés des captures. Les tests de collision et de changement des secteurs passent. Le minimum de 120 FPS reste à atteindre.
+- **À vérifier avec Baptiste**. Clavier-souris et manette physiques, scintillement de la terre, lisibilité du Scout et confort de la transition vers la clairière. Aucun déploiement de ce style hors de la zone d’essai.
+
 ## 19 décembre 2026 — Référence Guns ’n Goblins
 
 Baptiste a précisé l’importance de cette inspiration, déjà citée dans le document de conception. Consultation de la fiche Steam et de dix captures. Les [observations et la comparaison proposée](ART_DIRECTION.md) sont consignées dans le Hub sous ART-3. La traversée reste prioritaire. Aucun changement de jeu, aucune ressource externe importée et aucun nouveau test Unreal.

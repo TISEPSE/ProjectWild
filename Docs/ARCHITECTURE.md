@@ -119,6 +119,23 @@ Geometry Script reconstruit les chênes à partir de la même graine que la vall
 
 Lancer `FinishAmberwood.py` avec `-CheckTrees` dans une nouvelle session pour relire les maillages sauvegardés. La collision complexe utilise le niveau 0 à toutes les distances. La section du bois y est active et celle des feuilles inactive. Les niveaux 1 et 2 générés automatiquement ont les deux sections cochées après rechargement. Ils servent uniquement au rendu. Revoir ces options avant tout changement du niveau utilisé pour la collision.
 
+## Variante de l’arche dans Amberwood
+
+[ArchPass.py](../Tools/ArchPass.py) s’exécute après les finitions sur la carte existante. Il réutilise la texture de masques `T_Woodland` et crée deux matériaux dans `Finish/Arch`. Il applique les matériaux sur les composants du niveau, sans réécrire les maillages. Le script retrouve les acteurs par leur libellé et régénère ses deux graphes à chaque application.
+
+- `M_ArchTrail` conserve le sol d’origine en dehors de la zone. La zone s’étend progressivement de X = 1 à 29 m, jusqu’à 9 m de l’axe du chemin. Elle atteint sa pleine intensité entre 7,5 et 22,5 m à moins de 4 m du centre. Le motif utilise des cellules d’environ 8 × 7 cm. Le calcul du motif supplémentaire est évité hors zone.
+- `M_ArchStone` utilise une projection par face dans le repère local, des cellules de 5 cm, les couleurs des sommets et une émission sur les ornements. Les deux matériaux utilisent les dérivées des coordonnées avant discrétisation pour choisir les niveaux de texture et atténuer la grille en vue rasante ou lointaine.
+- `Arch_Shade` est un volume de post-traitement local centré à X = 14 m. Le fondu s’étend sur 7,4 m. `Arch_Ember` est un point lumineux sans ombres, de rayon 3,65 m avec extinction à 17,5 m. Le premier réverbère et la seconde trouée de lumière sont ajustés. Aucun changement de la configuration globale.
+
+Avec les variables du README, la commande suivante vérifie la carte enregistrée. Enlever `-CheckArch` uniquement pour appliquer la variante et sauvegarder le niveau.
+
+```powershell
+$script = (Resolve-Path .\Tools\ArchPass.py).Path
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project -run=pythonscript "-script=$script" -nullrhi -unattended -NoSaveConfig -culture=en -CheckArch
+```
+
+Pour reproduire les [vues comparées](Arche.html), utiliser la commande de traversée 1080p avec `-ForestReturn -CaptureForest -UseFixedTimeStep -fps=45` sans `-ProfileForest`. Les captures à pas fixe servent uniquement à comparer le cadrage. Mesurer les temps par image séparément dans le paquet Windows.
+
 ## Version Windows Development
 
 Depuis la racine du dépôt, définir `$engine` et `$project` comme dans le [guide](../README.md). Utiliser un nouveau dossier de sortie pour chaque version. Conserver le dossier Windows complet avec les données du jeu. L’option `-culture=en` vise le processus de cuisson pour éviter les échecs de tests internes en français. Elle ne modifie pas la langue par défaut du projet.

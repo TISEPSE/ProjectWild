@@ -14,7 +14,11 @@ Baptiste a précisé cette priorité le 19 décembre 2026. La [fiche Steam de Gu
 | Le sol, la maçonnerie et les armes présentent des motifs pixelisés. | Tester une taille de motif cohérente entre la terre, les pierres de l’arche et le sprite. Garder les volumes 3D lisibles en mouvement. |
 | Les créatures se détachent par leurs contours et leur contraste avec les plans lointains. | Vérifier que le Scout se repère sur fond de feuillage, même en dehors d’une zone éclairée. |
 
-**Premier essai proposé, en attente d’accord.** Garder la [vue actuelle de l’arche](Amberwood/WindowsArche.png) comme témoin. À cadrage identique, comparer une variante avec des textures de terre et de pierre plus pixelisées, un sous-bois plus sombre et une touche de lumière chaude. Refaire le trajet dans les deux sens pour vérifier les contours du Scout, le scintillement du sol et le budget de 8,33 ms par image en 1080p. Conserver le tracé, les collisions et les commandes.
+**Variante jouable du 19 décembre.** Baptiste a autorisé cet essai local. [Comparer les deux rendus en 1080p](Arche.html) en déplaçant la ligne sur chaque vue. Le témoin et la variante ont été capturés au même pas fixe dans UnrealEditor-Cmd. La [première capture Windows](Amberwood/WindowsArche.png) reste disponible séparément.
+
+Les pierres prennent une teinte d’ardoise et les ornements ressortent sur les bannières. Une lumière ambrée éclaire le pilier droit. Le passage est plus sombre que la clairière. Sur le premier essai, le sol formait un damier trop marqué. La variante jouable réintroduit une partie de la terre d’origine entre les motifs. Les [matériaux et l’éclairage](ARCHITECTURE.md) sont propres à ProjectWild.
+
+À revoir en jouant dans les deux sens, au clavier-souris et à la manette. Examiner le scintillement de la terre, la transition entre les zones de lumière et les contours du Scout près des racines. Le choix du rendu définitif reste ouvert.
 
 ## Vérifier l’intégration dans le décor
 

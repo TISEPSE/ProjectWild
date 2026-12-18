@@ -54,6 +54,10 @@ Baptiste demande de centraliser le suivi et la connaissance du projet dans Proje
 
 Baptiste a insisté sur Guns ’n Goblins comme [inspiration principale](ART_DIRECTION.md). Le trajet de survie entre deux points éloignés reste le principe de ProjectWild. Les essais graphiques et les mécaniques de combat demandent un accord séparé.
 
+## Variante de l’arche autorisée le 19 décembre 2026
+
+Baptiste autorise une comparaison locale de la terre et des pierres pixelisées, d’un sous-bois assombri et d’une lumière ambrée dans Amberwood. Conserver le tracé, les collisions et les commandes. L’extension de ce rendu au reste du monde demande un nouvel accord.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

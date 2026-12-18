@@ -80,13 +80,15 @@ Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte pr
 
 ## Jouer hors éditeur sous Windows
 
-Sur le poste de développement, double-cliquer sur le raccourci local `Saved\Packages\e00273c\Windows\Amberwood.lnk`. Il ouvre directement la forêt en 1080p. Pour démarrer le même paquet depuis PowerShell, exécuter cette commande dans `C:\Dev\ProjectWild`.
+Sur le poste de développement, double-cliquer sur le raccourci local `Saved\Packages\f09e8cd\Windows\Amberwood.lnk`. Il ouvre directement la forêt en 1080p. Pour démarrer le même paquet depuis PowerShell, exécuter cette commande dans `C:\Dev\ProjectWild`.
 
 ```powershell
-& ".\Saved\Packages\e00273c\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
+& ".\Saved\Packages\f09e8cd\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
 ```
 
 Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
+
+Le paquet `f09e8cd` contient la variante de l’arche. Le paquet `e00273c` reste disponible comme témoin. [Comparer les deux rendus](Docs/Arche.html) à l’aide du curseur, près du Scout puis au passage de l’arche.
 
 ## Versionnement
 

@@ -201,6 +201,25 @@ Paquet Win64 Development `e00273c`, UE 5.8.4, PC cible, Direct3D 12. Fenêtre de
 
 Ces valeurs sont celles des compteurs CSV du processus. Les deux essais ne suffisent pas pour conclure sur la stabilité mémoire à long terme. Fichiers locaux dans `Saved/Packages/e00273c/Windows/ProjectWild/Saved/Profiling/CSV` avec les noms `Profile(20261219_002455).csv` et `Profile(20261219_002746).csv`, respectivement clavier et stick.
 
+## Variante de l’arche en version Windows le 19 décembre 2026
+
+Paquets Development sur le même PC cible, Direct3D 12 en 1 920 × 1 080 à 100 %, mêmes réglages du projet. Script [TestWindows.ps1](../Tools/TestWindows.ps1) avec `-Loops 3`, VSync et son coupés, fenêtre demandée masquée, sans capture ni pas fixe. Chaque ligne inclut les trois allers-retours, environ 80 s. Les deux contrôles clavier ont été relancés à la suite dans l’ordre témoin puis variante.
+
+| Version | Commande simulée | Images | FPS moyens | GPU moyen | 99ᵉ centile | Pic | Plus de 8,33 ms | Plus de 16,67 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Variante | Clavier | 13 568 | 169,45 | 5,632 ms | 7,46 ms | 32,27 ms | 100 | 33 |
+| Variante | Stick | 13 717 | 171,27 | 5,575 ms | 7,08 ms | 16,93 ms | 28 | 1 |
+| Témoin | Clavier de contrôle | 13 987 | 174,66 | 5,469 ms | 6,85 ms | 13,86 ms | 22 | 0 |
+| Variante | Clavier de contrôle | 13 966 | 174,38 | 5,484 ms | 6,61 ms | 8,21 ms | 0 | 0 |
+
+Le premier essai clavier de la variante concentre 92 des 100 dépassements au troisième aller-retour. Le pic de 32,27 ms se situe vers X = 10,45 m sur le retour. Le GPU indique 23,85 ms sur cette image. Au stick, le maximum de 16,93 ms arrive vers X = 17,78 m au retour. Ces pics ne coïncident pas avec les marqueurs de nettoyage.
+
+Sur les deux derniers contrôles au clavier, le temps GPU moyen passe de 5,469 à 5,484 ms sur le parcours entier. Sur la partie où la caméra traverse le volume sans fondu (X entre 8,6 et 19,4 m), il passe de 5,460 à 5,558 ms. Les deux contrôles restent sous 8,33 ms par image sur cette portion. Le maximum du témoin apparaît au deuxième aller vers X = 31,72 m, près du pic précédent à 32,22 m. Le contrôle final de la variante reste sous le budget sur les 13 966 images. La variation entre les deux séries de la variante empêche d’attribuer les ralentissements à un seul changement visuel.
+
+**Les 120 FPS minimum restent à atteindre.** Les mesures correspondent à des entrées simulées. Vérifier les variations en jeu avec les deux périphériques réels. Les prises du [comparateur](Arche.html) sont distinctes des relevés.
+
+Les CSV restent dans `ProjectWild/Saved/Profiling/CSV` sous chaque paquet. Noms au format `Profile(20261219_HHMMSS).csv`. Dans l’ordre du tableau, les heures sont `004637`, `004807`, `004942` et `005115`.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

@@ -15,6 +15,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "InputKeyEventArgs.h"
+#include "ProfilingDebugging/CsvProfiler.h"
+#include "UObject/UObjectGlobals.h"
 #include "UnrealClient.h"
 #include "../Environment/WildFoliageBatch.h"
 #include "../Player/WildCharacter.h"
@@ -96,7 +98,21 @@ TSet<FName> CheckForestCells(FAutomationTestBase& Test, UWorld* World)
 class FForestTraverse : public IAutomationLatentCommand
 {
 public:
-    explicit FForestTraverse(FAutomationTestBase& InTest) : Test(InTest) {}
+    explicit FForestTraverse(FAutomationTestBase& InTest) : Test(InTest)
+    {
+        FParse::Value(FCommandLine::Get(), TEXT("ForestLoops="), Loops);
+        Loops = FMath::Clamp(Loops, 1, 30);
+        bRoundTrip = bInspect || Loops > 1 || FParse::Param(FCommandLine::Get(), TEXT("ForestReturn"));
+    }
+
+    virtual ~FForestTraverse() override
+    {
+        if (PreGC.IsValid())
+        {
+            FCoreUObjectDelegates::GetPreGarbageCollectDelegate().Remove(PreGC);
+            FCoreUObjectDelegates::GetPostGarbageCollect().Remove(PostGC);
+        }
+    }
 
     virtual bool Update() override
     {
@@ -173,6 +189,11 @@ public:
         const FVector P = Player->GetActorLocation() / 100.0;
         if (StartTime < 0)
         {
+            if (bProfile && (bInspect || bCheckShrubs || bCapture))
+            {
+                Test.AddError(TEXT("Run visual checks separately from -ProfileForest"));
+                return true;
+            }
             CheckForestCollisions(Test, World, Player->GetCapsuleComponent());
             StartCells = CheckForestCells(Test, World);
             FVector2D Resolution;
@@ -182,11 +203,23 @@ public:
             if (bProfile)
             {
                 PC->ConsoleCommand(TEXT("csvprofile start"));
+                PreGC = FCoreUObjectDelegates::GetPreGarbageCollectDelegate().AddLambda([]()
+                {
+                    CSV_EVENT_GLOBAL(TEXT("ForestGCStart"));
+                });
+                PostGC = FCoreUObjectDelegates::GetPostGarbageCollect().AddLambda([]()
+                {
+                    CSV_EVENT_GLOBAL(TEXT("ForestGCEnd"));
+                });
             }
             if (!bGamepad)
             {
                 PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::W, IE_Pressed, 1.f, 1));
             }
+        }
+        if (bInspect && InspectTrail(PC, Player, P, Now))
+        {
+            return false;
         }
         if (bGamepad)
         {
@@ -194,7 +227,8 @@ public:
         }
 
         const double X = P.X + (bReturning ? -1.65 : 1.65);
-        const double Y = 2.8 * FMath::Sin(0.152 * X) - 1.4 * FMath::Sin(0.305 * X);
+        const double Offset = bInspect && !bReturning ? FMath::Clamp(1.25 - FMath::Abs(X - 4.4) * 0.38, 0.0, 1.25) : 0.0;
+        const double Y = 2.8 * FMath::Sin(0.152 * X) - 1.4 * FMath::Sin(0.305 * X) - Offset;
         const double Yaw = FMath::RadiansToDegrees(FMath::Atan2(Y - P.Y, X - P.X));
         PC->SetControlRotation(FRotator(-4, Yaw, 0));
         if (!Player->GetCharacterMovement()->IsMovingOnGround())
@@ -210,13 +244,38 @@ public:
         const bool bAtMill = P.X >= 56 && P.Z > 4 && FMath::Abs(P.Y - 3.6) < 1.5;
         if (bRoundTrip && !bReturning && bAtMill)
         {
+            if (bProfile)
+            {
+                CSV_EVENT_GLOBAL(TEXT("ForestMill%d"), Loop);
+            }
             TurnCells = CheckForestCells(Test, World);
+            Test.TestTrue(TEXT("Mill sectors changed on this pass"), !TurnCells.Difference(StartCells).IsEmpty()
+                && !StartCells.Difference(TurnCells).IsEmpty());
             bReturning = true;
             return false;
         }
         const bool bReached = bRoundTrip ? (bReturning && P.X <= 0.25 && FMath::Abs(P.Y) < 1) : bAtMill;
-        if (bReached || Now - StartTime > (bRoundTrip ? 40 : 20) || P.Z < -3)
+        if (bReturning && bReached && Loop < Loops)
         {
+            if (bProfile)
+            {
+                CSV_EVENT_GLOBAL(TEXT("ForestReturn%d"), Loop);
+            }
+            const TSet<FName> ReturnedCells = CheckForestCells(Test, World);
+            Test.TestTrue(TEXT("Restored sectors between loops"), ReturnedCells.Num() == StartCells.Num()
+                && StartCells.Difference(ReturnedCells).IsEmpty());
+            ++Loop;
+            bReturning = false;
+            return false;
+        }
+        if (bReached || Now - StartTime > (bRoundTrip ? 40 * Loop : 20) || P.Z < -3)
+        {
+            if (bInspect)
+            {
+                SetButton(PC, SprintKey(), false);
+                Test.TestEqual(TEXT("Captured both approaches to the arch"), ArchShots, 4);
+                Test.TestTrue(TEXT("Walked crouched beside the roots"), bWalkedLow);
+            }
             PC->InputKey(FInputKeyEventArgs::CreateSimulated(bGamepad ? EKeys::Gamepad_LeftY : EKeys::W,
                 bGamepad ? IE_Axis : IE_Released, 0.f, 1));
             if (bProfile)
@@ -225,6 +284,7 @@ public:
             }
             Test.AddInfo(FString::Printf(TEXT("Forest endpoint %.2f %.2f %.2f m, time %.2f s, airborne %.3f s"), P.X, P.Y, P.Z, Now - StartTime, AirTime));
             Test.TestTrue(TEXT("Reached the route endpoint"), bReached);
+            Test.TestEqual(TEXT("Completed planned passes"), Loop, Loops);
             Test.TestTrue(TEXT("Maintained ground contact"), AirTime < 0.15);
             EndTime = Now + 1;
         }
@@ -232,10 +292,92 @@ public:
     }
 
 private:
+    static void SetButton(APlayerController* PC, FKey Key, bool bPressed)
+    {
+        PC->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bPressed ? IE_Pressed : IE_Released, bPressed ? 1.f : 0.f, 1));
+    }
+
+    FKey SprintKey() const
+    {
+        return bGamepad ? EKeys::Gamepad_LeftThumbstick : EKeys::LeftShift;
+    }
+
+    bool InspectTrail(APlayerController* PC, AWildCharacter* Player, const FVector& P, double Now)
+    {
+        const FKey CrouchKey = bGamepad ? EKeys::Gamepad_FaceButton_Right : EKeys::LeftControl;
+        if (P.X >= 2.6 && RootStage < 3)
+        {
+            if (RootStage == 0)
+            {
+                if (!bGamepad)
+                {
+                    SetButton(PC, EKeys::W, false);
+                }
+                PC->SetControlRotation(FRotator(-17, -61, 0));
+                NextView = Now + 0.65;
+                RootStage = 1;
+            }
+            if (Now < NextView)
+            {
+                return true;
+            }
+            Test.TestEqual(TEXT("Posture beside the left oak"), bool(Player->bIsCrouched), RootStage == 2);
+            FScreenshotRequest::RequestScreenshot(false);
+            if (RootStage++ == 1)
+            {
+                SetButton(PC, CrouchKey, true);
+                NextView = Now + 0.65;
+            }
+            return true;
+        }
+        if (RootStage == 3)
+        {
+            if (!bGamepad)
+            {
+                SetButton(PC, EKeys::W, true);
+            }
+            RootStage = 4;
+        }
+        if (RootStage == 4 && P.X >= 3.8 && P.X < 4.8 && P.Y < -0.4 && Player->bIsCrouched)
+        {
+            bWalkedLow = true;
+        }
+        if (RootStage == 4 && P.X >= 5.6)
+        {
+            SetButton(PC, CrouchKey, false);
+            RootStage = 5;
+        }
+        const bool bSprintSection = P.X > 8 && P.X < 21;
+        if (bSprintSection != bSprinting)
+        {
+            SetButton(PC, SprintKey(), bSprintSection);
+            bSprinting = bSprintSection;
+        }
+        static constexpr double Points[] = {11, 16, 19, 14};
+        if (ArchShots < UE_ARRAY_COUNT(Points) && bReturning == (ArchShots >= 2)
+            && (bReturning ? P.X <= Points[ArchShots] : P.X >= Points[ArchShots]))
+        {
+            Test.TestTrue(TEXT("Sprinting upright at the arch"), !Player->bIsCrouched && Player->GetVelocity().Size2D() > 600);
+            FScreenshotRequest::RequestScreenshot(false);
+            ++ArchShots;
+        }
+        return false;
+    }
+
     FAutomationTestBase& Test;
     TSet<FName> StartCells;
     TSet<FName> TurnCells;
-    const bool bRoundTrip = FParse::Param(FCommandLine::Get(), TEXT("ForestReturn"));
+    int32 Loops = 1;
+    int32 Loop = 1;
+    FDelegateHandle PreGC;
+    FDelegateHandle PostGC;
+    bool bRoundTrip = false;
+    const bool bInspect = FParse::Param(FCommandLine::Get(), TEXT("InspectTrail"));
+    int32 RootStage = 0;
+    int32 ArchShots = 0;
+    double NextView = 0;
+    bool bSprinting = false;
+    bool bWalkedLow = false;
     bool bReturning = false;
     const bool bCheckShrubs = FParse::Param(FCommandLine::Get(), TEXT("CheckShrubs"));
     bool bShrubCaptured = false;

@@ -27,6 +27,7 @@
 | 19. Buissons | 275 noisetiers conservés. Feuilles attachées aux tiges, trois maillages et contrôle visuel au départ. |
 | 20. Finitions du sentier | Quatre silhouettes de chêne, racines ramifiées, sol, écorce et pierres texturés. Petites fleurs et débris végétaux au bord du chemin. Rendu à évaluer en mouvement. |
 | 21. Suivi du projet | ProjectWild Hub centralise les jalons, les tâches et la documentation. La fiche de reprise est `AIW-2`. Le jeu reste développé et testé localement. |
+| 22. Inspection et endurance | Douze allers-retours mesurés et deux inspections à pas fixe, entrées simulées. [Dix captures et mesures](Amberwood.html). Quatre pics proches des nettoyages mémoire et une pointe isolée de 597,61 ms. |
 
 ## Priorité du premier prototype
 
@@ -37,11 +38,13 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 ## Vérifications restantes
 
 - [ ] Reproduire et corriger plus tard l’[impression de marche arrière de trois quarts](DIRECTIONAL_SPRITES.md) signalée sur L_Directions.
-- [ ] Examiner les racines, le feuillage et la lisibilité du personnage en longeant les bords du sentier de L_Amberwood, debout et accroupi.
+- [x] Tester en simulation les deux postures près du chêne de gauche et le sprint sous l’arche dans les deux sens.
+- [ ] Examiner en jeu le raccord herbe-pierre au virage et la forme sombre au retour sous l’arche. Revoir la lisibilité du Scout et les racines avec les deux périphériques réels.
 - [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
-- [ ] Mesurer sur plusieurs minutes la mémoire, les nettoyages périodiques et les transitions en faisant demi-tour aux limites de secteur. Vérifier les changements de détail en sprint et sur les profils supérieurs.
+- [x] Relever les temps par image, la mémoire et les nettoyages sur plusieurs minutes de trajets répétés entre le départ et le moulin.
+- [ ] Examiner les attentes du fil de jeu avec Unreal Insights. Tester des demi-tours aux limites exactes des secteurs et vérifier les changements de détail en sprint et sur les profils supérieurs.
 - [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.
 - [ ] Identifier le test à l’origine des 20 messages et évaluer son impact.
 - [x] Vérifier le suivi LFS de la carte et des neuf instances de matériau.

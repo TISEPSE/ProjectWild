@@ -2,6 +2,17 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 18 décembre 2026 — Inspection et endurance dans Amberwood
+
+Tâches `TSK-11` et `TSK-12` du jalon `MS-5`. Extension de `ProjectWild.Forest.Traverse` dans les tests de développement. Ajout du [traitement des CSV](../Tools/AnalyzeForest.py) et d’une [galerie locale](Amberwood.html) avec dix captures originales suivies par LFS. Aucun changement de gameplay, de décor ni de réglage graphique.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles pour les boucles puis pour l’inspection. Avertissements de version MSVC et d’intégration Visual Studio. Les cinq lancements dans UnrealEditor-Cmd en mode jeu ont terminé avec succès. Les tests de collision sont passés et le temps hors du sol est nul. Le trajet ramène les cinq secteurs du départ après les six du moulin.
+
+- Clavier simulé en 1080p, six allers-retours à 172,31 FPS puis trois à 176,23 FPS en moyenne. Inspection séparée réussie à pas fixe avec changement de posture et sprint dans les deux sens.
+- Stick et boutons simulés, trois allers-retours à 178 FPS en moyenne en 1080p. Même inspection réussie à pas fixe.
+
+La [mesure](PERFORMANCE.md) ne valide pas les 120 FPS minimum. Les pics proches des collectes se reproduisent. La pointe de 597,61 ms au retour ne se reproduit pas au même endroit sur les onze autres passages. À approfondir avec une trace CPU. Les [défauts visuels](ART_DIRECTION.md) restent à examiner en mouvement. Essais physiques et version Windows autonome à faire.
+
 ## 18 décembre 2026 — Suivi dans ProjectWild Hub
 
 À la demande de Baptiste, le Hub devient le point de départ des sessions. Les sources, les ressources Unreal, les captures et les mesures brutes restent sur le poste de développement. La reprise s’appuie sur la fiche `AIW-2`, les jalons et les documents versionnés. Le dernier changement du jeu à cette date est `f0edad0`.

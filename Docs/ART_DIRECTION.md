@@ -48,6 +48,18 @@ L’essai conserve les facettes visibles. Quatre profils de chêne varient en ha
 
 Sur le chemin, la terre est plus claire aux endroits de passage. De petits groupes de galets, de feuilles pliées, de brindilles et de fleurs violettes soulignent les bords. Pour juger la densité, regarder le premier virage depuis le départ puis longer les pierres avant la montée. Vérifier que le personnage en pixel art se détache toujours.
 
+## Revue du sentier du 18 décembre 2026
+
+La [galerie locale](Amberwood.html) réunit dix captures non retouchées du prototype, dont deux prises au même endroit face au chêne de gauche. Les vues de départ, du virage et du moulin proviennent du trajet à la marche. Les six vues de l’inspection au clavier simulé et la vue de retour au stick simulé complètent cette série.
+
+| Debout | Accroupi |
+| --- | --- |
+| ![Racines du chêne de gauche](Amberwood/Debout.png) | ![Vue abaissée près des racines](Amberwood/Accroupi.png) |
+
+Les contrôles de collision passent et le joueur peut longer les racines accroupi. Deux défauts visuels restent à examiner. Un brin d’herbe traverse la [pierre du virage](Amberwood/Virage.png). Au retour sous l’arche, une forme sombre semble flotter sur le ciel clair à gauche du pilier droit, au [clavier](Amberwood/Retour.png) comme au [stick](Amberwood/RetourStick.png). Le générateur de l’arche place des feuilles individuelles devant les piliers. Vérifier l’origine de la forme dans l’éditeur avant toute retouche.
+
+Le Scout reste identifiable au départ et au retour, y compris lorsqu’une racine le masque en partie. Les images fixes ne suffisent pas à juger les scintillements, le confort des transitions lumineuses ni la gêne éventuelle du pollen en mouvement.
+
 ## Pistes à valider
 
 Explorer des formes low poly lisibles, des textures stylisées, des ombres douces et une végétation légèrement animée. Comparer le gain d’ambiance et le coût du brouillard, du vent, des particules et des variations de lumière. Les sons localisés et les pas selon la surface peuvent renforcer l’immersion.

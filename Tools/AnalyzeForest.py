@@ -1,0 +1,105 @@
+import argparse
+import csv
+import json
+import math
+import re
+from pathlib import Path
+from statistics import fmean
+
+
+budget = 1000 / 120
+columns = [
+    "FrameTime", "GameThreadTime", "RenderThreadTime", "RHIThreadTime", "GPUTime",
+    "PhysicalUsedMB", "LevelStreaming/NumLevelsLoading",
+    "LevelStreaming/NumLevelsMakingVisible", "LevelStreaming/NumLevelsMakingInvisible",
+    "LevelStreaming/NumLevelsPendingPurge",
+    "View/PosX", "View/ForwardX", "GPUMem/LocalUsedMB",
+]
+
+
+def read_frames(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream)
+        header = next(rows)
+        indices = [header.index(name) for name in columns]
+        events = header.index("EVENTS")
+        for row in rows:
+            if not row:
+                continue
+            if row[0] == "[HasHeaderRowAtEnd]" or (row[events] == "EVENTS" and row[indices[0]] == "FrameTime"):
+                break
+            values = [float(row[i]) for i in indices]
+            if values[0] <= 0 or not all(math.isfinite(v) for v in values):
+                raise ValueError(f"Invalid frame at line {rows.line_num}")
+            yield (*values, row[events])
+
+
+def summary(frames):
+    times = sorted(frame[0] for frame in frames)
+    memory = [frame[5] for frame in frames]
+    return {
+        "frames": len(times), "seconds": round(sum(times)/1000, 3),
+        "fps": round(1000/fmean(times), 2),
+        "gpu_ms": round(fmean(frame[4] for frame in frames), 3),
+        "p99_ms": times[math.ceil(0.99*len(times))-1], "max_ms": times[-1],
+        "over_budget": sum(t > budget for t in times),
+        "over_16_67": sum(t > 1000/60 for t in times),
+        "physical_mb_start_peak_end": [round(x, 1) for x in (memory[0], max(memory), memory[-1])],
+        "gpu_local_mb_peak": round(max(frame[12] for frame in frames), 1),
+    }
+
+
+def analyze(path):
+    frames = list(read_frames(path))
+    if not frames or "csvprofile stop" not in frames[-1][-1].lower():
+        raise ValueError("Missing complete csvprofile capture")
+    turns, returns, gc, streaming = [], [], [], []
+    for i, frame in enumerate(frames):
+        events = frame[-1]
+        if "ForestGCStart" in events or "ForestGCEnd" in events or re.search(r"\bGC##", events):
+            gc.append(i)
+        if "ForestMill" in events:
+            turns.append(i)
+        if "ForestReturn" in events:
+            returns.append(i)
+        if any(frame[6:9]):
+            streaming.append(i)
+    boundaries = [0, *returns, len(frames)]
+    if turns and (len(turns) != len(returns)+1 or any(not a < t < b for a, t, b in zip(boundaries, turns, boundaries[1:]))):
+        raise ValueError("Unexpected order of route markers")
+    markers = {"gc": gc, "turn": turns+returns, "stream": streaming}
+    windows = {key: {j for i in ids for j in range(max(0, i-2), min(len(frames), i+3))}
+               for key, ids in markers.items()}
+    windows["outside"] = set(range(len(frames))).difference(*windows.values())
+
+    def peak(i):
+        frame = frames[i]
+        return [i, *[round(v, 2) for v in frame[:5]], [k for k, ids in windows.items() if i in ids],
+                round(frame[10]/100, 2), "out" if frame[11] >= 0 else "back"]
+
+    def same_section():
+        worst = max(frames, key=lambda frame: frame[0])
+        for start, end in zip(boundaries, boundaries[1:]):
+            nearby = [f[0] for f in frames[start:end] if abs(f[10]-worst[10]) <= 100 and f[11]*worst[11] > 0]
+            yield max(nearby, default=None)
+
+    return {
+        "file": path.name, "total": summary(frames),
+        "laps": [summary(frames[a:b]) for a, b in zip(boundaries, boundaries[1:])],
+        "after_first": summary(frames[returns[0]:]) if returns else None,
+        "windows": {k: {"frames": len(ids), "over_budget": sum(frames[i][0] > budget for i in ids),
+                        "over_16_67": sum(frames[i][0] > 1000/60 for i in ids)}
+                    for k, ids in windows.items()},
+        "pending_levels_peak": max(frame[9] for frame in frames),
+        "peak_fields": ["index", "frame_ms", "game_ms", "render_ms", "rhi_ms", "gpu_ms", "near", "x_m", "leg"],
+        "worst_section_max_ms_by_lap": list(same_section()),
+        "gc_peaks": [peak(max(range(max(0, i-2), min(len(frames), i+3)), key=lambda j: frames[j][0])) for i in gc],
+        "slowest": [peak(i) for i in sorted(range(len(frames)), key=lambda j: -frames[j][0])[:8]],
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("files", nargs="+", type=Path)
+    for file in parser.parse_args().files:
+        print(json.dumps(analyze(file), ensure_ascii=False))

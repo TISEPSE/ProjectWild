@@ -70,6 +70,20 @@ Les noisetiers utilisent trois variantes de maillage générées explicitement p
 
 Le test `ProjectWild.Forest.Traverse` journalise les secteurs chargés et les instances actives au départ et au moulin. Ajouter `-ForestReturn` pour faire demi-tour et vérifier que les mêmes secteurs reviennent au départ. Ajouter `-CheckShrubs` hors profilage pour contrôler les trois niveaux de détail et photographier le buisson proche avant le départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
 
+### Parcours répétés et inspection visuelle
+
+Le test `ProjectWild.Forest.Traverse` accepte `-ForestLoops=N` pour parcourir le trajet plusieurs fois dans la même session. À partir de deux boucles, le retour est automatique. Pour un seul aller-retour, conserver `-ForestReturn`. Le test compare les sous-niveaux au départ, à chaque arrivée au moulin et à chaque retour. La caméra suit le chemin pendant toute la mesure.
+
+Avec `-ProfileForest`, le CSV signale chaque arrivée au moulin (`ForestMillN`), les retours intermédiaires (`ForestReturnN`) et les bornes du nettoyage mémoire (`ForestGCStart`, `ForestGCEnd`). Le dernier retour termine la capture. Les abonnements aux notifications de nettoyage sont limités à la durée du test. Voir le [protocole de mesure](PERFORMANCE.md).
+
+Pour examiner les racines et l’arche dans les deux sens, utiliser la commande suivante avec les variables du [guide](../README.md). Ajouter `-ForestPad` pour simuler la manette. Ce test se déroule à pas fixe, sans mesure de performances. Les options de capture et d’inspection sont incompatibles avec `-ProfileForest`.
+
+```powershell
+& "$engine\Binaries\Win64\UnrealEditor-Cmd.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1280 -ResY=720 -UseFixedTimeStep -fps=45 -InspectTrail -NoScreenMessages -unattended -nosound -NoSaveConfig '-ExecCmds=Automation RunTests ProjectWild.Forest.Traverse' '-TestExit=Automation Test Queue Empty'
+```
+
+Le trajet d’inspection quitte légèrement le centre du chemin pour s’approcher du chêne de gauche. Il compare deux postures au même endroit, longe les racines accroupi et franchit l’arche au sprint dans les deux sens. Les six captures dans `Saved/Screenshots/WindowsEditor` complètent la vérification des postures et de la vitesse.
+
 ## Finitions du sentier
 
 Après la conversion du sous-bois, exécuter [FinishAmberwood.py](../Tools/FinishAmberwood.py) avec le même commandlet Python et `-nullrhi` pour éviter la compilation de graphes incomplets pendant leur construction. Contrôler les matériaux sauvegardés dans une session de jeu séparée. Sur la scène déjà finalisée, `-MaterialsOnly` régénère les matériaux sans reconstruire la géométrie des chênes et du sentier.

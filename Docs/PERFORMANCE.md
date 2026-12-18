@@ -108,6 +108,44 @@ Sources locales dans `Saved/Profiling/CSV` — `Profile(20261218_170620).csv`, `
 
 Les deux images de plus de 40 ms du premier passage clavier ne coïncident pas avec un chargement de secteur signalé dans le CSV. Le deuxième passage clavier ne reproduit pas ces pointes. La cause reste à identifier.
 
+## Endurance sur le sentier du 18 décembre 2026
+
+Référence du dépôt avant instrumentation `f055dab`, dernier changement du décor `f0edad0`. Seul le test de développement a changé pour les mesures. Même PC cible et profil initial, UnrealEditor-Cmd Development en mode jeu, caméra guidée, résolution native 1 920 × 1 080 à 100 %, VSync désactivée. Les séries se déroulent dans des processus distincts. Aucune capture d’écran ni modification graphique pendant le profilage.
+
+Reprendre la commande de traversée de L_Amberwood ci-dessus avec `-ProfileForest -ForestLoops=6` au clavier simulé. Pour le stick simulé ajouter `-ForestPad` avec `-ForestLoops=3`. Refaire ensuite trois boucles au clavier. Chaque boucle correspond à un aller-retour entre le départ et le moulin. La première boucle de chaque série fait office de préchauffage et reste visible dans les totaux.
+
+| Mesure | Clavier, 6 boucles | Stick, 3 boucles | Clavier, contrôle |
+| --- | ---: | ---: | ---: |
+| Durée CSV en secondes | 160,40 | 80,08 | 80,08 |
+| Images | 27 637 | 14 253 | 14 112 |
+| FPS moyens | 172,3 | 178,0 | 176,2 |
+| Temps GPU moyen en ms | 5,51 | 5,37 | 5,42 |
+| 99e centile en ms | 7,39 | 6,30 | 6,41 |
+| Maximum en ms | 597,61 | 27,98 | 28,55 |
+| Images au-delà du budget | 92 | 2 | 2 |
+| Images au-delà de 16,67 ms | 10 | 1 | 1 |
+| Mémoire GPU locale maximale en Mo | 485,1 | 485,1 | 485,1 |
+| FPS moyens après préchauffage | 172,1 | 177,9 | 176,4 |
+| Images hors budget après préchauffage | 59 | 1 | 1 |
+
+Les [résultats par boucle](Amberwood.html) montrent la variabilité des passages. Sur les six boucles clavier, la mémoire physique relevée en fin de boucle reste entre 2 292 et 2 296 Mo. La fenêtre observée reste trop courte pour conclure sur une éventuelle fuite.
+
+### Lecture des ralentissements
+
+- Le maximum de 597,61 ms se produit au sixième retour, vers X = 22 m. Sur les cinq retours précédents, à un mètre près, le maximum reste inférieur à 8 ms. La ligne CSV précédente indique 615,2 ms sur le fil de jeu et 594,5 ms d’attente sur le fil de rendu. Aucun marqueur de collecte, de demi-tour ou de chargement actif dans la fenêtre considérée. Les six retours supplémentaires dans les deux autres séries restent sous 6,4 ms au même endroit. La cause exacte reste inconnue.
+- Les marqueurs de nettoyage mémoire coïncident avec des pointes distinctes. Sur la première série clavier, pics de 34,00 et 26,46 ms. Sur la série au stick, pic de 27,98 ms. Sur le contrôle clavier, pic de 28,55 ms. Ces quatre pics apparaissent une image après le marqueur. L’ordre des échantillons entre fils peut différer.
+- Sur les 56 002 images des trois séries, 96 dépassent le budget. Aucune des 105 images autour des demi-tours marqués ne dépasse le budget. Une des 105 images autour du chargement actif le dépasse. L’absence de marqueur ne permet pas d’exclure un travail asynchrone.
+- La comparaison porte sur les deux images précédant et suivant chaque événement, et sur l’image de l’événement. Les fenêtres peuvent se recouper. Le chargement actif comprend les niveaux en chargement, en cours d’affichage ou de masquage. Les niveaux en attente de nettoyage sont comptés séparément. Ces associations temporelles ne démontrent pas à elles seules une causalité.
+- Prochaine vérification proposée dans Unreal Insights, avec une trace CPU autour des collectes et des attentes du fil de jeu. Le seuil de 120 FPS minimum reste à atteindre. Les résultats décrivent des entrées simulées dans l’éditeur. Les périphériques réels et une version Windows autonome restent à tester.
+
+### Recalcul des mesures
+
+Depuis la racine du dépôt, utiliser Python 3 et les CSV locaux. L’[analyseur](../Tools/AnalyzeForest.py) vérifie la fin de la capture, sépare les boucles et calcule les moyennes à partir de la somme des temps par image. Le seuil est exactement 1 000 / 120 ms.
+
+```powershell
+py -3 Tools/AnalyzeForest.py 'Saved/Profiling/CSV/Profile(20261218_172916).csv' 'Saved/Profiling/CSV/Profile(20261218_173232).csv' 'Saved/Profiling/CSV/Profile(20261218_173552).csv'
+```
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

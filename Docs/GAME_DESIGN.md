@@ -25,7 +25,7 @@ Relever les temps par image et le ressenti séparément. Après plusieurs passag
 
 ## Étape ultérieure proposée
 
-Une petite forêt jouable permettra ensuite de juger l’intégration des créatures dans le décor.
+La forêt jouable `L_Amberwood` sert déjà à juger l’intégration du mannequin Scout dans le décor. La première créature interactive reste à définir.
 
 Le parcours suivant reste à valider avant développement.
 

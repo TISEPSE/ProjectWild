@@ -26,8 +26,11 @@
 | 18. Chargement du sous-bois | Neuf secteurs et 41 groupes de végétation instanciée. Aller-retour automatisé réussi. Les chênes et buissons changent de niveau de détail à distance. |
 | 19. Buissons | 275 noisetiers conservés. Feuilles attachées aux tiges, trois maillages et contrôle visuel au départ. |
 | 20. Finitions du sentier | Quatre silhouettes de chêne, racines ramifiées, sol, écorce et pierres texturés. Petites fleurs et débris végétaux au bord du chemin. Rendu à évaluer en mouvement. |
+| 21. Suivi du projet | ProjectWild Hub centralise les jalons, les tâches et la documentation. La fiche de reprise est `AIW-2`. Le jeu reste développé et testé localement. |
 
 ## Priorité du premier prototype
+
+Le jalon courant au 18 décembre est `MS-5` dans le Hub. Il couvre les trois cartes de test. L’étude de la première rencontre (`MS-6`) dépend du bilan de traversée et de l’accord de Baptiste. Les mesures en version Windows autonome (`MS-7`) peuvent porter sur la traversée seule.
 
 Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. Pour chaque mode, noter la précision du déplacement, la stabilité de la caméra, les réactions physiques, la qualité du rendu en mouvement et le plaisir de jeu. Évaluer ces points avant de passer à la traversée de plusieurs heures.
 

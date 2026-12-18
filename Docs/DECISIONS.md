@@ -46,6 +46,10 @@ Baptiste demande de limiter le chargement et le rendu des éléments lointains. 
 
 Baptiste valide un essai plus soigné du décor low poly sur le trajet existant. Les variations des arbres, les détails du sentier et les textures de cet essai restent à évaluer en jeu avant de fixer le style.
 
+## Organisation du 18 décembre 2026
+
+Baptiste demande de centraliser le suivi et la connaissance du projet dans ProjectWild Hub. Le développement et les tests restent locaux. Consulter le Hub à la reprise et actualiser les fiches après chaque étape. Les fiches importées reprennent l’historique du dépôt. Les validations dans le Hub sont réservées à Baptiste.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

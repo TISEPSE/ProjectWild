@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 18 décembre 2026 — Suivi dans ProjectWild Hub
+
+À la demande de Baptiste, le Hub devient le point de départ des sessions. Les sources, les ressources Unreal, les captures et les mesures brutes restent sur le poste de développement. La reprise s’appuie sur la fiche `AIW-2`, les jalons et les documents versionnés. Le dernier changement du jeu à cette date est `f0edad0`.
+
+Les étapes 1 à 20 sont regroupées dans les tâches `TSK-1` à `TSK-8`. Le jalon actif `MS-5` donne la priorité aux essais physiques au clavier-souris (`TSK-9`) et à la manette (`TSK-10`), à la revue visuelle (`TSK-11`) et à l’analyse des ralentissements (`TSK-12`). Les questions ouvertes sont séparées des travaux réalisés. Les cinq transcriptions du registre local, `ADR-1` à `ADR-5`, restent des propositions dans le Hub jusqu’à validation par Baptiste.
+
+Connexion et lecture du Hub vérifiées depuis Codex. Les deux brouillons préexistants ont été conservés. Travail documentaire uniquement, sans nouvelle compilation, modification du jeu ni mesure de performances.
+
 ## 18 décembre 2026 — Finitions low poly du sentier
 
 Création d’une texture de masques originale dans Blender 5.3 et de quatre matériaux Unreal pour le sol, les pierres, l’écorce et les couronnes. Les quatre chênes conservent leurs emplacements. Leurs silhouettes, les attaches des feuilles et les racines ont été retravaillées avec Geometry Script. Le maillage de bord de chemin compte 18 497 triangles avec galets, brindilles, feuilles et petites fleurs. Aucun changement de code C++ ni de commandes.

@@ -8,6 +8,8 @@ Le prototype vise **120 FPS minimum en 1080p** sur le PC cible. Le premier relev
 
 ## Documentation
 
+- Le tableau de bord **ProjectWild Hub** regroupe les jalons, les tâches, les questions et les documents. Commencer par la fiche `AIW-2` via le connecteur MCP `projectwild`. Vérifier le jalon actif et les décisions validées avant de choisir la prochaine étape.
+- Développer et tester localement. Les chemins des fiches partent de la racine du dépôt. Les documents versionnés restent disponibles hors connexion. Après chaque étape, rapprocher le journal et les résultats des fiches du Hub.
 - Pour reprendre le projet, lire les [consignes](AGENTS.md), les [décisions](Docs/DECISIONS.md), le [suivi du prototype](Docs/Roadmap.md) et le [journal de développement](Docs/DEVELOPMENT_LOG.md).
 - Pour comprendre le jeu, consulter la [synthèse](Docs/Vision.md), la [conception du jeu](Docs/GAME_DESIGN.md) et la [direction artistique](Docs/ART_DIRECTION.md).
 - Pour préparer une fonctionnalité, consulter l’[architecture](Docs/ARCHITECTURE.md), les [sprites directionnels](Docs/DIRECTIONAL_SPRITES.md) et les [performances](Docs/PERFORMANCE.md).

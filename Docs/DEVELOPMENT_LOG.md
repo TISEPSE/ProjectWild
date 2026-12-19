@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Essai manuel d’AmberWood03
+
+À la demande de Baptiste, ne plus créer de pages de comparaison. Lancement de la forêt en 1080p confirmé sur le paquet Windows issu de `fffd05e`. Vérifier en jeu la rotation rapide et la montée vers le moulin. Le rapprochement des mesures et du journal D3D12 est consigné dans PERFORMANCE.md. Hub toujours inaccessible, ajouter ce résultat à TSK-11 et aux documents lors de la reconnexion.
+
 ## 19 décembre 2026 — Portée et textures d’Amberwood
 
 Baptiste signale encore des apparitions dans AmberFade01 et demande une portée supérieure, des demi-tours plus réactifs et des arbres et rochers pixelisés. Les matériaux de l’écorce, des couronnes et des rochers utilisent la grille du sentier. Les [captures comparatives](Bois.html) proviennent des versions Windows AmberFade01 et AmberWood02. Les contrôles Unreal ont retrouvé 1 300 plantes et 164 rochers. La portée nominale des herbes passe de 28,5 à 35,5 m, celle des noisetiers de 30 à 36,5 m et celle des rochers de 38 à 62 m. Le chargement anticipe désormais sur 39,5 m de chaque côté des secteurs. La marge de 48 pixels sur quatre images pour les objets nouvellement retestés s’applique à toutes les cartes.

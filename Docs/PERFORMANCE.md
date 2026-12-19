@@ -327,6 +327,8 @@ Paquet Windows Development `AmberWood03` sur Ryzen 5 3600, GTX 1660 SUPER et 16 
 
 Les trois séries passent les contrôles de traversée. Aucune des 45 images des fenêtres de demi-tour ne dépasse 8,33 ms. Cela ne mesure pas le délai d’apparition du feuillage. Le premier lancement signale des attentes de création des états graphiques D3D12. Leur contribution aux pics reste à isoler. La série à chaud reste sous l’objectif de 120 FPS minimum sur sept images. Comparer à conditions identiques avant d’attribuer un coût à chaque modification.
 
+Sur la série 220736, les deux arrivées au moulin permettent de rapprocher les numéros d’image du journal et du CSV. Une attente de création d’état graphique de 100 ms apparaît près de l’image 208, juste avant le pic de 136,95 ms à l’image 209. Les autres attentes ne coïncident pas systématiquement avec des pics. La série clavier atteint 30,32 ms sans ce message. Pour isoler le coût de la préparation du rendu, comparer le premier passage et le suivant avec une trace CPU et GPU.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

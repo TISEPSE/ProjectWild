@@ -42,6 +42,8 @@
 | 34. Végétation en mouvement | Transitions étalées par touffe, fondu entre les niveaux de détail et volumes de chargement resserrés. Vérifier en jeu la vue vers le moulin et les demi-tours avant le premier ennemi. |
 | 35. Portée et textures de forêt | Portée accrue et marge temporaire en rotation. [Comparer les chênes et rochers pixelisés](Bois.html). Vérifier les apparitions et le scintillement en mouvement. |
 
+Prochain contrôle sur AmberWood03 en 1080p. Vérifier la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
+
 ## Priorité du premier prototype
 
 Au 19 décembre, les jalons `MS-5` (traversée) et `MS-7` (Windows) sont en cours dans le Hub. Les tests autonomes portent sur le prototype actuel. L’étude de la première rencontre (`MS-6`) dépend du bilan de traversée et de l’accord de Baptiste.

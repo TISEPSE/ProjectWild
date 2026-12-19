@@ -66,14 +66,22 @@ Baptiste confirme que la [variante de l’arche](Arche.html) correspond à l’a
 
 Baptiste autorise à éclaircir les buissons de 25 à 30 % au premier plan droit de la montée du moulin. Conserver la densité de la forêt au fond. Le résultat reste à examiner en mouvement.
 
+## Multijoueur demandé le 19 décembre 2026
+
+Baptiste demande d’inclure un mode multijoueur dans le jeu. Cette demande porte sur le périmètre du projet. Le format des parties et l’architecture réseau restent à définir avant leur mise en œuvre. La fiche ADR-6 du Hub attend la validation formelle de Baptiste.
+
+## Traversée et cycle jour-nuit du 19 décembre 2026
+
+Baptiste demande un cycle jour-nuit avec des créatures plus agressives la nuit. La validation formelle de la fiche ADR-7 dans le Hub lui revient. Ses réponses Q-4, Q-6 et Q-7 précisent le rôle ennemi de la première créature, les dangers liés aux créatures et aux besoins vitaux, ainsi que l’objectif commun de survie et de traversée des biomes en multijoueur.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.
-- Dangers de la traversée, mécaniques de survie et conséquences d’un échec.
+- Règles des besoins vitaux et conséquences d’un échec.
 
 - Protocole de validation des performances, choix définitif du brouillard et éventuelles options graphiques supplémentaires.
 - Composition finale de la forêt, palette, niveau de détail, rendu des mains et des armes.
 - Gobelin comme première rencontre, comportement, combat, difficulté et butin.
-- Systèmes de progression, météo, cycle jour et nuit et ampleur du monde.
+- Durée du cycle, comportements nocturnes, progression, météo et ampleur du monde.
 
 Pour chaque arbitrage futur, noter la date, le choix, sa raison et la décision remplacée le cas échéant. Une mesure technique doit être consignée dans le journal.

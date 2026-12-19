@@ -1,6 +1,6 @@
 # ProjectWild
 
-ProjectWild est un FPS fantastique en monde ouvert pour PC. Le joueur doit survivre à une traversée de plusieurs heures pour rejoindre une destination très éloignée. Le jeu est prévu au clavier-souris et à la manette.
+ProjectWild est un FPS fantastique en monde ouvert pour PC. Le joueur doit survivre à une traversée de plusieurs heures pour rejoindre une destination très éloignée. Le jeu est prévu au clavier-souris et à la manette. En multijoueur, tous les joueurs auront le même objectif de survie et de traversée des biomes. Le monde alternera entre le jour et la nuit, avec des créatures plus agressives la nuit. Le prototype actuel se teste en local, avec un seul joueur.
 
 Le premier prototype se limite à une petite zone pour évaluer la physique, le plaisir de se déplacer, le rendu et la fluidité avec les deux modes de contrôle.
 

@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Visibilité, multijoueur et nuit
+
+- **TSK-27**. [Comparaison Windows](PERFORMANCE.md) de quatre séries de deux allers-retours sur le paquet 217d400. Clavier simulé, 15 puis 10 dépassements du budget avec une puis deux images. Stick simulé, 5 dépassements dans chaque série. Onze paires de vues contrôlées séparément. La rotation libre et les périphériques physiques restent à tester.
+- **Résultat**. Valeur initiale confirmée au redémarrage. Aucun réglage persistant, changement de code, lancement éditeur ou compilation.
+- **Périmètre**. Baptiste demande le multijoueur et un cycle jour-nuit avec des créatures plus agressives la nuit. Ses réponses Q-4, Q-6 et Q-7 précisent les menaces et l’objectif partagé. [Conception du jeu](GAME_DESIGN.md) actualisée. ADR-6 et ADR-7 sont proposées dans le Hub. Aucun système réseau, cycle ou comportement nocturne développé ou testé.
+
 ## 19 décembre 2026 — Ralentissements du deuxième aller
 
 - **TSK-23**. Six lancements de la version Windows Development `217d400`. Douze allers-retours réussis avec vérification des collisions et des secteurs. Aucune modification du jeu, du moteur ni des réglages. Aucune compilation ou session éditeur.

@@ -275,6 +275,23 @@ Sur les six trajets, une attente des résultats d’occlusion d’au moins 4 ms 
 
 Les traces, journaux et exports restent dans `Saved/Profiling/TSK23`. Insights signale des erreurs de suivi des allocations, des événements de fin incomplets et des horodatages GPU parfois désordonnés. Les événements sans fin sont exclus. Aucune conclusion sur les allocations ni sur l’ordre exact des événements GPU proches. Un essai comparatif sur la synchronisation des requêtes d’occlusion reste à soumettre à Baptiste.
 
+## Visibilité sur une ou deux images le 19 décembre 2026
+
+**TSK-27.** Même paquet Windows Development `217d400`, 1080p à 100 %, deux allers-retours par série et entrées simulées. L’aide console du paquet indique que `r.NumBufferedOcclusionQueries` règle le nombre d’images utilisées pour les requêtes de visibilité. Une image de plus peut réduire l’attente du processeur mais retarder la réapparition d’un objet. L’essai utilise `-ExecCmds` pour fixer puis relire la valeur avant le test. Traces CPU et GPU sans CSV dans `Saved/Profiling/TSK27`. Aucune modification du paquet.
+
+| Ordre et réglage | FPS moyens | Images au-delà de 8,33 ms | 99e centile en ms | Maximum en ms | GPU moyen en ms | Attente de visibilité par image en ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Key1 · clavier, 1 | 168,60 | 15 / 8 999 | 7,48 | 13,20 | 5,902 | 2,902 |
+| Key2 · clavier, 2 | 168,35 | 10 / 8 986 | 7,20 | 19,92 | 5,912 | 2,682 |
+| Pad2 · stick, 2 | 169,00 | 5 / 9 021 | 7,15 | 9,71 | 5,889 | 2,817 |
+| Pad1 · stick, 1 | 170,44 | 5 / 9 099 | 7,23 | 10,68 | 5,838 | 2,895 |
+
+Les temps moteur utilisent les [intervalles Insights](ARCHITECTURE.md). Le temps GPU correspond à la durée moyenne des événements Frame de GPU0-Graphics0 démarrés pendant le parcours. La dernière colonne divise le cumul de WaitForVisibilityTasks par le nombre d’intervalles. Ces durées se chevauchent.
+
+Avec deux images, 15 intervalles sur 18 007 dépassent le budget, contre 20 sur 18 098 avec une image. L’attente baisse, mais les FPS moyens aussi, et le maximum clavier augmente. Une seule série par commande et par réglage ne permet pas de conclure à un gain reproductible. Les huit traversées passent les contrôles de secteurs et de contact au sol. **Conserver la valeur 1. Le minimum de 120 FPS reste à atteindre.**
+
+Deux parcours supplémentaires au clavier simulé utilisent `-InspectTrail -CaptureForest -UseFixedTimeStep -fps=45` hors chronométrage. Sur onze paires de vues, au maximum 79 pixels par paire diffèrent d’au moins 32 niveaux sur un canal RVB. Ces instantanés ne permettent pas d’exclure une disparition brève lors d’une rotation rapide. Le dernier lancement sans surcharge confirme la valeur 1 et une résolution interne à 100 %.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

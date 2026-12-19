@@ -12,6 +12,10 @@ La carte de démarrage `L_Movement` mesure 60 × 40 m. Le mode `AWildGameMode` u
 
 Le journal confirme le chargement de Paper2D, Enhanced Input et PCG. Les classes d’entrée par défaut sont configurées dans `Config/DefaultInput.ini`. Le parcours `L_Movement` reste monolithique. Amberwood utilise des sous-niveaux Unreal. World Partition reste prévu pour l’extension du monde.
 
+## Multijoueur prévu
+
+Le premier essai réseau reste à définir avec Baptiste. Pour le préparer, distinguer les effets propres à chaque caméra des actions et des objets que les joueurs doivent voir dans le même état. Vérifier notamment le cas de deux joueurs éloignés qui chargent des secteurs différents. Prévoir un contrôle de cohérence entre les joueurs pour l’heure du monde et la réaction nocturne des créatures, notamment quand un joueur rejoint la partie. Le choix de l’hébergement reste ouvert. Les résultats actuels de traversée et de performance concernent un seul joueur local.
+
 ## Diagnostic des tests internes au démarrage
 
 Avec les variables du README, exécuter la commande ci-dessous une fois avec `fr`, puis avec `en`. Le paramètre de langue vaut pour ce processus. L’éditeur de diagnostic se ferme une fois le démarrage terminé.

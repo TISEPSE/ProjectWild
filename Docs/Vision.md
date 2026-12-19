@@ -12,6 +12,14 @@ Le joueur doit survivre pour rejoindre un point B très éloigné de son point d
 
 Le déplacement doit rester plaisant sur la durée, à mi-chemin entre dynamisme et arcade. Le premier prototype se limite à une petite zone pour évaluer la physique, les sensations, la qualité visuelle et la fluidité au clavier-souris comme à la manette.
 
+## Multijoueur
+
+En multijoueur, tous les joueurs partageront le même objectif, survivre et traverser les différents biomes jusqu’à destination. Le nombre de joueurs et les relations entre eux restent à préciser. Le prototype actuel se teste avec un seul joueur local.
+
+## Jour, nuit et survie
+
+Les créatures deviennent plus agressives la nuit. La faim, la soif, le sommeil et la chaleur font partie des besoins à prendre en compte pendant le voyage. Le rythme du cycle et les règles de survie restent à définir.
+
 ## Cadre technique
 
 | Élément | Choix retenu |

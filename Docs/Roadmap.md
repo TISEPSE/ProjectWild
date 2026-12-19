@@ -37,6 +37,7 @@
 | 29. Du Scout au moulin | Direction de l’arche retenue par Baptiste et prolongée sur la carte existante. [Comparer la montée et le moulin](Arche.html) et consulter les [mesures Windows](PERFORMANCE.md). |
 | 30. Clôture droite | [Comparer les noisetiers](Arche.html) dans la montée. Cinq buissons au lieu de sept en bordure, deux hauteurs réduites. |
 | 31. Diagnostic du deuxième aller | [Six traces Windows](PERFORMANCE.md) et douze allers-retours. Les attentes de visibilité méritent un essai ciblé. Aucun réglage modifié. |
+| 32. Requêtes de visibilité | [Comparaison temporaire sur huit allers-retours](PERFORMANCE.md). Réglage initial conservé. |
 
 ## Priorité du premier prototype
 
@@ -57,7 +58,8 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [x] Construire la version Windows Development et vérifier le lancement, les commandes simulées, les sprites et les secteurs du sous-bois.
 - [x] Comparer les pics du deuxième aller avec et sans CSV dans Unreal Insights. Les attentes observées ne suffisent pas à établir une cause unique.
-- [ ] Soumettre un essai temporaire sur la synchronisation des requêtes d’occlusion et contrôler les apparitions tardives en tournant la caméra.
+- [x] Comparer les deux réglages de visibilité à 1080p et vérifier onze paires de captures.
+- [ ] Vérifier les apparitions tardives en rotation libre avant toute adoption du réglage à deux images.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
 - [x] Relever les temps par image, la mémoire et les nettoyages sur plusieurs minutes de trajets répétés entre le départ et le moulin.
 - [x] Examiner les collectes et les attentes du fil de jeu avec Unreal Insights.
@@ -69,6 +71,12 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 **Piste ultérieure, à valider.** Comparer une [végétation 3D au pixel art fin](ART_DIRECTION.md) avec le rendu actuel sur un court tronçon, à densité constante. Décider après examen en mouvement et mesure des temps par image en 1080p.
 
+## Fonctionnalités prévues à cadrer avec Baptiste
+
+- Multijoueur avec un objectif commun de survie et de traversée des biomes. Préciser le format des parties avant le premier essai réseau.
+- Cycle jour-nuit avec des créatures plus agressives la nuit. Définir les comportements, puis tester la transition, la lisibilité et la fluidité.
+- Besoins vitaux à détailler dans la [conception du jeu](GAME_DESIGN.md). Ces fonctionnalités restent à développer.
+
 ## Phases du projet
 
 Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commencé aux étapes 13, 15 et 16. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
@@ -79,7 +87,7 @@ Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commenc�
 | 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
 | 3. Sprites | En cours | Évaluer les transitions en jouant, puis vérifier pentes, éclairage et lisibilité à distance. |
 | 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |
-| 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
+| 5. Créature interactive | Rôle ennemi précisé | Définir avec Baptiste la première rencontre et son comportement avant de la développer. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
 | 7. Monde ouvert | Ultérieure | Évaluer World Partition et les HLOD sur un terrain étendu. Étudier séparément la répartition de la végétation avec PCG autour d’un chemin tracé par une courbe. Préserver les passages et les vues sur les repères. |
 | 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

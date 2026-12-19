@@ -6,9 +6,17 @@ ProjectWild est le nom provisoire d’un FPS fantastique original avec des élé
 
 Guns ’n Goblins est la [référence d’inspiration principale](ART_DIRECTION.md). Sa présentation sur Steam met en avant la survie face à des hordes et la reconstruction d’un bastion. Dans ProjectWild, la traversée reste l’objectif. La nature des rencontres, les armes et la progression restent à définir avec Baptiste.
 
+## Jouer à plusieurs
+
+Tous les joueurs ont le même objectif de survie et de traversée des biomes (réponse de Baptiste à Q-7). Le nombre de joueurs, la coopération ou l’affrontement, la possibilité de rejoindre un trajet en cours et les sauvegardes restent à préciser.
+
 ## Survivre à la traversée
 
-Le joueur part d’un point A et cherche à atteindre vivant un point B très éloigné. Le voyage doit occuper plusieurs heures de jeu. Cette durée concerne l’expérience complète. La distance exacte, les menaces, les règles de survie et les conséquences d’un échec restent ouvertes.
+Le joueur part d’un point A et cherche à atteindre vivant un point B très éloigné. Le voyage doit occuper plusieurs heures de jeu. Cette durée concerne l’expérience complète. Les créatures et les besoins vitaux, dont la faim, la soif, le sommeil et la chaleur, menacent le voyageur (Q-6). La distance exacte, les seuils et les conséquences d’un échec restent ouverts.
+
+## Cycle jour-nuit
+
+Les créatures deviennent plus agressives la nuit. Avant de développer ce comportement, définir avec Baptiste la durée du cycle et ce qui change pour une créature à la tombée de la nuit. La détection et la poursuite sont deux pistes à comparer. Aucun bonus de dégâts ni changement du nombre de créatures n’est décidé.
 
 ## Premier test sur une petite zone
 
@@ -27,7 +35,7 @@ Relever les temps par image et le ressenti séparément. Après plusieurs passag
 
 ## Étape ultérieure proposée
 
-La forêt jouable `L_Amberwood` sert déjà à juger l’intégration du mannequin Scout dans le décor. La première créature interactive reste à définir.
+La forêt jouable `L_Amberwood` sert déjà à juger l’intégration du mannequin Scout dans le décor. La première créature interactive aura un rôle ennemi (Q-4). Son espèce et ses comportements restent à définir.
 
 Le parcours suivant reste à valider avant développement.
 

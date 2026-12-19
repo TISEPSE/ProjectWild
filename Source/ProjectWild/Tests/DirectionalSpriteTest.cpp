@@ -4,11 +4,14 @@
 
 #include "WildSpriteTarget.h"
 #include "../Components/DirectionalSpriteComponent.h"
+#include "Components/BoxComponent.h"
 #include "Engine/Engine.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
+#include "PaperSprite.h"
+#include "PaperSpriteComponent.h"
 #include "UnrealClient.h"
 
 namespace
@@ -118,6 +121,24 @@ bool FWildSpriteTest::RunTest(const FString& Parameters)
                 return false;
             }
             TestEqual(TEXT("Frame count"), Views[Index]->GetNumFrames(), bWalk ? 4 : 2);
+            if (bWalk)
+            {
+                constexpr int32 PoseOrder[] = {2, 5, 4, 3};
+                for (int32 Key = 0; Key < UE_ARRAY_COUNT(PoseOrder); ++Key)
+                {
+                    const UPaperSprite* Pose = Views[Index]->GetSpriteAtFrame(Key);
+                    if (!TestNotNull(TEXT("Walk pose"), Pose))
+                    {
+                        return false;
+                    }
+                    const FString Expected = Views[Index]->GetName().Replace(TEXT("FB_Scout_Walk_"), TEXT("SPR_Scout_"))
+                        + FString::Printf(TEXT("_%d"), PoseOrder[Key]);
+                    TestEqual(TEXT("Support and swing alternate"), Pose->GetName(), Expected);
+                    const double FootTravel = 8.0 / Pose->GetPixelsPerUnrealUnit();
+                    const double BodyTravel = AWildSpriteTarget::TravelSpeed * Views[Index]->GetTotalDuration() * 0.5;
+                    TestTrue(TEXT("Support foot stays planted between contacts"), FMath::Abs(FootTravel - BodyTravel) < 0.01);
+                }
+            }
             const FVector Pivot = Target->Visual->GetComponentLocation();
             const FVector Offset = Target->GetActorForwardVector().RotateAngleAxis(45.0 * Index, FVector::UpVector) * 400;
             Target->Visual->SetPlaybackPosition(Target->Visual->GetFlipbookLength() * 0.65f, false);
@@ -133,6 +154,27 @@ bool FWildSpriteTest::RunTest(const FString& Parameters)
     {
         return false;
     }
+    const FVector PlanePoint(0, 0, 500);
+    const FRotator Slope(15, 0, 0);
+    const FVector Normal = Slope.RotateVector(FVector::UpVector);
+    AActor* Ramp = World->SpawnActor<AActor>();
+    auto* Surface = NewObject<UBoxComponent>(Ramp);
+    Ramp->SetRootComponent(Surface);
+    Surface->InitBoxExtent(FVector(200, 200, 5));
+    Surface->SetCollisionProfileName(TEXT("BlockAll"));
+    Surface->SetWorldLocationAndRotation(PlanePoint - Normal * 5, Slope);
+    Surface->RegisterComponent();
+    auto* OnSlope = World->SpawnActor<AWildSpriteTarget>(PlanePoint + FVector::UpVector * 80, FRotator::ZeroRotator);
+    if (TestNotNull(TEXT("Slope target"), OnSlope))
+    {
+        TestTrue(TEXT("Foot anchor follows slope"), OnSlope->Visual->GetComponentLocation().Equals(
+            PlanePoint + FVector::UpVector * 1.5, 0.1));
+        TestTrue(TEXT("Shadow follows slope"), OnSlope->ContactShadow->IsVisible() &&
+            FMath::Abs(OnSlope->ContactShadow->GetRightVector().Dot(Normal)) > 0.999);
+        OnSlope->Destroy();
+    }
+    Ramp->Destroy();
+    AddInfo(TEXT("Walk support checked on eight views and 15 degree slope"));
     FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FSpriteOrbit>(*this, Standing, Walking));
     return true;
 }

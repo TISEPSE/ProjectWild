@@ -39,6 +39,12 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category="Camera", meta=(ClampMin="1"))
     float StickDegreesPerSecond = 210.f;
 
+    UPROPERTY(EditDefaultsOnly, Category="Camera", meta=(ClampMin="0.01", Units="s"))
+    float CrouchTransitionSeconds = 0.2f;
+
+    UPROPERTY(EditDefaultsOnly, Category="Camera", meta=(ClampMin="0", ClampMax="1"))
+    float StickPrecision = 0.45f;
+
 private:
     void Move(const FInputActionValue& Value);
     void LookMouse(const FInputActionValue& Value);
@@ -50,7 +56,7 @@ private:
     void ReleaseMapping();
 
     float StandingHalfHeight = 0.f;
-    float ViewDrop = 0.f;
+    float CrouchBlend = 0.f;
 
     UPROPERTY(Transient)
     TObjectPtr<UInputMappingContext> Mapping;

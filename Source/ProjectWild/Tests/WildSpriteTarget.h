@@ -11,6 +11,7 @@ class PROJECTWILD_API AWildSpriteTarget : public AActor
 
 public:
     AWildSpriteTarget();
+    static constexpr float TravelSpeed = 110.f;
 
     UPROPERTY(VisibleAnywhere, Category="Test")
     TObjectPtr<class UDirectionalSpriteComponent> Directions;
@@ -29,6 +30,8 @@ protected:
     virtual void Tick(float DeltaSeconds) override;
 
 private:
+    void AlignToFloor();
+
     FVector Origin;
     FVector Heading;
     float Distance = 0.f;

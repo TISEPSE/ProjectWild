@@ -40,19 +40,32 @@ public:
         const FVector Location = Player->GetActorLocation();
         auto* Movement = Player->GetCharacterMovement();
         const double Speed = Player->GetVelocity().Size2D();
-        if (Step == 4)
+        if (Step == 4 && Now < NextTime)
         {
             Key(EKeys::Gamepad_LeftY, IE_Axis, 1.f);
             Key(EKeys::Gamepad_RightX, IE_Axis, 0.6f);
         }
-        if (Step == 5)
+        if (Step == 5 && Now < NextTime)
         {
             Key(EKeys::Gamepad_LeftY, IE_Axis, 0.05f);
             Key(EKeys::Gamepad_RightX, IE_Axis, 0.05f);
         }
-        if (Step == 10)
+        if (Step == 10 && Now < NextTime)
         {
             Key(EKeys::Gamepad_LeftX, IE_Axis, 0.6f);
+        }
+        if (Step == 13 || Step == 15)
+        {
+            const double Drop = StandingView - PC->PlayerCameraManager->GetCameraLocation().Z;
+            bIntermediateView |= Drop > 8 && Drop < 56;
+        }
+        if (Step == 19 && Now < NextTime)
+        {
+            Key(EKeys::Gamepad_LeftY, IE_Axis, 1.f);
+        }
+        if (Step == 20 && Now < NextTime)
+        {
+            Key(EKeys::Gamepad_RightX, IE_Axis, 0.4f);
         }
         if (Now < NextTime)
         {
@@ -112,6 +125,8 @@ public:
             Delay = 0.5;
             break;
         case 5:
+            Key(EKeys::Gamepad_LeftY, IE_Axis, 0);
+            Key(EKeys::Gamepad_RightX, IE_Axis, 0);
             Test.TestTrue(TEXT("Stick dead zone and braking"), Speed < 1);
             Test.TestTrue(TEXT("Sprint released"), FMath::IsNearlyEqual(double(Movement->MaxWalkSpeed), WalkSpeed, 1.0));
             Start = Location;
@@ -165,6 +180,7 @@ public:
             Key(EKeys::W, IE_Pressed);
             break;
         case 13:
+            Test.TestTrue(TEXT("Keyboard crouch blends camera height"), bIntermediateView);
             Test.TestTrue(TEXT("Keyboard crouch"), Player->bIsCrouched);
             Test.TestTrue(TEXT("Crouch limits sprint"), Speed > 0 && Speed <= Movement->MaxWalkSpeedCrouched + 1);
             Test.TestTrue(TEXT("Lower camera"), PC->PlayerCameraManager->GetCameraLocation().Z < StandingView - 50);
@@ -174,12 +190,14 @@ public:
             Delay = 0.35;
             break;
         case 14:
+            bIntermediateView = false;
             Test.TestFalse(TEXT("Standing after release"), Player->bIsCrouched);
             Test.TestTrue(TEXT("Camera restored"), FMath::Abs(PC->PlayerCameraManager->GetCameraLocation().Z - StandingView) < 3);
             Key(EKeys::Gamepad_FaceButton_Right, IE_Pressed);
             break;
         case 15:
         {
+            Test.TestTrue(TEXT("Gamepad crouch blends camera height"), bIntermediateView);
             Test.TestTrue(TEXT("Gamepad crouch"), Player->bIsCrouched);
             Key(EKeys::Gamepad_FaceButton_Right, IE_Released, 0);
             if (!Player->bIsCrouched)
@@ -209,7 +227,29 @@ public:
             {
                 Ceiling->Destroy();
             }
+            Test.TestTrue(TEXT("Walk speed restored after crouch"), FMath::IsNearlyEqual(Speed, WalkSpeed, 1.0));
+            Start = Location;
+            break;
+        case 18:
+            KeyboardStop = FVector::Dist2D(Start, Location);
+            Test.TestTrue(TEXT("Keyboard controlled stop"), Speed < 1 && KeyboardStop > 0 && KeyboardStop < 30);
+            break;
+        case 19:
+            Test.TestTrue(TEXT("Stick reaches walking speed"), FMath::IsNearlyEqual(Speed, WalkSpeed, 1.0));
+            Key(EKeys::Gamepad_LeftY, IE_Axis, 0);
+            Start = Location;
+            Yaw = PC->GetControlRotation().Yaw;
+            break;
+        case 20:
+        {
+            const double PadStop = FVector::Dist2D(Start, Location);
+            const double Turn = FMath::FindDeltaAngleDegrees(Yaw, double(PC->GetControlRotation().Yaw));
+            Test.AddInfo(FString::Printf(TEXT("Braking keyboard %.2f cm, stick %.2f cm, final speed %.2f, precision turn %.2f deg"), KeyboardStop, PadStop, Speed, Turn));
+            Test.TestTrue(TEXT("Stick controlled stop"), Speed < 1 && PadStop > 0 && PadStop < 30);
+            Test.TestTrue(TEXT("Fine stick correction"), Turn > 4 && Turn < 12);
+            Key(EKeys::Gamepad_RightX, IE_Axis, 0);
             return true;
+        }
         }
         NextTime = Now + Delay;
         return false;
@@ -222,6 +262,8 @@ private:
     double WalkSpeed = 0;
     double Yaw = 0;
     double StandingView = 0;
+    double KeyboardStop = 0;
+    bool bIntermediateView = false;
     TWeakObjectPtr<AActor> Ceiling;
     FVector Start = FVector::ZeroVector;
 };

@@ -27,8 +27,11 @@ AWildCharacter::AWildCharacter()
     Movement->MaxWalkSpeedCrouched = 225.f;
     CrouchedEyeHeight = 46.f;
     Movement->MaxAcceleration = 4800.f;
-    Movement->BrakingDecelerationWalking = 3600.f;
-    Movement->GroundFriction = 7.f;
+    Movement->BrakingDecelerationWalking = 4200.f;
+    Movement->GroundFriction = 9.f;
+    Movement->bUseSeparateBrakingFriction = true;
+    Movement->BrakingFriction = 4.f;
+    Movement->BrakingFrictionFactor = 1.f;
     Movement->MaxStepHeight = 35.f;
     Movement->GravityScale = 1.6f;
     Movement->JumpZVelocity = 560.f;
@@ -51,7 +54,10 @@ void AWildCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
     }
 
     const float HalfDrop = StandingHalfHeight - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-    ViewDrop = FMath::FInterpConstantTo(ViewDrop, HalfDrop * 2.f, DeltaTime, 400.f);
+    CrouchBlend = FMath::FInterpConstantTo(CrouchBlend, bIsCrouched ? 1.f : 0.f, DeltaTime,
+        1.f / FMath::Max(CrouchTransitionSeconds, 0.01f));
+    const float ViewDrop = 2.f * (StandingHalfHeight - GetCharacterMovement()->GetCrouchedHalfHeight()
+        * GetCapsuleComponent()->GetShapeScale()) * FMath::SmoothStep(0.f, 1.f, CrouchBlend);
     OutResult.Location.Z += HalfDrop - ViewDrop;
 
     if (ViewDrop < HalfDrop * 2.f)
@@ -61,7 +67,6 @@ void AWildCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
         const FVector Top = OutResult.Location + FVector(0, 0, 12);
         if (GetWorld()->LineTraceSingleByChannel(Hit, GetActorLocation(), Top, ECC_Pawn, Params))
         {
-            ViewDrop += Top.Z - Hit.Location.Z;
             OutResult.Location.Z = Hit.Location.Z - 12.f;
         }
     }
@@ -148,7 +153,9 @@ void AWildCharacter::LookMouse(const FInputActionValue& Value)
 
 void AWildCharacter::LookStick(const FInputActionValue& Value)
 {
-    const FVector2D Delta = Value.Get<FVector2D>() * StickDegreesPerSecond * GetWorld()->GetDeltaSeconds();
+    const FVector2D Axis = Value.Get<FVector2D>().GetClampedToMaxSize(1.0);
+    const double Response = 1.0 - StickPrecision * (1.0 - Axis.Size());
+    const FVector2D Delta = Axis * Response * StickDegreesPerSecond * GetWorld()->GetDeltaSeconds();
     AddControllerYawInput(Delta.X);
     AddControllerPitchInput(Delta.Y);
 }

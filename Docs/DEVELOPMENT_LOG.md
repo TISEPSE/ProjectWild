@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Déplacement et marche du Scout
+
+- **TSK-14 et TSK-28 · b8fade3**. Huit Flipbooks de marche corrigés dans Unreal. [Comparer les appuis du Scout](Marche.html). Les illustrations et les animations de repos sont conservées. La caméra d’accroupissement, le freinage et les petites rotations au stick ont été ajustés sans modifier les commandes, les vitesses de pointe ou le champ de vision.
+- **Éditeur**. Compilation Win64 Development avec deux actions parallèles. UnrealEditor-Cmd en mode jeu a vérifié l’ordre des poses, la cadence, les huit orientations, la continuité de phase et l’ancrage sur une pente de 15°. Le contrôle géométrique des deux pieds, dans les deux sens et sous les huit angles centraux, porte sur les poses clés.
+- **Simulation**. Le premier test d’arrêt cumulait le dernier mouvement du stick et son relâchement sur la même image. Après correction du test, le freinage depuis 4,5 m/s mesure 14,61 cm à 60 Hz fixes et 16,73 cm à 120 Hz fixes, pour chaque commande. La rotation à 40 % du stick droit sur environ un quart de seconde atteint respectivement 8,12° et 8,41°. Ces pas fixes servent au test fonctionnel.
+- **Windows autonome**. BuildCookRun réussi après reconnexion automatique au stockage local Zen. Les trois cartes passent les tests Movement, Orbit et Traverse. Arrêt depuis la marche en 17,70 cm au clavier simulé et 17,71 cm au stick simulé. Les sauts, le sprint, la caméra intermédiaire dans les deux modes, le plafond bas et la reprise de la posture debout sont contrôlés. Les [mesures de fluidité](PERFORMANCE.md) sont séparées des captures.
+- **À vérifier en main**. Confort au clavier-souris et à la manette, marche de trois quarts à l’aller et au retour, pente irrégulière et lisibilité à distance. Le premier ennemi reste à définir après ce bilan.
+
 ## 19 décembre 2026 — Visibilité, multijoueur et nuit
 
 - **TSK-27**. [Comparaison Windows](PERFORMANCE.md) de quatre séries de deux allers-retours sur le paquet 217d400. Clavier simulé, 15 puis 10 dépassements du budget avec une puis deux images. Stick simulé, 5 dépassements dans chaque série. Onze paires de vues contrôlées séparément. La rotation libre et les périphériques physiques restent à tester.

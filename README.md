@@ -60,7 +60,7 @@ Le [test automatisé](Docs/ARCHITECTURE.md) utilise des entrées simulées. Les 
 
 ## Essayer les sprites
 
-Ouvrir `Content/ProjectWild/Maps/L_Directions` dans le navigateur de contenu puis cliquer sur **Jouer**. Tourner autour du personnage central en suivant les huit repères. Le repère orange indique sa face. Observer aussi le second personnage qui traverse la scène derrière deux piliers. Son déplacement est une boucle de test.
+Ouvrir `Content/ProjectWild/Maps/L_Directions` dans le navigateur de contenu puis cliquer sur **Jouer**. Tourner autour du personnage central en suivant les huit repères. Le repère orange indique sa face. Observer aussi le second personnage qui traverse la scène derrière deux piliers. Son déplacement est une boucle de test. [Comparer la marche du Scout](Docs/Marche.html) au ralenti, notamment de trois quarts.
 
 Le [test des sprites](Docs/DIRECTIONAL_SPRITES.md) reste séparé du parcours de déplacement, qui conserve son rôle de carte de démarrage.
 
@@ -80,15 +80,15 @@ Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte pr
 
 ## Jouer hors éditeur sous Windows
 
-Sur le poste de développement, double-cliquer sur le raccourci local `Saved\Packages\217d400\Windows\Amberwood.lnk`. Il ouvre directement la forêt en 1080p. Pour démarrer le même paquet depuis PowerShell, exécuter cette commande dans `C:\Dev\ProjectWild`.
+Les raccourcis locaux de `Saved\Packages\b8fade3\Windows` ouvrent les cartes en 1080p. Choisir `Movement.lnk` pour le freinage et les passages bas, `Directions.lnk` pour les animations ou `Amberwood.lnk` pour le sentier. Pour ouvrir la forêt dans PowerShell depuis `C:\Dev\ProjectWild`, utiliser la commande suivante.
 
 ```powershell
-& ".\Saved\Packages\217d400\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
+& ".\Saved\Packages\b8fade3\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
 ```
 
 Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
 
-Le paquet `217d400` dégage la clôture droite dans la montée. [Comparer les noisetiers en 1080p](Docs/Arche.html) avec le paquet précédent `f684f75`. Les vues du Scout, de l’arche, de la montée et du moulin conservent les comparaisons antérieures.
+Le paquet `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. [Comparer les noisetiers en 1080p](Docs/Arche.html) pour revoir la retouche précédente.
 
 ## Versionnement
 

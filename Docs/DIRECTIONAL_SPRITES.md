@@ -4,7 +4,7 @@
 
 Le prototype de la carte `L_Directions` utilise le composant `UDirectionalSpriteComponent` et deux acteurs `AWildSpriteTarget`. Le premier est immobile, le second avance à 110 cm/s sur un trajet de 12 m avant de faire demi-tour. Ce mouvement scripté sert uniquement au test.
 
-La planche originale [T_Scout.png](../SourceArt/Scout/T_Scout.png) contient huit colonnes dans l’ordre du tableau et six lignes de 48 pixels. Les deux premières lignes forment le repos à 2 images/s, les quatre suivantes la marche à 7 images/s. Le foulard et la plume aident à reconnaître les côtés. Les 16 Flipbooks sont affectés dans la carte via les tableaux IdleViews et WalkViews.
+La planche originale [T_Scout.png](../SourceArt/Scout/T_Scout.png) contient huit colonnes dans l’ordre du tableau et six lignes de 48 pixels. Les deux premières lignes forment le repos à 2 images/s, les quatre suivantes la marche à 8,8 images/s dans l’ordre 2, 5, 4, 3 (numérotation à partir de zéro). Le foulard et la plume aident à reconnaître les côtés. Les 16 Flipbooks sont affectés dans la carte via les tableaux IdleViews et WalkViews.
 
 ## Sélection de la vue
 
@@ -37,13 +37,17 @@ Avec les variables du [README](../README.md), après compilation de ProjectWildE
 
 Le test contrôle les huit vues sur les deux acteurs, le franchissement de la limite angulaire avec une marge de 3°, le passage à 0°, la conservation de la phase de lecture et la vue en surplomb. Il place ensuite le joueur aux huit repères autour de la cible. Vérifier `Test Completed. Result={Success}` dans le journal. L’option `-CaptureOrbit` produit huit captures dans `Saved/Screenshots/WindowsEditor`.
 
-Le matériau masqué sans éclairage conserve les couleurs du sprite. L’ombre de contact est une image translucide horizontale prévue pour le sol plat du test. La caméra utilisée est celle du premier joueur local. Le comportement en pente et l’éclairage dynamique restent à étudier.
+Le matériau masqué sans éclairage conserve les couleurs du sprite. Le mannequin cherche le sol sur 35 cm au-dessus et au-dessous du pied de sa capsule. Il garde le sprite vertical, place son pivot 1,5 cm au-dessus de la surface et oriente l’ombre selon la normale locale. La caméra utilisée est celle du premier joueur local. Le relief sous chaque botte et l’éclairage dynamique restent à évaluer.
 
-## Marche de trois quarts — correction différée
+## Marche de trois quarts du 19 décembre 2026
 
-Sur L_Directions, Baptiste observe que le mannequin avance mais que le mouvement des pieds donne parfois l’impression d’une marche arrière lorsqu’il est vu de trois quarts. La cause reste à identifier. Le test Orbit vérifie la sélection des vues et la continuité du cycle, sans contrôler visuellement les appuis.
+[Comparer les appuis](Marche.html) à vitesse réelle, au ralenti ou pose par pose. Dans le cycle initial 2, 3, 4, 5, le pied qui reculait par rapport au torse se levait. Le pied resté au sol partait vers l’avant avec le corps, ce qui donnait l’impression de marcher à reculons. La correction échange les deux poses de passage dans chacun des huit Flipbooks. Elle conserve les dessins et les animations de repos.
 
-Pour reproduire, observer le marcheur depuis un point fixe dans les deux sens de son trajet, hors demi-tour. Comparer les quatre vues de trois quarts au profil. Suivre un pied image par image pendant l’appui et vérifier qu’il reste proche du même point au sol pendant que le corps avance.
+La botte parcourt 8 pixels entre deux contacts, soit 25 cm à 0,32 pixel par centimètre. À 110 cm/s, le corps doit avancer de 12,5 cm entre deux poses. La nouvelle cadence vaut donc 8,8 images/s. Le contrôle géométrique porte sur les poses clés. Les quatre dessins de la marche restent discrets entre les appuis.
+
+[ScoutWalk.py](../Tools/ScoutWalk.py) applique les poses par identifiant de sprite dans Unreal. L’option `-VerifyWalk` vérifie sans enregistrer. Le test Orbit vérifie les noms et la durée des séquences, puis le pivot et l’ombre sur une pente temporaire de 15°. Le comparateur HTML utilise la planche originale et une projection horizontale simplifiée.
+
+Pour juger le résultat en jeu, observer le marcheur depuis un point fixe dans les deux sens de son trajet, hors demi-tour. Comparer les quatre vues de trois quarts au profil. Suivre un pied image par image pendant l’appui et vérifier qu’il reste proche du même point au sol pendant que le corps avance.
 
 ## Essais complémentaires
 

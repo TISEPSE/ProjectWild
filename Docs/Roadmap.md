@@ -38,6 +38,7 @@
 | 30. Clôture droite | [Comparer les noisetiers](Arche.html) dans la montée. Cinq buissons au lieu de sept en bordure, deux hauteurs réduites. |
 | 31. Diagnostic du deuxième aller | [Six traces Windows](PERFORMANCE.md) et douze allers-retours. Les attentes de visibilité méritent un essai ciblé. Aucun réglage modifié. |
 | 32. Requêtes de visibilité | [Comparaison temporaire sur huit allers-retours](PERFORMANCE.md). Réglage initial conservé. |
+| 33. Déplacement et marche du Scout | Freinage, visée au stick, transition de posture et [huit vues de marche](Marche.html). Les réglages restent à juger en main. |
 
 ## Priorité du premier prototype
 
@@ -47,7 +48,8 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 
 ## Vérifications restantes
 
-- [ ] Reproduire et corriger plus tard l’[impression de marche arrière de trois quarts](DIRECTIONAL_SPRITES.md) signalée sur L_Directions.
+- [x] Corriger la séquence des pieds et la cadence des huit vues de marche du Scout.
+- [ ] Vérifier en jeu la marche de trois quarts dans les deux sens, la lecture à distance et les transitions sur terrain irrégulier.
 - [x] Tester en simulation les deux postures près du chêne de gauche et le sprint sous l’arche dans les deux sens.
 - [x] Tester localement la variante autorisée de l’arche en gardant un témoin.
 - [x] Confirmer avec Baptiste la direction du rendu de l’arche.

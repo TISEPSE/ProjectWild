@@ -6,7 +6,7 @@
 
 Les cibles Game et Editor utilisent le module Runtime `ProjectWild`, qui dépend de Core, CoreUObject, Engine, InputCore, EnhancedInput et Paper2D. Le point d’entrée reste dans `Source/ProjectWild/ProjectWild.cpp`.
 
-Sur `L_Directions`, le [composant directionnel](DIRECTIONAL_SPRITES.md) met à jour le Flipbook après le calcul de la caméra. Le corps et sa capsule restent indépendants de la rotation du plan visuel. Le mouvement de démonstration est propre à l’acteur de test.
+Sur `L_Directions`, le [composant directionnel](DIRECTIONAL_SPRITES.md) met à jour le Flipbook après le calcul de la caméra. Le corps et sa capsule restent indépendants de la rotation du plan visuel. Le mouvement de démonstration est propre à l’acteur de test. Le mannequin sonde le sol au démarrage puis uniquement quand le marcheur se déplace. Le sprite reste vertical et l’ombre s’incline avec le terrain. En l’absence de surface suffisamment horizontale, l’ombre est masquée.
 
 La carte de démarrage `L_Movement` mesure 60 × 40 m. Le mode `AWildGameMode` utilise le contrôleur standard d’Unreal et fait apparaître `AWildCharacter` au PlayerStart. La capsule gère les collisions. Le composant CharacterMovement gère accélération, freinage, sol et saut. La caméra suit la rotation du contrôleur.
 
@@ -39,7 +39,9 @@ Les mêmes 20 messages existent sur Entry en français. Sur Amberwood, les trois
 
 `AWildCharacter` crée son contexte et ses six actions en mémoire. Le déplacement, le sprint, le saut et l’accroupissement sont communs aux deux périphériques. La souris fournit un déplacement relatif et le stick droit une vitesse angulaire intégrée sur le temps de l’image. Les sticks utilisent une zone morte radiale. Le déplacement est limité à une norme de 1 et projeté selon le lacet. Le contexte est retiré quand le joueur quitte le personnage.
 
-L’action `IA_Crouch` utilise le mécanisme natif de CharacterMovement. La capsule passe de 184 à 120 cm de hauteur. Le moteur vérifie l’espace libre avant de la rétablir. La vue change de hauteur sur environ 0,16 s. Le test ajoute un plafond temporaire pendant la simulation, sans modifier la carte.
+En marche, la friction au sol vaut 9. Au relâchement, le freinage utilise une friction séparée de 4, un facteur de 1 et une décélération de 4 200 cm/s². Le stick droit applique à son vecteur normalisé si nécessaire un gain de 0,55 à 1 selon son amplitude après zone morte. Le paramètre `StickPrecision` règle cette courbe. La souris reste linéaire.
+
+L’action `IA_Crouch` utilise le mécanisme natif de CharacterMovement. La capsule passe de 184 à 120 cm de hauteur. Le moteur vérifie l’espace libre avant de la rétablir. La vue change de hauteur avec une interpolation douce sur 0,20 s réglable par `CrouchTransitionSeconds`. Le test ajoute un plafond temporaire pendant la simulation, sans modifier la carte.
 
 ## Test automatisé
 

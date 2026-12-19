@@ -292,6 +292,17 @@ Avec deux images, 15 intervalles sur 18 007 dépassent le budget, contre 20 sur 
 
 Deux parcours supplémentaires au clavier simulé utilisent `-InspectTrail -CaptureForest -UseFixedTimeStep -fps=45` hors chronométrage. Sur onze paires de vues, au maximum 79 pixels par paire diffèrent d’au moins 32 niveaux sur un canal RVB. Ces instantanés ne permettent pas d’exclure une disparition brève lors d’une rotation rapide. Le dernier lancement sans surcharge confirme la valeur 1 et une résolution interne à 100 %.
 
+## Déplacement et marche du Scout le 19 décembre 2026
+
+Paquet Windows Development `b8fade3` à 1080p natif. Deux allers-retours sur le sentier par entrée simulée avec [TestWindows.ps1](../Tools/TestWindows.ps1), caméra automatisée, sans capture, son, VSync ni pas fixe. Fichiers dans `Saved/Packages/b8fade3/Windows/ProjectWild/Saved/Profiling/CSV`.
+
+| Entrée et CSV du 19 décembre | FPS moyens | GPU moyen | 99e centile | Maximum | Images au-delà du budget |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clavier · 172025 | 173,47 | 5,502 ms | 6,81 ms | 21,49 ms | 16 / 9 256 |
+| Stick · 172128 | 173,86 | 5,496 ms | 6,66 ms | 9,98 ms | 3 / 9 274 |
+
+**19 images sur 18 530 dépassent 8,33 ms.** La pointe clavier apparaît au retour vers X = 24,50 m et la pointe stick à l’aller vers X = 5,61 m. La cible de 120 FPS minimum reste à atteindre. Les mesures portent sur Amberwood, où le Scout est immobile. Elles ne mesurent ni le coût d’un groupe de marcheurs ni la précision de la rotation manuelle.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

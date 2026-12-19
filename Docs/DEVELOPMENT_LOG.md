@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Retour sur Fern01
+
+Au clavier-souris, Baptiste voit encore les fougères apparaître en sprint. Avec `sg.ViewDistanceQuality=2`, le fondu nominal de 26,5 à 36,5 m se joue vers 21 à 29 m, traversé en environ une seconde à 7,5 m/s. Correction proposée, en attente d’accord. La manette DualSense branchée en USB n’est pas reconnue, le jeu ne lit que les manettes XInput. Essai proposé avec Steam Input, sans changement du jeu. La prise en charge native reste à décider.
+
 ## 19 décembre 2026 — Fougères sans croissance en approche
 
 Avec l’accord de Baptiste, les fougères quittent le matériau des herbes. `M_Fern` conserve leur taille et les efface par un fondu tramé entre 26,5 et 36,5 m, avec un décalage stable par instance. `SM_Fern` reçoit trois niveaux de détail générés par Geometry Script, de 888, 576 et 360 triangles, avec les mêmes douze frondes et les mêmes pointes. Seuls les détails internes changent avec la distance. Les herbes et les noisetiers sont inchangés.

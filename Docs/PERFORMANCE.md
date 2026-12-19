@@ -315,6 +315,18 @@ Windows Development à 1 920 × 1 080, échelle 100 %. Deux allers-retours par s
 
 Deux images sur 17 941 dépassent le budget sur AmberFade01, toutes deux au tout début des enregistrements. Aucune dans les fenêtres de demi-tour. Le coût GPU moyen au clavier augmente de 0,254 ms sur ces essais courts. Le minimum de 120 FPS reste à confirmer sur la durée.
 
+## Portée et textures d’Amberwood le 19 décembre 2026
+
+Paquet Windows Development `AmberWood03` sur Ryzen 5 3600, GTX 1660 SUPER et 16 Go. Chaque série comprend deux allers-retours en 1 920 × 1 080 à 100 %, entrées simulées et caméra automatique, sans capture ni compilation externe simultanée. Le test visuel avec sprint a été exécuté séparément. Les données d’AmberWood02 sont exclues de ce tableau, car le contrôle final au stick a échoué et la série clavier a recoupé la compilation.
+
+| Entrée et CSV | FPS moyens | GPU moyen | 99e centile | Maximum | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stick · 220736 | 139,34 | 6,76 ms | 10,10 ms | 136,95 ms | 622 / 7 432 |
+| Clavier · 220841 | 146,20 | 6,47 ms | 10,10 ms | 30,32 ms | 463 / 7 797 |
+| Stick à chaud · 221029 | 159,58 | 5,99 ms | 7,41 ms | 12,38 ms | 7 / 8 511 |
+
+Les trois séries passent les contrôles de traversée. Aucune des 45 images des fenêtres de demi-tour ne dépasse 8,33 ms. Cela ne mesure pas le délai d’apparition du feuillage. Le premier lancement signale des attentes de création des états graphiques D3D12. Leur contribution aux pics reste à isoler. La série à chaud reste sous l’objectif de 120 FPS minimum sur sept images. Comparer à conditions identiques avant d’attribuer un coût à chaque modification.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

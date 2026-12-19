@@ -184,7 +184,7 @@ def place(mesh,p=(0,0,0),yaw=0,scale=1,solid=True,shadow=True):
     if mesh.get_name().startswith(("SM_WildGrass","SM_Fern")):
         c.set_editor_property("ld_max_draw_distance",2150.0)
     if mesh.get_name()=="SM_MossStone":
-        c.set_editor_property("ld_max_draw_distance",3800.0)
+        c.set_editor_property("ld_max_draw_distance",6200.0)
     a.set_actor_scale3d(V(*(scale if isinstance(scale,tuple) else (scale,scale,scale))))
     if not solid:
         c.set_collision_profile_name("NoCollision")

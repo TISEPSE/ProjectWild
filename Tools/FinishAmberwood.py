@@ -57,35 +57,56 @@ float variation = 1 + 0.55*n.x + 0.51*n.y + 0.38*grit.x + 0.72*grit.y + 0.16*fle
 return paint * clamp(variation,0.47,1.43);
 """
 
+gradients = """
+float2 dx = ddx(grid);
+float2 dy = ddy(grid);
+"""
+
+pixel_grid = """
+float2 rate = max(abs(dx)+abs(dy),0.0001);
+float2 cell = floor(grid);
+float2 shift = frac(grid)-0.5;
+float2 samplePoint = cell + 0.5 + sign(shift)*0.5*saturate(1.0-(1.0-2.0*abs(shift))/rate);
+float fade = 1.0-smoothstep(0.42,1.18,max(rate.x,rate.y));
+float2 uvCell = lerp(grid,samplePoint,fade);
+float3 patch = Texture2DSampleGrad(Pattern,PatternSampler,uvCell/48.0,dx/48.0,dy/48.0).rgb;
+float2 fleckUV = uvCell.yx/13.0;
+float2 chips = Texture2DSampleGrad(Pattern,PatternSampler,fleckUV,dx.yx/13.0,dy.yx/13.0).rg;
+float patina = 0.65*patch.r+0.35*chips.r;
+float grain = patch.g*0.52+chips.g*0.48;
+float levels = saturate(0.49+(patina-0.5)*1.95+(grain-0.5)*1.25);
+levels = lerp(levels,round(levels*5.0)*0.2,0.82*fade);
+"""
+
 rock_code = """
-float3 w = Surface*Surface;
-w *= w;
-w /= dot(w,float3(1,1,1));
-float3 uv = World*0.0039;
-float3 stain = w.x*Texture2DSample(Pattern, PatternSampler, uv.yz).rgb
-             + w.y*Texture2DSample(Pattern, PatternSampler, uv.xz).rgb
-             + w.z*Texture2DSample(Pattern, PatternSampler, uv.xy).rgb;
-float2 detail = w.z >= max(w.x,w.y) ? uv.xy : (w.x > w.y ? uv.yz : uv.xz);
-float2 grain = Texture2DSample(Pattern, PatternSampler, detail.yx*3.1).rg;
-float tone = 0.54*stain.r + 0.32*grain.r + 0.14*grain.g;
-float cover = smoothstep(0.51,0.7,Pos.z*0.006 + 0.57*(tone-0.28) + 0.68*(Tint.g-Tint.r));
-float3 slate = lerp(float3(0.122,0.14,0.149),float3(0.31,0.303,0.248),smoothstep(0.26,0.73,tone));
-float3 lichen = lerp(float3(0.064,0.118,0.017),float3(0.25,0.363,0.051),smoothstep(0.37,0.73,tone));
-float3 tint = lerp(slate,lichen,cover);
-return tint*(0.62+0.49*stain.g+0.31*grain.g)*lerp(0.52,1.12,saturate((Pos.z+3)*0.012));
+float3 n = abs(Surface);
+float2 plane = n.z > max(n.x,n.y) ? World.xy : (n.x > n.y ? World.yz : World.xz);
+float2 grid = plane*0.19;
+""" + gradients + pixel_grid + """
+float cover = smoothstep(0.52,0.68,Pos.z*0.006 + 0.53*(patina-0.28) + 0.68*(Tint.g-Tint.r));
+cover = lerp(cover,round(cover*4)*0.25,0.8*fade);
+float3 slate = lerp(float3(0.093,0.112,0.126),float3(0.34,0.33,0.264),levels);
+float3 moss = lerp(float3(0.054,0.105,0.015),float3(0.255,0.37,0.054),levels);
+float accent = 1.0 + fade*(0.17*step(0.72,chips.g)-0.23*step(chips.g,0.26));
+return lerp(slate,moss,cover)*accent*lerp(0.52,1.12,saturate((Pos.z+3)*0.012));
 """
 
 bark_code = """
-float3 p = Pos*0.01;
-float2 uv = float2(p.x*0.31+p.y*0.21, p.z*0.27);
-float3 a = Texture2DSample(Pattern, PatternSampler, uv).rgb;
-float3 b = Texture2DSample(Pattern, PatternSampler, float2(p.y*0.54-p.x*0.25, p.z*0.19)).rgb;
-float grain = 0.68*a.b + 0.32*b.b;
-float height = saturate(0.45*p.z);
-float3 wood = Tint.rgb * float3(1.22,1.12,0.93) * (0.52+0.94*grain+0.28*(a.g-0.4));
-float moss = smoothstep(0.55,0.81,a.r*0.62+b.r*0.58+0.27*grain-p.z*0.24);
-float3 patina = float3(0.099,0.164,0.029)*(0.47+grain);
-return lerp(wood,patina,moss*0.88)*(0.77+0.27*height);
+float2 grid = float2(Pos.x*0.18+Pos.y*0.13,Pos.z*0.17);
+""" + gradients + pixel_grid + """
+float2 streakUV = float2(uvCell.x+0.32*patch.r,uvCell.y*0.29);
+float fiber = Texture2DSampleGrad(Pattern,PatternSampler,streakUV/24,dx*float2(1,0.29)/24,dy*float2(1,0.29)/24).b;
+float groove = lerp(fiber,round(fiber*5)*0.2,0.9*fade);
+float3 wood = Tint.rgb*float3(1.22,1.12,0.93)*(0.35+0.89*groove+0.4*levels);
+float moss = smoothstep(0.54,0.8,patina*1.14+0.27*levels-Pos.z*0.0024);
+float3 patinaColor = float3(0.099,0.164,0.029)*(0.44+levels);
+return lerp(wood,patinaColor,moss*0.88)*(0.77+0.27*saturate(Pos.z*0.0045));
+"""
+
+crown_code = """
+float2 grid = float2(Pos.x+Pos.z*0.55,Pos.y+Pos.z*0.72)*0.095;
+""" + gradients + pixel_grid + """
+return Tint.rgb*(0.69+0.62*levels)*float3(1.0+0.08*(levels-0.5),1,1);
 """
 
 
@@ -106,10 +127,14 @@ def finish_material(texture, name, code, world=False):
     return lighting.finish(mat)
 
 
-def canopy_material():
+def canopy_material(texture):
     mat = lighting.material("M_OakCrown", directory=folder)
     tint = lighting.node(mat, "VertexColor", -830, -170)
-    lighting.connect(tint, P.MP_BASE_COLOR)
+    pattern = lighting.node(mat, "TextureObject", -890, 210)
+    pattern.set_editor_property("texture", texture)
+    pattern.set_editor_property("sampler_type", u.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    inputs = {"Pattern": pattern, "Pos": lighting.node(mat, "LocalPosition", -890, 0), "Tint": tint}
+    lighting.connect(lighting.shader(mat, "Oak leaves", inputs, crown_code, 300), P.MP_BASE_COLOR)
     lighting.connect(lighting.shader(mat, "Skylight through foliage", {"Tint": tint},
                                      "return Tint.rgb * float3(0.061,0.069,0.035);"), P.MP_EMISSIVE_COLOR)
     rough = lighting.node(mat, "Constant", -430, 250)
@@ -225,7 +250,12 @@ def check_trees():
 def surfaces():
     texture = surface_data()
     bark = finish_material(texture, "M_OakBark", bark_code)
-    leaves = canopy_material()
+    leaves = canopy_material(texture)
+    if "-woodlandonly" in u.SystemLibrary.get_command_line().lower():
+        finish_material(texture, "M_Lichen", rock_code)
+        check_trees()
+        print("PW_WOODLAND", "Ready")
+        return
     for name, material in [("Valley", finish_material(texture, "M_ForestFloor", floor_code, True)),
                            ("MossStone", finish_material(texture, "M_Lichen", rock_code))]:
         mesh = asset(name)

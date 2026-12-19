@@ -2,6 +2,16 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Portée et textures d’Amberwood
+
+Baptiste signale encore des apparitions dans AmberFade01 et demande une portée supérieure, des demi-tours plus réactifs et des arbres et rochers pixelisés. Les matériaux de l’écorce, des couronnes et des rochers utilisent la grille du sentier. Les [captures comparatives](Bois.html) proviennent des versions Windows AmberFade01 et AmberWood02. Les contrôles Unreal ont retrouvé 1 300 plantes et 164 rochers. La portée nominale des herbes passe de 28,5 à 35,5 m, celle des noisetiers de 30 à 36,5 m et celle des rochers de 38 à 62 m. Le chargement anticipe désormais sur 39,5 m de chaque côté des secteurs. La marge de 48 pixels sur quatre images pour les objets nouvellement retestés s’applique à toutes les cartes.
+
+AmberWood02 a réussi la traversée clavier. L’inspection et le profilage manette simulée ont échoué sur la vérification des secteurs au retour, cinq au lieu de six. AmberWood03 maintient le stick simulé à zéro pendant la seconde de contrôle et journalise le déplacement après relâchement. Aucun réglage du personnage modifié. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles et paquet Windows Development créé.
+
+Clavier simulé et stick simulé réussis, avec six secteurs au départ, sept au moulin et six au retour. Arrêt après 9,7 cm au clavier et 11,9 à 13,3 cm au stick. Inspection séparée au stick réussie avec accroupissement et sprint. Les [mesures Windows](PERFORMANCE.md) montrent des saccades au premier passage et sept images au-delà du budget sur 8 511 à chaud. La réapparition des plantes en rotation reste à juger au clavier-souris et à la manette physiques.
+
+Hub indisponible après le premier retour sur AmberFade01. À synchroniser dès reconnexion dans TSK-11 et TEC-2, TEC-4, TEC-5, TEC-6 avec le commit local, le comparatif, les résultats et les contrôles restants.
+
 ## 19 décembre 2026 — Transitions de végétation dans Amberwood
 
 Baptiste valide provisoirement le rendu et autorise la correction des apparitions devant le joueur. Les transitions des herbes et fougères passent de 6 à 14 m de largeur nominale, avec décalage par instance. Les noisetiers et les chênes utilisent un fondu entre niveaux de détail. Les volumes passent de 37 à 34 m de marge de chaque côté. Le déchargement suit la position pour préserver les demi-tours. La cause exacte des apparitions de chênes reste à confirmer.

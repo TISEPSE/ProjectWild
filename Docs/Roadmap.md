@@ -40,6 +40,7 @@
 | 32. Requêtes de visibilité | [Comparaison temporaire sur huit allers-retours](PERFORMANCE.md). Réglage initial conservé. |
 | 33. Déplacement et marche du Scout | Freinage, visée au stick, transition de posture et [huit vues de marche](Marche.html). Les réglages restent à juger en main. |
 | 34. Végétation en mouvement | Transitions étalées par touffe, fondu entre les niveaux de détail et volumes de chargement resserrés. Vérifier en jeu la vue vers le moulin et les demi-tours avant le premier ennemi. |
+| 35. Portée et textures de forêt | Portée accrue et marge temporaire en rotation. [Comparer les chênes et rochers pixelisés](Bois.html). Vérifier les apparitions et le scintillement en mouvement. |
 
 ## Priorité du premier prototype
 

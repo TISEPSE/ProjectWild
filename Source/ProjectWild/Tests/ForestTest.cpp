@@ -127,10 +127,17 @@ public:
         const double Now = World->GetTimeSeconds();
         if (EndTime > 0)
         {
+            if (bGamepad)
+            {
+                PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::Gamepad_LeftY, IE_Axis, 0.f, 1));
+            }
             if (Now < EndTime)
             {
                 return false;
             }
+            const double Drift = FVector::Dist2D(Player->GetActorLocation(), ReleasePosition);
+            Test.AddInfo(FString::Printf(TEXT("Travel after input release %.1f cm"), Drift));
+            Test.TestTrue(TEXT("Stopped within one metre of release"), Drift < 100.0);
             const TSet<FName> FinalCells = CheckForestCells(Test, World);
             const TSet<FName>& MillCells = bReturning ? TurnCells : FinalCells;
             Test.TestTrue(TEXT("Approaching the mill loaded new cells"), !MillCells.Difference(StartCells).IsEmpty());
@@ -286,6 +293,7 @@ public:
             Test.TestTrue(TEXT("Reached the route endpoint"), bReached);
             Test.TestEqual(TEXT("Completed planned passes"), Loop, Loops);
             Test.TestTrue(TEXT("Maintained ground contact"), AirTime < 0.15);
+            ReleasePosition = Player->GetActorLocation();
             EndTime = Now + 1;
         }
         return false;
@@ -365,6 +373,7 @@ private:
     }
 
     FAutomationTestBase& Test;
+    FVector ReleasePosition = FVector::ZeroVector;
     TSet<FName> StartCells;
     TSet<FName> TurnCells;
     int32 Loops = 1;

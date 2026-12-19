@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amberwood · Écorce et pierre</title>
+<style>
+body{background:#121c18;color:#eee9d9;font:1rem/1.5 system-ui;margin:4vw auto;max-width:1180px;padding:0 4vw}
+h1{font:normal clamp(2rem,5vw,4rem) Georgia;margin:.4em 0}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+header,a{color:#e1c287}header{font-size:.84rem;letter-spacing:.1em}
+img{display:block;width:100%;height:auto}
+figure{position:relative;margin:1.2em 0;--cut:50%}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure:after{content:"";position:absolute;left:var(--cut);top:0;bottom:0;border-left:2px solid #fff3cc}
+input{width:100%;margin:0;accent-color:#e1c287}
+p{color:#ccd6cc;max-width:78ch}
+</style>
+<header><span>PROJECTWILD · AMBERWOOD</span><span>19 DÉCEMBRE 2026</span></header>
+<h1>Écorce et pierre</h1>
+<p>Déplace le curseur pour comparer les rochers à droite de l’arche. Observe les taches de mousse, puis les feuilles au-dessus du sentier.</p>
+<figure id="compare">
+<img src="Amberwood/ArcheBois.png" alt="L’arche et les rochers avec les nouvelles textures">
+<img id="old" src="Amberwood/ArcheAvantBois.png" alt="Même passage avant la retouche">
+</figure>
+<input type="range" min="0" max="100" value="50" aria-label="Part de la capture précédente" oninput="document.getElementById('compare').style.setProperty('--cut',this.value+'%')">
+<nav><a href="Amberwood/ArcheAvantBois.png">Avant · AmberFade01</a><a href="Amberwood/ArcheBois.png">Après · AmberWood02</a></nav>
+<h2>Au pied du chêne</h2>
+<a href="Amberwood/Ecorce.png"><img src="Amberwood/Ecorce.png" alt="Écorce, mousse et pierre près des racines du chêne gauche"></a>
+<p>Captures Windows en 1 920 × 1 080. Le cadrage varie légèrement entre les deux passages. La visibilité en demi-tour se vérifie en jeu.</p>
+</html>

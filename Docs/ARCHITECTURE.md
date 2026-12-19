@@ -85,9 +85,11 @@ Le marqueur `PW_CHECK` confirme le nombre d’acteurs, les limites de distance d
 
 Le niveau persistant `L_Amberwood` conserve le sol, les collisions, les chênes, les pierres, les bâtiments et les repères visuels. Les 1 300 plantes basses sont réparties en 41 groupes de maillages instanciés dans neuf sous-niveaux `Maps/Amberwood/L_Undergrowth_0` à `8`. Chaque `AWildFoliageBatch` porte un `UInstancedStaticMeshComponent` sans collision ni mise à jour individuelle.
 
-Le chemin suit principalement l’axe X. Chaque secteur de 10 m possède un volume de chargement couvrant la largeur jouable et dépassant de 34 m de chaque côté. Les cinq secteurs proches du départ sont demandés dès le chargement initial. La position de la caméra commande le chargement. La marge symétrique conserve les alentours lors des demi-tours et libère les secteurs éloignés à mesure que le joueur avance. Les ressources partagées peuvent rester en mémoire.
+Le chemin suit principalement l’axe X. Chaque secteur de 10 m possède un volume de chargement couvrant la largeur jouable et dépassant de 39,5 m de chaque côté. Les six secteurs proches du départ sont demandés dès le chargement initial. La position de la caméra commande le chargement. La marge symétrique conserve les alentours lors des demi-tours et libère les secteurs éloignés à mesure que le joueur avance. Les ressources partagées peuvent rester en mémoire.
 
-Avant application du profil de distance, la transition couvre 14,5 à 28,5 m pour les herbes et fougères et 20 à 30 m pour les noisetiers. Le matériau réduit chaque plante autour de son pied avec un décalage stable par instance. La marge de chargement laisse 4 m avant la portée maximale nominale. Les chênes restent dans le niveau principal. Leurs deux matériaux et celui des noisetiers utilisent le fondu tramé d’Unreal entre trois niveaux de détail. Seul le bois des chênes bloque le joueur.
+Avant application du profil de distance, la transition couvre 20 à 35,5 m pour les herbes et fougères et 24 à 36,5 m pour les noisetiers. Le matériau réduit chaque plante autour de son pied avec un décalage stable par instance. La marge de chargement laisse 3 m avant la portée maximale nominale. Les chênes restent dans le niveau principal. Leurs deux matériaux et celui des noisetiers utilisent le fondu tramé d’Unreal entre trois niveaux de détail. Seul le bois des chênes bloque le joueur.
+
+Les 164 rochers ont une portée nominale de 62 m. Dans `DefaultEngine.ini`, les tests d’occlusion des objets réexaminés après une absence utilisent une marge de 48 pixels pendant quatre images. Le seuil moteur de cinq images sans test reste inchangé. Le réglage est commun aux cartes. Il favorise la visibilité en rotation et peut augmenter la charge graphique. Les volumes de chargement restent indépendants de l’orientation.
 
 Sur la forêt convertie et finalisée, lancer le commandlet Python décrit plus haut avec `Tools/StreamAmberwood.py` et `-VisibilityOnly` pour actualiser les volumes, les neuf sous-niveaux et les quatre matériaux. Vérifier les neuf lignes `PW_VISIBILITY` et `PW_DETAILS Ready`. Les placements existants, dont la bordure du moulin, sont conservés. Relancer avec `-CheckVisibility` à la place de `-VisibilityOnly` pour contrôler les données enregistrées. Résultat attendu après la retouche du moulin, `PW_VERIFIED 1300`.
 
@@ -98,6 +100,8 @@ Les noisetiers utilisent trois variantes de maillage générées explicitement p
 Le test `ProjectWild.Forest.Traverse` journalise les secteurs chargés et les instances actives au départ et au moulin. Ajouter `-ForestReturn` pour faire demi-tour et vérifier que les mêmes secteurs reviennent au départ. Ajouter `-CheckShrubs` hors profilage pour contrôler les trois niveaux de détail et photographier le buisson proche avant le départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
 
 ### Parcours répétés et inspection visuelle
+
+Pendant la seconde qui suit la fin du trajet, le test maintient le stick simulé au neutre. Il mesure le déplacement horizontal entre le relâchement et le contrôle final des secteurs. Le seuil d’un mètre sert à détecter une entrée qui reste active. Il ne définit aucune règle de freinage dans le jeu.
 
 Le test `ProjectWild.Forest.Traverse` accepte `-ForestLoops=N` pour parcourir le trajet plusieurs fois dans la même session. À partir de deux boucles, le retour est automatique. Pour un seul aller-retour, conserver `-ForestReturn`. Le test compare les sous-niveaux au départ, à chaque arrivée au moulin et à chaque retour. La caméra suit le chemin pendant toute la mesure.
 
@@ -126,6 +130,8 @@ Le script réutilise la texture `Finish/T_Woodland` du dépôt. Pour la recréer
 Geometry Script reconstruit les chênes à partir de la même graine que la vallée. Les détails du sentier sont placés par interpolation sur les triangles du terrain et regroupés dans `SM_TrailDetails`, sans collision. Ce maillage reste chargé sur ce parcours court. Le découper par secteurs avant de réutiliser cette méthode sur un trajet étendu.
 
 Lancer `FinishAmberwood.py` avec `-CheckTrees` dans une nouvelle session pour relire les maillages sauvegardés. La collision complexe utilise le niveau 0 à toutes les distances. La section du bois y est active et celle des feuilles inactive. Les niveaux 1 et 2 générés automatiquement ont les deux sections cochées après rechargement. Ils servent uniquement au rendu. Revoir ces options avant tout changement du niveau utilisé pour la collision.
+
+Sur la forêt finalisée, `FinishAmberwood.py -WoodlandOnly` régénère uniquement les matériaux des troncs, des couronnes et des rochers. Ils partagent la grille de `ArchPass.py`, les motifs de `T_Woodland` et un filtrage qui atténue les détails plus petits qu’un pixel à l’écran. La grille de la couronne est plus large que celle de l’écorce.
 
 ## Rendu du sentier et du moulin dans Amberwood
 

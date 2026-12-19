@@ -12,12 +12,13 @@ import AmberwoodLight as lighting
 prefix = "/Game/ProjectWild/Maps/Amberwood/L_Undergrowth_"
 cell_width = 1000
 origin = -1200
-margin = 3400
+margin = 3950
+rock_distance = 6200.0
 
 
 def visibility_range(comp):
     shrub = comp.static_mesh.get_name() == "SM_Hazel"
-    return (2000, 3000) if shrub else (1450, 2850)
+    return (2400, 3650) if shrub else (2000, 3550)
 
 
 def refresh_visibility(world, check=False):
@@ -25,6 +26,28 @@ def refresh_visibility(world, check=False):
                if v.get_actor_label().startswith("UndergrowthVolume_")]
     if len(volumes) != 9:
         raise RuntimeError("Unexpected streaming volumes")
+    rocks = [a.static_mesh_component for a in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor)
+             if a.static_mesh_component.static_mesh and a.static_mesh_component.static_mesh.get_name() == "SM_MossStone"]
+    if not rocks:
+        raise RuntimeError("Missing rocks")
+    for rock in rocks:
+        if check:
+            if rock.get_editor_property("ld_max_draw_distance") != rock_distance:
+                raise RuntimeError(rock.get_path_name())
+        else:
+            rock.modify()
+            rock.set_editor_property("ld_max_draw_distance", rock_distance)
+    print("PW_ROCKS", len(rocks))
+    for index in range(len(volumes)):
+        stream = u.GameplayStatics.get_streaming_level(world, prefix + str(index))
+        initial = abs(origin + (index + 0.5)*cell_width) < cell_width/2 + margin
+        for key in ("initially_loaded", "initially_visible"):
+            if check:
+                if stream.get_editor_property(key) != initial:
+                    raise RuntimeError(key)
+            else:
+                stream.modify()
+                stream.set_editor_property(key, initial)
     for volume in volumes:
         extent = volume.get_actor_bounds(False)[1].x
         if check:

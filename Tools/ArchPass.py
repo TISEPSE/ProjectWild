@@ -13,26 +13,8 @@ P = u.MaterialProperty
 C = u.LinearColor
 V = u.Vector
 
-gradients = """
-float2 dx = ddx(grid);
-float2 dy = ddy(grid);
-"""
-
-pixel_grid = """
-float2 rate = max(abs(dx)+abs(dy),0.0001);
-float2 cell = floor(grid);
-float2 shift = frac(grid)-0.5;
-float2 samplePoint = cell + 0.5 + sign(shift)*0.5*saturate(1.0-(1.0-2.0*abs(shift))/rate);
-float fade = 1.0-smoothstep(0.42,1.18,max(rate.x,rate.y));
-float2 uvCell = lerp(grid,samplePoint,fade);
-float3 patch = Texture2DSampleGrad(Pattern,PatternSampler,uvCell/48.0,dx/48.0,dy/48.0).rgb;
-float2 fleckUV = uvCell.yx/13.0;
-float2 chips = Texture2DSampleGrad(Pattern,PatternSampler,fleckUV,dx.yx/13.0,dy.yx/13.0).rg;
-float patina = 0.65*patch.r+0.35*chips.r;
-float grain = patch.g*0.52+chips.g*0.48;
-float levels = saturate(0.49+(patina-0.5)*1.95+(grain-0.5)*1.25);
-levels = lerp(levels,round(levels*5.0)*0.2,0.82*fade);
-"""
+gradients = finish.gradients
+pixel_grid = finish.pixel_grid
 
 trail = """
 float2 p = Pos.xy*0.01;

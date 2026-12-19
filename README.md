@@ -80,15 +80,15 @@ Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte pr
 
 ## Jouer hors éditeur sous Windows
 
-Les raccourcis locaux de `Saved\Packages\AmberFade01\Windows` ouvrent les cartes en 1080p. Choisir `Movement.lnk` pour le freinage et les passages bas, `Directions.lnk` pour les animations ou `Amberwood.lnk` pour le sentier. Pour ouvrir la forêt dans PowerShell depuis `C:\Dev\ProjectWild`, utiliser la commande suivante.
+Les raccourcis locaux de `Saved\Packages\AmberWood03\Windows` ouvrent les cartes en 1080p. Choisir `Movement.lnk` pour le freinage et les passages bas, `Directions.lnk` pour les animations ou `Amberwood.lnk` pour le sentier. Pour ouvrir la forêt dans PowerShell depuis `C:\Dev\ProjectWild`, utiliser la commande suivante.
 
 ```powershell
-& ".\Saved\Packages\AmberFade01\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
+& ".\Saved\Packages\AmberWood03\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
 ```
 
 Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
 
-Le paquet `AmberFade01` adoucit les transitions de végétation. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. [Comparer les noisetiers en 1080p](Docs/Arche.html) pour revoir la retouche précédente.
+Le paquet `AmberWood03` étend la portée de la végétation et des rochers. [Comparer les textures pixelisées des chênes et des rochers](Docs/Bois.html) avec le témoin `AmberFade01`. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. [Comparer les noisetiers en 1080p](Docs/Arche.html) pour revoir la retouche précédente.
 
 ## Versionnement
 

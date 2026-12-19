@@ -41,7 +41,7 @@ Le matériau masqué sans éclairage conserve les couleurs du sprite. Le mannequ
 
 ## Marche de trois quarts du 19 décembre 2026
 
-[Comparer les appuis](Marche.html) à vitesse réelle, au ralenti ou pose par pose. Dans le cycle initial 2, 3, 4, 5, le pied qui reculait par rapport au torse se levait. Le pied resté au sol partait vers l’avant avec le corps, ce qui donnait l’impression de marcher à reculons. La correction échange les deux poses de passage dans chacun des huit Flipbooks. Elle conserve les dessins et les animations de repos.
+Comparer les appuis à vitesse réelle, au ralenti ou pose par pose. Dans le cycle initial 2, 3, 4, 5, le pied qui reculait par rapport au torse se levait. Le pied resté au sol partait vers l’avant avec le corps, ce qui donnait l’impression de marcher à reculons. La correction échange les deux poses de passage dans chacun des huit Flipbooks. Elle conserve les dessins et les animations de repos.
 
 La botte parcourt 8 pixels entre deux contacts, soit 25 cm à 0,32 pixel par centimètre. À 110 cm/s, le corps doit avancer de 12,5 cm entre deux poses. La nouvelle cadence vaut donc 8,8 images/s. Le contrôle géométrique porte sur les poses clés. Les quatre dessins de la marche restent discrets entre les appuis.
 

@@ -60,7 +60,7 @@ Baptiste autorise une comparaison locale de la terre et des pierres pixelisées,
 
 ## Direction retenue pour Amberwood le 19 décembre 2026
 
-Baptiste confirme que la [variante de l’arche](Arche.html) correspond à l’ambiance recherchée et demande de poursuivre. Prolonger ce traitement sur le sentier existant jusqu’au moulin. Le tracé, les commandes et les collisions sont conservés. Une extension du monde reste à discuter séparément.
+Baptiste confirme que la variante de l’arche correspond à l’ambiance recherchée et demande de poursuivre. Prolonger ce traitement sur le sentier existant jusqu’au moulin. Le tracé, les commandes et les collisions sont conservés. Une extension du monde reste à discuter séparément.
 
 ## Retouche locale du 19 décembre 2026
 

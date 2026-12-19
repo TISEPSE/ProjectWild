@@ -27,24 +27,25 @@
 | 19. Buissons | 275 noisetiers conservés. Feuilles attachées aux tiges, trois maillages et contrôle visuel au départ. |
 | 20. Finitions du sentier | Quatre silhouettes de chêne, racines ramifiées, sol, écorce et pierres texturés. Petites fleurs et débris végétaux au bord du chemin. Rendu à évaluer en mouvement. |
 | 21. Suivi du projet | ProjectWild Hub centralise les jalons, les tâches et la documentation. La fiche de reprise est `AIW-2`. Le jeu reste développé et testé localement. |
-| 22. Inspection et endurance | Douze allers-retours mesurés et deux inspections à pas fixe, entrées simulées. [Dix captures et mesures](Amberwood.html). Quatre pics proches des nettoyages mémoire et une pointe isolée de 597,61 ms. |
+| 22. Inspection et endurance | Douze allers-retours mesurés et deux inspections à pas fixe, entrées simulées. Dix captures et mesures. Quatre pics proches des nettoyages mémoire et une pointe isolée de 597,61 ms. |
 | 23. Démarrage en français et en anglais | [Trois tests internes Unreal](ARCHITECTURE.md) expliquent les 20 messages en français. Contrôles de carte propres dans les deux langues sur Amberwood. |
 | 24. Trace CPU du sentier | [Deux séries de trois allers-retours](PERFORMANCE.md) au clavier simulé. Collecte de 24,2 ms en configuration habituelle et de 7,1 ms avec Python désactivé pour ce test. |
 | 25. Paquet Windows | Version Development du commit `e00273c` lancée sans éditeur. Les [tests automatisés des trois cartes](ARCHITECTURE.md) réussissent. [Capture de l’arche en 1080p](Amberwood/WindowsArche.png). |
 | 26. Mesures Windows | [Douze allers-retours en 1080p](PERFORMANCE.md). Sur 56 732 images, 17 dépassent le budget de 8,33 ms. Les pics de chaque série se produisent au deuxième aller. |
 | 27. Inspiration | [Guns ’n Goblins](ART_DIRECTION.md) devient la référence principale. Un essai visuel sous l’arche est proposé à Baptiste. |
-| 28. Variante de l’arche | Essai autorisé et disponible dans le paquet Windows `f09e8cd`. [Comparer les captures](Arche.html) et consulter les [mesures](PERFORMANCE.md). |
-| 29. Du Scout au moulin | Direction de l’arche retenue par Baptiste et prolongée sur la carte existante. [Comparer la montée et le moulin](Arche.html) et consulter les [mesures Windows](PERFORMANCE.md). |
-| 30. Clôture droite | [Comparer les noisetiers](Arche.html) dans la montée. Cinq buissons au lieu de sept en bordure, deux hauteurs réduites. |
+| 28. Variante de l’arche | Essai autorisé et disponible dans le paquet Windows `f09e8cd`. Comparer les captures et consulter les [mesures](PERFORMANCE.md). |
+| 29. Du Scout au moulin | Direction de l’arche retenue par Baptiste et prolongée sur la carte existante. Comparer la montée et le moulin et consulter les [mesures Windows](PERFORMANCE.md). |
+| 30. Clôture droite | Comparer les noisetiers dans la montée. Cinq buissons au lieu de sept en bordure, deux hauteurs réduites. |
 | 31. Diagnostic du deuxième aller | [Six traces Windows](PERFORMANCE.md) et douze allers-retours. Les attentes de visibilité méritent un essai ciblé. Aucun réglage modifié. |
 | 32. Requêtes de visibilité | [Comparaison temporaire sur huit allers-retours](PERFORMANCE.md). Réglage initial conservé. |
-| 33. Déplacement et marche du Scout | Freinage, visée au stick, transition de posture et [huit vues de marche](Marche.html). Les réglages restent à juger en main. |
+| 33. Déplacement et marche du Scout | Freinage, visée au stick, transition de posture et huit vues de marche. Les réglages restent à juger en main. |
 | 34. Végétation en mouvement | Transitions étalées par touffe, fondu entre les niveaux de détail et volumes de chargement resserrés. Vérifier en jeu la vue vers le moulin et les demi-tours avant le premier ennemi. |
-| 35. Portée et textures de forêt | Portée accrue et marge temporaire en rotation. [Comparer les chênes et rochers pixelisés](Bois.html). Vérifier les apparitions et le scintillement en mouvement. |
+| 35. Portée et textures de forêt | Portée accrue et marge temporaire en rotation. Comparer les chênes et rochers pixelisés. Vérifier les apparitions et le scintillement en mouvement. |
 | 36. Fougères stables en approche | Taille conservée, fondu tramé et trois niveaux de détail. Paquet `Fern01`. Juger l’approche en marche et en sprint. |
 | 37. Fougères lointaines et manette | Fougères dans le niveau principal jusqu’à environ 50 m, stick droit inversé verticalement et sprint à bascule à la manette. Paquet `Fern02`. |
+| 38. Forêt sans fougères | Fougères retirées à la demande de Baptiste, gênantes quand on les traverse. Paquet `NoFern01`. |
 
-Prochain contrôle sur Fern02 en 1080p, au clavier-souris puis à la manette via Steam Input. Vérifier l’approche des fougères, la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
+Prochain contrôle sur NoFern01 en 1080p, au clavier-souris puis à la manette via Steam Input. Vérifier l’approche des fougères, la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
 
 ## Priorité du premier prototype
 

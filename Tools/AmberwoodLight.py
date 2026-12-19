@@ -89,8 +89,8 @@ return 0.055 + 0.69 * smoothstep(-0.82,1.14,a*0.6+b+c*0.42);
     return finish(mat)
 
 
-def vegetation(shrub=False, fern=False):
-    mat = material("M_Fern" if fern else "M_Hazel" if shrub else "M_MeadowBreeze")
+def vegetation(shrub=False):
+    mat = material("M_Hazel" if shrub else "M_MeadowBreeze")
     mat.set_editor_property("used_with_instanced_static_meshes", True)
     tint = node(mat, "VertexColor", -880, -400)
     connect(tint, P.MP_BASE_COLOR)
@@ -108,7 +108,7 @@ def vegetation(shrub=False, fern=False):
     inputs = {"Pivot": pivot, "Pos": node(mat, "WorldPosition", -860, 405),
               "Fade": node(mat, "PerInstanceFadeAmount", -860, 220),
               "Seed": node(mat, "PerInstanceRandom", -860, 810)}
-    mat.set_editor_property("dithered_lod_transition", shrub or fern)
+    mat.set_editor_property("dithered_lod_transition", shrub)
     transition = """
 float keep = smoothstep(0.035 + Seed*0.10, 0.86 + Seed*0.14, Fade);
 """
@@ -118,13 +118,6 @@ return (Pivot-Pos)*(1-keep);
 """)
         connect(sink, P.MP_WORLD_POSITION_OFFSET)
         return finish(mat)
-    if fern:
-        mat.set_editor_property("blend_mode", u.BlendMode.BLEND_MASKED)
-        mat.set_editor_property("dither_opacity_mask", True)
-        mask = shader(mat, "Fern distance", {key: inputs.pop(key) for key in ("Fade", "Seed")},
-                      transition + "return keep;", 510, True)
-        connect(mask, P.MP_OPACITY_MASK)
-        transition = "float keep = 1.0;\n"
     inputs["Clock"] = node(mat, "Time", -860, 630)
     sway = shader(mat, "Sheltered breeze", inputs, transition + """
 float2 p = Pos.xy * 0.01;

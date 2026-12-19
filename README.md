@@ -60,13 +60,13 @@ Le [test automatisé](Docs/ARCHITECTURE.md) utilise des entrées simulées. Les 
 
 ## Essayer les sprites
 
-Ouvrir `Content/ProjectWild/Maps/L_Directions` dans le navigateur de contenu puis cliquer sur **Jouer**. Tourner autour du personnage central en suivant les huit repères. Le repère orange indique sa face. Observer aussi le second personnage qui traverse la scène derrière deux piliers. Son déplacement est une boucle de test. [Comparer la marche du Scout](Docs/Marche.html) au ralenti, notamment de trois quarts.
+Ouvrir `Content/ProjectWild/Maps/L_Directions` dans le navigateur de contenu puis cliquer sur **Jouer**. Tourner autour du personnage central en suivant les huit repères. Le repère orange indique sa face. Observer aussi le second personnage qui traverse la scène derrière deux piliers. Son déplacement est une boucle de test.
 
 Le [test des sprites](Docs/DIRECTIONAL_SPRITES.md) reste séparé du parcours de déplacement, qui conserve son rôle de carte de démarrage.
 
 ## Essayer la forêt
 
-Ouvrir la [galerie du sentier](Docs/Amberwood.html) depuis le dépôt local pour comparer les onze vues du parcours, dont une [capture Windows en 1080p](Docs/Amberwood/WindowsArche.png), et les mesures de fluidité. Les flèches du clavier changent de vue. Les images de la galerie sont suivies par Git LFS.
+Les captures du parcours restent dans `Docs/Amberwood`, dont une [capture Windows en 1080p](Docs/Amberwood/WindowsArche.png). Les images sont suivies par Git LFS.
 
 Ouvrir `Content/ProjectWild/Maps/L_Amberwood` puis cliquer sur **Jouer**. Au départ, longer les racines du grand chêne de gauche et vérifier le contact avec le bois. Revenir sur le sentier, passer sous l’arche et suivre la montée vers le moulin. Refaire le trajet à la manette. Les [mesures de fluidité](Docs/PERFORMANCE.md) et les [tests automatisés](Docs/ARCHITECTURE.md) sont documentés séparément.
 
@@ -88,7 +88,7 @@ Les raccourcis locaux de `Saved\Packages\AmberWood03\Windows` ouvrent les cartes
 
 Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
 
-Le paquet `Fern02` garde les fougères visibles jusqu’à environ 50 m, inverse l’axe vertical du stick droit et rend le sprint à la manette activable d’un clic. Remplacer `AmberWood03` par `Fern02` dans la commande ci-dessus pour l’ouvrir. La DualSense n’est reconnue qu’à travers Steam Input. Le paquet `Fern01` empêche les fougères de grandir en approche. Le paquet `AmberWood03` étend la portée de la végétation et des rochers. [Comparer les textures pixelisées des chênes et des rochers](Docs/Bois.html) avec le témoin `AmberFade01`. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. [Comparer les noisetiers en 1080p](Docs/Arche.html) pour revoir la retouche précédente.
+Le paquet `NoFern01` retire les fougères de la forêt, inverse l’axe vertical du stick droit et rend le sprint à la manette activable d’un clic. Remplacer `AmberWood03` par `NoFern01` dans la commande ci-dessus pour l’ouvrir. La DualSense n’est reconnue qu’à travers Steam Input. Le paquet `AmberWood03` étend la portée de la végétation et des rochers. Comparer les textures pixelisées des chênes et des rochers avec le témoin `AmberFade01`. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. Comparer les noisetiers en 1080p pour revoir la retouche précédente.
 
 ## Versionnement
 

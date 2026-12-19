@@ -14,13 +14,13 @@ Baptiste a précisé cette priorité le 19 décembre 2026. La [fiche Steam de Gu
 | Le sol, la maçonnerie et les armes présentent des motifs pixelisés. | Tester une taille de motif cohérente entre la terre, les pierres de l’arche et le sprite. Garder les volumes 3D lisibles en mouvement. |
 | Les créatures se détachent par leurs contours et leur contraste avec les plans lointains. | Vérifier que le Scout se repère sur fond de feuillage, même en dehors d’une zone éclairée. |
 
-**Variante jouable du 19 décembre.** Baptiste a autorisé cet essai local. [Comparer les deux rendus en 1080p](Arche.html) en déplaçant la ligne sur chaque vue. Le témoin et la variante ont été capturés au même pas fixe dans UnrealEditor-Cmd. La [première capture Windows](Amberwood/WindowsArche.png) reste disponible séparément.
+**Variante jouable du 19 décembre.** Baptiste a autorisé cet essai local. Comparer les deux rendus en 1080p en déplaçant la ligne sur chaque vue. Le témoin et la variante ont été capturés au même pas fixe dans UnrealEditor-Cmd. La [première capture Windows](Amberwood/WindowsArche.png) reste disponible séparément.
 
 Les pierres prennent une teinte d’ardoise et les ornements ressortent sur les bannières. Une lumière ambrée éclaire le pilier droit. Le passage est plus sombre que la clairière. Sur le premier essai, le sol formait un damier trop marqué. La variante jouable réintroduit une partie de la terre d’origine entre les motifs. Les [matériaux et l’éclairage](ARCHITECTURE.md) sont propres à ProjectWild.
 
 **Du sous-bois au moulin.** Baptiste confirme que le rendu de l’arche correspond à la direction recherchée. La [montée](Amberwood/ApresMontee.png) reprend le grain de la terre et du bois. La lumière revient progressivement sur la clairière. Sur le [moulin](Amberwood/ApresMoulin.png), la frise rouge et or rappelle les losanges des bannières. Les fenêtres ambrées se détachent de la pierre froide.
 
-**Clôture droite.** Dans la [montée éclaircie](Amberwood/MonteeAeree.png), les deux traverses en bois guident le regard vers le moulin. Entre les groupes de noisetiers, on distingue maintenant le talus et les fleurs. Pour vérifier le résultat, choisir « Clôture droite » dans le [comparateur](Arche.html) et déplacer la ligne sur le poteau au premier plan.
+**Clôture droite.** Dans la [montée éclaircie](Amberwood/MonteeAeree.png), les deux traverses en bois guident le regard vers le moulin. Entre les groupes de noisetiers, on distingue maintenant le talus et les fleurs. Pour vérifier le résultat, choisir « Clôture droite » dans le comparateur et déplacer la ligne sur le poteau au premier plan.
 
 À revoir en jouant dans les deux sens, au clavier-souris et à la manette. Examiner le scintillement de la terre, la transition entre les zones de lumière et les contours du Scout près des racines.
 
@@ -70,7 +70,7 @@ Sur le chemin, la terre est plus claire aux endroits de passage. De petits group
 
 ## Revue du sentier du 18 décembre 2026
 
-La [galerie locale](Amberwood.html) réunit dix captures non retouchées du prototype, dont deux prises au même endroit face au chêne de gauche. Les vues de départ, du virage et du moulin proviennent du trajet à la marche. Les six vues de l’inspection au clavier simulé et la vue de retour au stick simulé complètent cette série.
+La galerie locale réunit dix captures non retouchées du prototype, dont deux prises au même endroit face au chêne de gauche. Les vues de départ, du virage et du moulin proviennent du trajet à la marche. Les six vues de l’inspection au clavier simulé et la vue de retour au stick simulé complètent cette série.
 
 | Debout | Accroupi |
 | --- | --- |
@@ -84,7 +84,7 @@ Le Scout reste identifiable au départ et au retour, y compris lorsqu’une raci
 
 **Végétation en pixel art fin.** Baptiste envisage pour plus tard des arbres, des buissons et des herbes au motif pixelisé assez fin pour préserver le relief des volumes 3D. Une piste serait de travailler les textures des troncs et des feuilles en gardant la scène en 1080p natif. La taille du pixel reste à choisir en mouvement, de près et au loin.
 
-Si cet essai est autorisé, conserver le cadrage de la [clôture droite](Arche.html) et les mêmes plantations pour comparer les textures. Chercher le scintillement des feuilles, vérifier la silhouette du Scout et mesurer les temps par image sur le PC cible. Tester ensuite la répartition automatique séparément pour distinguer son coût de celui du rendu.
+Si cet essai est autorisé, conserver le cadrage de la clôture droite et les mêmes plantations pour comparer les textures. Chercher le scintillement des feuilles, vérifier la silhouette du Scout et mesurer les temps par image sur le PC cible. Tester ensuite la répartition automatique séparément pour distinguer son coût de celui du rendu.
 
 Explorer des formes low poly lisibles, des textures stylisées, des ombres douces et une végétation légèrement animée. Comparer le gain d’ambiance et le coût du brouillard, du vent, des particules et des variations de lumière. Les sons localisés et les pas selon la surface peuvent renforcer l’immersion.
 

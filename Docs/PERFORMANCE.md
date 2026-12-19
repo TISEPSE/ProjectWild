@@ -128,7 +128,7 @@ Reprendre la commande de traversée de L_Amberwood ci-dessus avec `-ProfileFores
 | FPS moyens après préchauffage | 172,1 | 177,9 | 176,4 |
 | Images hors budget après préchauffage | 59 | 1 | 1 |
 
-Les [résultats par boucle](Amberwood.html) montrent la variabilité des passages. Sur les six boucles clavier, la mémoire physique relevée en fin de boucle reste entre 2 292 et 2 296 Mo. La fenêtre observée reste trop courte pour conclure sur une éventuelle fuite.
+Les résultats par boucle montrent la variabilité des passages. Sur les six boucles clavier, la mémoire physique relevée en fin de boucle reste entre 2 292 et 2 296 Mo. La fenêtre observée reste trop courte pour conclure sur une éventuelle fuite.
 
 ### Lecture des ralentissements
 
@@ -181,7 +181,7 @@ Le champ `trace_collections` regroupe les phases du fil de jeu contenues dans `C
 
 ## Amberwood en version Windows autonome le 19 décembre 2026
 
-Paquet Win64 Development `e00273c`, UE 5.8.4, PC cible, Direct3D 12. Fenêtre de 1 920 × 1 080 à 100 %, profil initial du projet, sans VSync ni son. [Protocole et commandes](ARCHITECTURE.md). Deux processus successifs, six allers-retours chacun, caméra automatisée. Mesure CSV pendant la marche, hors chargement initial et sans captures ni trace CPU. Les premiers passages sont compris dans le tableau. La [galerie](Amberwood.html) détaille les boucles.
+Paquet Win64 Development `e00273c`, UE 5.8.4, PC cible, Direct3D 12. Fenêtre de 1 920 × 1 080 à 100 %, profil initial du projet, sans VSync ni son. [Protocole et commandes](ARCHITECTURE.md). Deux processus successifs, six allers-retours chacun, caméra automatisée. Mesure CSV pendant la marche, hors chargement initial et sans captures ni trace CPU. Les premiers passages sont compris dans le tableau. La galerie détaille les boucles.
 
 | Entrée simulée | Durée | Images | FPS moyens | 99ᵉ centile | Pic | Au-delà de 8,33 ms | Au-delà de 16,67 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -216,7 +216,7 @@ Le premier essai clavier de la variante concentre 92 des 100 dépassements au tr
 
 Sur les deux derniers contrôles au clavier, le temps GPU moyen passe de 5,469 à 5,484 ms sur le parcours entier. Sur la partie où la caméra traverse le volume sans fondu (X entre 8,6 et 19,4 m), il passe de 5,460 à 5,558 ms. Les deux contrôles restent sous 8,33 ms par image sur cette portion. Le maximum du témoin apparaît au deuxième aller vers X = 31,72 m, près du pic précédent à 32,22 m. Le contrôle final de la variante reste sous le budget sur les 13 966 images. La variation entre les deux séries de la variante empêche d’attribuer les ralentissements à un seul changement visuel.
 
-**Les 120 FPS minimum restent à atteindre.** Les mesures correspondent à des entrées simulées. Vérifier les variations en jeu avec les deux périphériques réels. Les prises du [comparateur](Arche.html) sont distinctes des relevés.
+**Les 120 FPS minimum restent à atteindre.** Les mesures correspondent à des entrées simulées. Vérifier les variations en jeu avec les deux périphériques réels. Les prises du comparateur sont distinctes des relevés.
 
 Les CSV restent dans `ProjectWild/Saved/Profiling/CSV` sous chaque paquet. Noms au format `Profile(20261219_HHMMSS).csv`. Dans l’ordre du tableau, les heures sont `004637`, `004807`, `004942` et `005115`.
 

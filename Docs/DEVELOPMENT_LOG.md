@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Forêt sans fougères
+
+Baptiste n’aime pas traverser les fougères et demande leur retrait. `-RemoveFerns` retire le groupe de 138 fougères de `L_Amberwood`. La conversion depuis une carte vierge les écarte désormais. Les ajouts de scripts liés aux fougères depuis `eb9b9de` sont retirés. `SM_Fern` et `M_Fern` restent dans le dépôt sans être utilisés, leur suppression demande l’accord de Baptiste. Baptiste a supprimé les pages de comparaison HTML. Les liens qui y menaient sont retirés des documents.
+
+`-CheckFerns` et `-CheckVisibility` réussis, `PW_NO_FERNS` et `PW_VERIFIED 1162`. Traversée clavier simulé avec inspection réussie dans UnrealEditor-Cmd à 45 Hz fixes, 6, 7 puis 6 secteurs. Paquet Windows Development `Saved/Packages/NoFern01/Windows` créé en 67 s. Aucune mesure de FPS. À juger en jeu au clavier-souris et à la manette via Steam Input.
+
 ## 19 décembre 2026 — Fougères lointaines et commandes manette
 
 Avec l’accord de Baptiste, les 138 fougères quittent les huit sous-niveaux qui les portaient et forment un groupe unique dans `L_Amberwood`. Fondu tramé entre 50 et 62 m nominaux, environ 40 à 50 m avec `sg.ViewDistanceQuality=2`, au lieu de 21 à 29 m. Leur affichage ne dépend plus du chargement des secteurs. Herbes et noisetiers inchangés.
@@ -32,7 +38,7 @@ Baptiste voit encore apparaître les fougères en avançant dans AmberWood03. Le
 
 ## 19 décembre 2026 — Portée et textures d’Amberwood
 
-Baptiste signale encore des apparitions dans AmberFade01 et demande une portée supérieure, des demi-tours plus réactifs et des arbres et rochers pixelisés. Les matériaux de l’écorce, des couronnes et des rochers utilisent la grille du sentier. Les [captures comparatives](Bois.html) proviennent des versions Windows AmberFade01 et AmberWood02. Les contrôles Unreal ont retrouvé 1 300 plantes et 164 rochers. La portée nominale des herbes passe de 28,5 à 35,5 m, celle des noisetiers de 30 à 36,5 m et celle des rochers de 38 à 62 m. Le chargement anticipe désormais sur 39,5 m de chaque côté des secteurs. La marge de 48 pixels sur quatre images pour les objets nouvellement retestés s’applique à toutes les cartes.
+Baptiste signale encore des apparitions dans AmberFade01 et demande une portée supérieure, des demi-tours plus réactifs et des arbres et rochers pixelisés. Les matériaux de l’écorce, des couronnes et des rochers utilisent la grille du sentier. Les captures comparatives proviennent des versions Windows AmberFade01 et AmberWood02. Les contrôles Unreal ont retrouvé 1 300 plantes et 164 rochers. La portée nominale des herbes passe de 28,5 à 35,5 m, celle des noisetiers de 30 à 36,5 m et celle des rochers de 38 à 62 m. Le chargement anticipe désormais sur 39,5 m de chaque côté des secteurs. La marge de 48 pixels sur quatre images pour les objets nouvellement retestés s’applique à toutes les cartes.
 
 AmberWood02 a réussi la traversée clavier. L’inspection et le profilage manette simulée ont échoué sur la vérification des secteurs au retour, cinq au lieu de six. AmberWood03 maintient le stick simulé à zéro pendant la seconde de contrôle et journalise le déplacement après relâchement. Aucun réglage du personnage modifié. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles et paquet Windows Development créé.
 
@@ -50,7 +56,7 @@ Le contrôle Unreal `-CheckVisibility` retrouve 1 300 plantes après la retouche
 
 ## 19 décembre 2026 — Déplacement et marche du Scout
 
-- **TSK-14 et TSK-28 · b8fade3**. Huit Flipbooks de marche corrigés dans Unreal. [Comparer les appuis du Scout](Marche.html). Les illustrations et les animations de repos sont conservées. La caméra d’accroupissement, le freinage et les petites rotations au stick ont été ajustés sans modifier les commandes, les vitesses de pointe ou le champ de vision.
+- **TSK-14 et TSK-28 · b8fade3**. Huit Flipbooks de marche corrigés dans Unreal. Comparer les appuis du Scout. Les illustrations et les animations de repos sont conservées. La caméra d’accroupissement, le freinage et les petites rotations au stick ont été ajustés sans modifier les commandes, les vitesses de pointe ou le champ de vision.
 - **Éditeur**. Compilation Win64 Development avec deux actions parallèles. UnrealEditor-Cmd en mode jeu a vérifié l’ordre des poses, la cadence, les huit orientations, la continuité de phase et l’ancrage sur une pente de 15°. Le contrôle géométrique des deux pieds, dans les deux sens et sous les huit angles centraux, porte sur les poses clés.
 - **Simulation**. Le premier test d’arrêt cumulait le dernier mouvement du stick et son relâchement sur la même image. Après correction du test, le freinage depuis 4,5 m/s mesure 14,61 cm à 60 Hz fixes et 16,73 cm à 120 Hz fixes, pour chaque commande. La rotation à 40 % du stick droit sur environ un quart de seconde atteint respectivement 8,12° et 8,41°. Ces pas fixes servent au test fonctionnel.
 - **Windows autonome**. BuildCookRun réussi après reconnexion automatique au stockage local Zen. Les trois cartes passent les tests Movement, Orbit et Traverse. Arrêt depuis la marche en 17,70 cm au clavier simulé et 17,71 cm au stick simulé. Les sauts, le sprint, la caméra intermédiaire dans les deux modes, le plafond bas et la reprise de la posture debout sont contrôlés. Les [mesures de fluidité](PERFORMANCE.md) sont séparées des captures.
@@ -77,7 +83,7 @@ Le contrôle Unreal `-CheckVisibility` retrouve 1 300 plantes après la retouche
 
 ## 19 décembre 2026 — Clôture droite du moulin
 
-- **TSK-26 · 217d400**. Avec l’accord de Baptiste, deux des sept noisetiers en bordure droite ont été retirés et deux autres réduits dans le secteur 5. [Comparer à 38 m](Arche.html). Les arbres, le fond boisé, les herbes, les collisions et les réglages graphiques sont inchangés.
+- **TSK-26 · 217d400**. Avec l’accord de Baptiste, deux des sept noisetiers en bordure droite ont été retirés et deux autres réduits dans le secteur 5. Comparer à 38 m. Les arbres, le fond boisé, les herbes, les collisions et les réglages graphiques sont inchangés.
 - **Unreal**. Relecture du sous-niveau réussie, 34 noisetiers sans collision. Traversée aller-retour réussie avec UnrealEditor-Cmd et cinq captures 1080p à pas fixe. Le comparateur propose cinq choix testés par script. Aucune modification C++.
 - **Windows Development**. BuildCookRun réussi. Le SDK d’intégration de Visual Studio est signalé absent. Lancement de la forêt et traversées réussis, avec cinq ou six secteurs chargés sur neuf aux points de contrôle. [Mesures](PERFORMANCE.md) distinctes des captures.
 - **Clavier simulé**. Deux séries de trois allers-retours à 162,60 et 160,81 FPS. Ancien paquet rejoué à 160,97 FPS. **Stick simulé**. Trois allers-retours à 166,02 FPS. Les pointes dépassent 8,33 ms dans chaque série.
@@ -87,14 +93,14 @@ Le contrôle Unreal `-CheckVisibility` retrouve 1 300 plantes après la retouche
 
 - **TSK-25**. Baptiste retient la direction visuelle de l’arche. Le commit `f684f75` étend le [rendu](ART_DIRECTION.md) au sentier, aux clôtures, aux lanternes et au moulin avec les ressources existantes. Aucun changement de maillage, de collision, de commande ou de configuration globale.
 - **Racines**. Sur la pente derrière le moulin, les neuf extrémités de racines du chêne situé près de X = 72 m et Y = 1,82 m ont été comparées à la surface reconstruite avec la graine 8721. Le point le plus haut de chaque extrémité reste sous la surface, avec une profondeur minimale de 6,5 cm. La teinte locale de la mousse renforce le contact sans déplacer l’arbre.
-- **Éditeur**. Deux applications du script Unreal et deux allers-retours réussis au clavier simulé à pas fixe. Contrôle du niveau après rechargement. Comparateur [Du Scout au moulin](Arche.html) vérifié par script avec quatre paires de captures en 1080p.
+- **Éditeur**. Deux applications du script Unreal et deux allers-retours réussis au clavier simulé à pas fixe. Contrôle du niveau après rechargement. Comparateur Du Scout au moulin vérifié par script avec quatre paires de captures en 1080p.
 - **Windows**. Win64 Development sous UE 5.8.4. BuildCookRun réussi en 79,70 s avec deux actions parallèles demandées. Avertissement d’intégration Visual Studio. Cuisson de 620 paquets sans erreur ni avertissement. Lancement par la commande du raccourci avec options de test, aller-retour en 26,65 s. Témoin `f09e8cd` conservé. Aucune modification C++.
 - **Essais chronométrés**. Trois allers-retours au clavier simulé et trois au stick simulé. Voir les [mesures Windows](PERFORMANCE.md). Le minimum de 120 FPS reste à atteindre. Tester ensuite la montée et le retour avec clavier-souris et manette physiques.
 
 ## 19 décembre 2026 — Variante jouable de l’arche
 
 - **TSK-24**. Essai autorisé par Baptiste, commit `f09e8cd`. [Matériaux et éclairage](ARCHITECTURE.md) locaux appliqués par Unreal, sans changement du contrôleur, des maillages ni des réglages globaux. Réutilisation de la texture du projet. Le deuxième essai atténue le damier de terre et l’éclairage du pilier droit.
-- **Éditeur**. Trois allers-retours à pas fixe au clavier simulé, témoin puis deux variantes successives. Rechargement de la carte finale et contrôle des matériaux, de la zone d’ombre et des lumières réussis. [Comparaison interactive](Arche.html) à cadrage identique avec quatre images sous Git LFS. Commandes du comparateur testées par script.
+- **Éditeur**. Trois allers-retours à pas fixe au clavier simulé, témoin puis deux variantes successives. Rechargement de la carte finale et contrôle des matériaux, de la zone d’ombre et des lumières réussis. Comparaison interactive à cadrage identique avec quatre images sous Git LFS. Commandes du comparateur testées par script.
 - **Windows**. BuildCookRun réussi en 37,36 s. Avertissement d’intégration Visual Studio. Cuisson de 619 paquets sans erreur ni avertissement. Lancement vérifié avec la commande du raccourci et des options d’automatisation. Témoin `e00273c` conservé. Aucune modification des sources C++.
 - **Clavier simulé**. Aller-retour de contrôle puis deux séries chronométrées de trois boucles sur la variante. Trois boucles de contrôle sur le témoin.
 - **Stick simulé**. Trois allers-retours chronométrés sur la variante. [Résultats Windows](PERFORMANCE.md) séparés des captures. Les tests de collision et de changement des secteurs passent. Le minimum de 120 FPS reste à atteindre.
@@ -122,7 +128,7 @@ Baptiste a précisé l’importance de cette inspiration, déjà citée dans le 
 
 ## 18 décembre 2026 — Inspection et endurance dans Amberwood
 
-Tâches `TSK-11` et `TSK-12` du jalon `MS-5`. Extension de `ProjectWild.Forest.Traverse` dans les tests de développement. Ajout du [traitement des CSV](../Tools/AnalyzeForest.py) et d’une [galerie locale](Amberwood.html) avec dix captures originales suivies par LFS. Aucun changement de gameplay, de décor ni de réglage graphique.
+Tâches `TSK-11` et `TSK-12` du jalon `MS-5`. Extension de `ProjectWild.Forest.Traverse` dans les tests de développement. Ajout du [traitement des CSV](../Tools/AnalyzeForest.py) et d’une galerie locale avec dix captures originales suivies par LFS. Aucun changement de gameplay, de décor ni de réglage graphique.
 
 Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles pour les boucles puis pour l’inspection. Avertissements de version MSVC et d’intégration Visual Studio. Les cinq lancements dans UnrealEditor-Cmd en mode jeu ont terminé avec succès. Les tests de collision sont passés et le temps hors du sol est nul. Le trajet ramène les cinq secteurs du départ après les six du moulin.
 

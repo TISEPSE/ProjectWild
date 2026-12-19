@@ -88,7 +88,7 @@ Les raccourcis locaux de `Saved\Packages\AmberWood03\Windows` ouvrent les cartes
 
 Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
 
-Le paquet `AmberWood03` étend la portée de la végétation et des rochers. [Comparer les textures pixelisées des chênes et des rochers](Docs/Bois.html) avec le témoin `AmberFade01`. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. [Comparer les noisetiers en 1080p](Docs/Arche.html) pour revoir la retouche précédente.
+Le paquet `Fern01` empêche les fougères de grandir en approche. Remplacer `AmberWood03` par `Fern01` dans la commande ci-dessus pour l’ouvrir. Le paquet `AmberWood03` étend la portée de la végétation et des rochers. [Comparer les textures pixelisées des chênes et des rochers](Docs/Bois.html) avec le témoin `AmberFade01`. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. [Comparer les noisetiers en 1080p](Docs/Arche.html) pour revoir la retouche précédente.
 
 ## Versionnement
 

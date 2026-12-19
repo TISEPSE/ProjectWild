@@ -41,8 +41,9 @@
 | 33. Déplacement et marche du Scout | Freinage, visée au stick, transition de posture et [huit vues de marche](Marche.html). Les réglages restent à juger en main. |
 | 34. Végétation en mouvement | Transitions étalées par touffe, fondu entre les niveaux de détail et volumes de chargement resserrés. Vérifier en jeu la vue vers le moulin et les demi-tours avant le premier ennemi. |
 | 35. Portée et textures de forêt | Portée accrue et marge temporaire en rotation. [Comparer les chênes et rochers pixelisés](Bois.html). Vérifier les apparitions et le scintillement en mouvement. |
+| 36. Fougères stables en approche | Taille conservée, fondu tramé et trois niveaux de détail. Paquet `Fern01`. Juger l’approche en marche et en sprint. |
 
-Prochain contrôle sur AmberWood03 en 1080p. Vérifier la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
+Prochain contrôle sur Fern01 en 1080p. Vérifier l’approche des fougères, la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
 
 ## Priorité du premier prototype
 

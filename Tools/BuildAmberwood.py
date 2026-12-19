@@ -323,14 +323,14 @@ def oak(idx,source_only=False):
         return m,canopy
     return m.save("Oak"+str(idx),True,foliage=canopy)
 
-def rocks():
+def rocks(source_only=False):
     m=Mesh()
     m.crown((0,0,0.35),(1.2,0.87,1.03),stone,7,True)
     m.crown((0.72,0.56,0.21),(0.68,0.56,0.69),mul(stone,0.76),6,True)
     m.crown((-0.97,-0.29,0.15),(0.5,0.48,0.51),mul(stone,1.22),5)
-    return m.save("MossStone",True)
+    return m if source_only else m.save("MossStone",True)
 
-def fern():
+def fern(details=None):
     m=Mesh()
     for j in range(12):
         a=j*2.4
@@ -340,11 +340,43 @@ def fern():
         def q(t):
             return radial(l*t,a,h*(2.5*t-1.9*t*t)-0.07)
         m.tube([q(k/6) for k in range(7)],[0.014]*7,mul(col,1.4),3)
+        edge=radial(0.018,a+pi/2)
+        for lod in details or ():
+            for k in range(7):
+                p=q(k/6)
+                base=lod.point(add(p,edge),mul(col,1.22))
+                lod.point(add(p,mul(edge,-1)),mul(col,1.22))
+                if k:
+                    lod.quad(base-2,base-1,base+1,base)
         for k in range(1,10):
             t=k/10
             for s in (-1,1):
-                leaf(m,q(t),a+s*0.94,0.047*(1-0.61*t),0.255*(1-0.77*t),0.075,col)
-    return m.save("Fern")
+                angle=a+s*0.94
+                width=0.047*(1-0.61*t)
+                length=0.255*(1-0.77*t)
+                leaf(m,q(t),angle,width,length,0.075,col)
+                if details:
+                    middle,far=details
+                    leaf(middle,q(t),angle,width,length,0.075,col)
+                    offset=radial(width,angle+pi/2)
+                    base=far.point(add(q(t),offset),mul(col,0.62))
+                    far.point(add(q(t),radial(length,angle,0.075)),mul(col,1.32))
+                    far.point(add(q(t),mul(offset,-1)),mul(col,0.9))
+                    far.tri(base,base+2,base+1)
+    return m if details else m.save("Fern")
+
+def fern_levels():
+    state=random.getstate()
+    try:
+        random.seed(8721)
+        valley(True)
+        for index in range(4):
+            oak(index,True)
+        rocks(True)
+        details=[Mesh(),Mesh()]
+        return [fern(details),*details]
+    finally:
+        random.setstate(state)
 
 def tuft(idx):
     m=Mesh()

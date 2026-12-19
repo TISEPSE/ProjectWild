@@ -2,6 +2,16 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Fougères lointaines et commandes manette
+
+Avec l’accord de Baptiste, les 138 fougères quittent les huit sous-niveaux qui les portaient et forment un groupe unique dans `L_Amberwood`. Fondu tramé entre 50 et 62 m nominaux, environ 40 à 50 m avec `sg.ViewDistanceQuality=2`, au lieu de 21 à 29 m. Leur affichage ne dépend plus du chargement des secteurs. Herbes et noisetiers inchangés.
+
+Baptiste a essayé la DualSense via Steam Input et trouve l’axe vertical du stick droit inversé. Avec une entrée XInput simulée, le stick vers le haut levait déjà la vue. L’inversion ressentie vient probablement de la traduction Steam. À sa demande, `bInvertStickPitch` inverse l’axe vertical du stick, réglage par défaut actif. Il demande aussi un sprint à bascule. Le clic du stick gauche active ou coupe le sprint, qui s’arrête quand le stick gauche revient au centre. Maj gauche reste à maintenir au clavier.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. `-FernPersistent` puis `-CheckVisibility` réussis, `PW_FERNS 138` et `PW_VERIFIED 1162`. UnrealEditor-Cmd en mode jeu, `ProjectWild.Player.Movement` réussi à 60 Hz fixes, stick vers le haut à -35,3° avec l’inversion. Traversée de la forêt au stick simulé avec inspection réussie à 45 Hz fixes, sprint à bascule contrôlé sous l’arche dans les deux sens, 6, 7 puis 6 secteurs.
+
+Paquet Windows Development `Saved/Packages/Fern02/Windows` créé en 137 s. Deux essais de `Movement` dans le paquet ont échoué sur des contrôles différents (lacet souris et stick, puis montée au clavier et bordure), alors qu’une manette Xbox 360 virtuelle de Steam était branchée. Le paquet lit XInput même fenêtre masquée. Refaire ces essais manette débranchée. Aucune mesure de FPS. Juger les fougères en sprint, puis le stick et le sprint à la manette physique.
+
 ## 19 décembre 2026 — Retour sur Fern01
 
 Au clavier-souris, Baptiste voit encore les fougères apparaître en sprint. Avec `sg.ViewDistanceQuality=2`, le fondu nominal de 26,5 à 36,5 m se joue vers 21 à 29 m, traversé en environ une seconde à 7,5 m/s. Correction proposée, en attente d’accord. La manette DualSense branchée en USB n’est pas reconnue, le jeu ne lit que les manettes XInput. Essai proposé avec Steam Input, sans changement du jeu. La prise en charge native reste à décider.

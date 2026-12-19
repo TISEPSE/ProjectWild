@@ -95,6 +95,7 @@ void AWildCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
     auto* MouseAction = Action(TEXT("IA_LookMouse"), EInputActionValueType::Axis2D);
     auto* StickAction = Action(TEXT("IA_LookStick"), EInputActionValueType::Axis2D);
     auto* SprintAction = Action(TEXT("IA_Sprint"), EInputActionValueType::Boolean);
+    auto* SprintToggleAction = Action(TEXT("IA_SprintToggle"), EInputActionValueType::Boolean);
     auto* JumpAction = Action(TEXT("IA_Jump"), EInputActionValueType::Boolean);
     auto* CrouchAction = Action(TEXT("IA_Crouch"), EInputActionValueType::Boolean);
 
@@ -112,10 +113,19 @@ void AWildCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
         }
     }
     Mapping->MapKey(MoveAction, EKeys::Gamepad_Left2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping));
-    Mapping->MapKey(StickAction, EKeys::Gamepad_Right2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping));
+    auto& StickMapping = Mapping->MapKey(StickAction, EKeys::Gamepad_Right2D);
+    StickMapping.Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping));
+    if (bInvertStickPitch)
+    {
+        auto* InvertPitch = NewObject<UInputModifierNegate>(Mapping);
+        InvertPitch->bX = false;
+        InvertPitch->bY = true;
+        InvertPitch->bZ = false;
+        StickMapping.Modifiers.Add(InvertPitch);
+    }
     Mapping->MapKey(MouseAction, EKeys::Mouse2D);
     Mapping->MapKey(SprintAction, EKeys::LeftShift);
-    Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);
+    Mapping->MapKey(SprintToggleAction, EKeys::Gamepad_LeftThumbstick);
     Mapping->MapKey(JumpAction, EKeys::SpaceBar);
     Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
     Mapping->MapKey(CrouchAction, EKeys::LeftControl);
@@ -124,12 +134,14 @@ void AWildCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
     Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AWildCharacter::Move);
     Input->BindAction(MouseAction, ETriggerEvent::Triggered, this, &AWildCharacter::LookMouse);
     Input->BindAction(StickAction, ETriggerEvent::Triggered, this, &AWildCharacter::LookStick);
+    Input->BindAction(MoveAction, ETriggerEvent::Completed, this, &AWildCharacter::EndSprintToggle);
     Input->BindAction(SprintAction, ETriggerEvent::Started, this, &AWildCharacter::StartSprint);
+    Input->BindAction(SprintToggleAction, ETriggerEvent::Started, this, &AWildCharacter::ToggleSprint);
     Input->BindAction(JumpAction, ETriggerEvent::Started, this, &AWildCharacter::Jump);
     Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AWildCharacter::StartCrouch);
     for (ETriggerEvent Event : {ETriggerEvent::Completed, ETriggerEvent::Canceled})
     {
-        Input->BindAction(SprintAction, Event, this, &AWildCharacter::StopSprint);
+        Input->BindAction(SprintAction, Event, this, &AWildCharacter::ReleaseSprint);
         Input->BindAction(JumpAction, Event, this, &AWildCharacter::StopJumping);
         Input->BindAction(CrouchAction, Event, this, &AWildCharacter::StopCrouch);
     }
@@ -162,12 +174,38 @@ void AWildCharacter::LookStick(const FInputActionValue& Value)
 
 void AWildCharacter::StartSprint()
 {
-    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+    bSprintHeld = true;
+    UpdateSprintSpeed();
+}
+
+void AWildCharacter::ReleaseSprint()
+{
+    bSprintHeld = false;
+    UpdateSprintSpeed();
+}
+
+void AWildCharacter::ToggleSprint()
+{
+    bSprintToggled = !bSprintToggled;
+    UpdateSprintSpeed();
+}
+
+void AWildCharacter::EndSprintToggle()
+{
+    bSprintToggled = false;
+    UpdateSprintSpeed();
 }
 
 void AWildCharacter::StopSprint()
 {
-    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+    bSprintHeld = false;
+    bSprintToggled = false;
+    UpdateSprintSpeed();
+}
+
+void AWildCharacter::UpdateSprintSpeed()
+{
+    GetCharacterMovement()->MaxWalkSpeed = bSprintHeld || bSprintToggled ? SprintSpeed : WalkSpeed;
 }
 
 void AWildCharacter::StartCrouch()

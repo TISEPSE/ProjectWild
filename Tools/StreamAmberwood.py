@@ -15,11 +15,13 @@ origin = -1200
 margin = 3950
 rock_distance = 6200.0
 fern_sizes = (1.0, 0.22, 0.11)
+fern_range = (5000, 6200)
+fern_count = 138
 
 
 def visibility_range(comp):
     if comp.static_mesh.get_name() == "SM_Fern":
-        return (2650, 3650)
+        return fern_range
     shrub = comp.static_mesh.get_name() == "SM_Hazel"
     return (2400, 3650) if shrub else (2000, 3550)
 
@@ -134,8 +136,7 @@ def make_batch(index, center, name, transforms, materials):
     mesh = u.load_asset(forest.art + "/" + name)
     comp.set_static_mesh(mesh)
     shrub = name == "SM_Hazel"
-    comp.set_material(0, materials["Fern"] if name == "SM_Fern" else materials[shrub])
-    comp.set_cast_shadow(name == "SM_Fern")
+    comp.set_material(0, materials[shrub])
     comp.set_cull_distances(*visibility_range(comp))
     comp.add_instances(transforms, False, True, False)
     if comp.get_instance_count() != len(transforms):
@@ -192,38 +193,84 @@ def fern_levels():
     return mat
 
 
-def update_ferns(check):
-    mat = u.load_asset(lighting.folder + "/M_Fern") if check else fern_levels()
-    total = 0
+def fern_batches(world, path):
+    return [b for b in u.GameplayStatics.get_all_actors_of_class(world, u.WildFoliageBatch)
+            if b.instances.static_mesh.get_name() == "SM_Fern" and b.get_path_name().startswith(path + ".")]
+
+
+def make_fern_batch(transforms, mat):
+    actor = forest.actors.spawn_actor_from_class(u.WildFoliageBatch, u.Vector(0, 0, 0))
+    actor.set_actor_label("Ferns")
+    actor.set_folder_path("Amberwood/Foliage")
+    comp = actor.instances
+    comp.set_static_mesh(u.load_asset(forest.art + "/SM_Fern"))
+    comp.set_material(0, mat)
+    comp.set_cast_shadow(True)
+    comp.set_cull_distances(*fern_range)
+    comp.add_instances(transforms, False, True, False)
+    if comp.get_instance_count() != len(transforms) or not actor.get_path_name().startswith(forest.target + "."):
+        raise RuntimeError("Failed to place the ferns in the main level")
+    return actor
+
+
+def move_ferns():
+    world = u.EditorLoadingAndSavingUtils.load_map(forest.target)
+    if fern_batches(world, forest.target):
+        raise RuntimeError("Ferns already in the main level")
+    transforms = []
     for index in range(9):
         path = prefix + str(index)
         cell = u.EditorLoadingAndSavingUtils.load_map(path)
-        dirty = False
-        for batch in u.GameplayStatics.get_all_actors_of_class(cell, u.WildFoliageBatch):
+        batches = fern_batches(cell, path)
+        for batch in batches:
             comp = batch.instances
-            if comp.static_mesh.get_name() != "SM_Fern":
-                continue
-            if not check:
-                comp.modify()
-                comp.set_material(0, mat)
-                comp.set_cull_distances(*visibility_range(comp))
-                dirty = True
-            distances = tuple(comp.get_editor_property("instance_" + key + "_cull_distance") for key in ("start", "end"))
-            if comp.get_material(0) != mat or distances != visibility_range(comp) or comp.get_collision_enabled() != u.CollisionEnabled.NO_COLLISION:
+            for instance in range(comp.get_instance_count()):
+                transform = comp.get_instance_transform(instance, True)
+                transforms.append(transform[-1] if isinstance(transform, tuple) else transform)
+        if batches:
+            if not forest.actors.destroy_actors(batches) or not u.EditorLoadingAndSavingUtils.save_map(cell, path):
                 raise RuntimeError(path)
-            total += comp.get_instance_count()
-        if dirty and not u.EditorLoadingAndSavingUtils.save_map(cell, path):
-            raise RuntimeError(path)
+        print("PW_FERN_CELL", index, len(batches))
+    if len(transforms) != fern_count:
+        raise RuntimeError(f"Unexpected fern count {len(transforms)}")
+    world = u.EditorLoadingAndSavingUtils.load_map(forest.target)
+    make_fern_batch(transforms, u.load_asset(lighting.folder + "/M_Fern"))
+    if not u.EditorLoadingAndSavingUtils.save_map(world, forest.target):
+        raise RuntimeError(forest.target)
+
+
+def update_ferns(check):
+    mat = u.load_asset(lighting.folder + "/M_Fern") if check else fern_levels()
+    world = u.EditorLoadingAndSavingUtils.load_map(forest.target)
+    batches = fern_batches(world, forest.target)
+    if len(batches) != 1:
+        raise RuntimeError(f"Expected one fern batch in the main level, found {len(batches)}")
+    comp = batches[0].instances
+    if not check:
+        comp.modify()
+        comp.set_material(0, mat)
+        comp.set_cast_shadow(True)
+        comp.set_cull_distances(*fern_range)
+        if not u.EditorLoadingAndSavingUtils.save_map(world, forest.target):
+            raise RuntimeError(forest.target)
+    distances = tuple(comp.get_editor_property("instance_" + key + "_cull_distance") for key in ("start", "end"))
+    if comp.get_material(0) != mat or distances != fern_range or not comp.cast_shadow or comp.get_collision_enabled() != u.CollisionEnabled.NO_COLLISION:
+        raise RuntimeError(f"Unexpected fern batch {distances}")
+    total = comp.get_instance_count()
+    for index in range(9):
+        path = prefix + str(index)
+        if fern_batches(u.EditorLoadingAndSavingUtils.load_map(path), path):
+            raise RuntimeError("Ferns left in " + path)
     mesh = u.load_asset(forest.art + "/SM_Fern")
     sizes = list(u.get_default_object(u.StaticMeshEditorSubsystem).get_lod_screen_sizes(mesh))
     triangles = [mesh.get_num_triangles(i) for i in range(len(sizes))]
-    if total != 138 or triangles != [888, 576, 360]:
+    if total != fern_count or triangles != [888, 576, 360]:
         raise RuntimeError(f"Unexpected fern count or geometry {total} {triangles}")
     if any(abs(a-b) > 0.001 for a, b in zip(sizes, fern_sizes)):
         raise RuntimeError(f"Unexpected fern thresholds {sizes}")
     if not mat.get_editor_property("dithered_lod_transition") or not mat.get_editor_property("dither_opacity_mask"):
         raise RuntimeError(f"Fern verification failed {total} {sizes}")
-    print("PW_FERNS", total, sizes, triangles)
+    print("PW_FERNS", total, distances, sizes, triangles)
 
 
 def detail_levels():
@@ -261,7 +308,8 @@ def oak_levels():
 def convert(world):
     groups, plants = collect(world)
     materials = {kind: lighting.vegetation(kind) for kind in (False, True)}
-    materials["Fern"] = fern_levels()
+    ferns = [t for meshes in groups.values() for t in meshes.pop("SM_Fern", [])]
+    make_fern_batch(ferns, fern_levels())
     volumes = {}
     for index in sorted(groups):
         center = origin + (index+0.5)*cell_width
@@ -300,7 +348,10 @@ if __name__ == "__main__":
     level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
     if not level:
         raise RuntimeError(forest.target)
-    if "-checkferns" in u.SystemLibrary.get_command_line().lower():
+    if "-fernpersistent" in u.SystemLibrary.get_command_line().lower():
+        move_ferns()
+        update_ferns(True)
+    elif "-checkferns" in u.SystemLibrary.get_command_line().lower():
         update_ferns(True)
     elif "-fernonly" in u.SystemLibrary.get_command_line().lower():
         update_ferns(False)

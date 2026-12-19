@@ -17,6 +17,7 @@ class PROJECTWILD_API AWildCharacter : public ACharacter
 public:
     AWildCharacter();
     virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
+    bool InvertsStickPitch() const { return bInvertStickPitch; }
 
 protected:
     virtual void BeginPlay() override;
@@ -45,18 +46,27 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category="Camera", meta=(ClampMin="0", ClampMax="1"))
     float StickPrecision = 0.45f;
 
+    UPROPERTY(EditDefaultsOnly, Category="Camera")
+    bool bInvertStickPitch = true;
+
 private:
     void Move(const FInputActionValue& Value);
     void LookMouse(const FInputActionValue& Value);
     void LookStick(const FInputActionValue& Value);
     void StartSprint();
+    void ReleaseSprint();
+    void ToggleSprint();
+    void EndSprintToggle();
     void StopSprint();
+    void UpdateSprintSpeed();
     void StartCrouch();
     void StopCrouch();
     void ReleaseMapping();
 
     float StandingHalfHeight = 0.f;
     float CrouchBlend = 0.f;
+    bool bSprintHeld = false;
+    bool bSprintToggled = false;
 
     UPROPERTY(Transient)
     TObjectPtr<UInputMappingContext> Mapping;

@@ -44,6 +44,7 @@ public:
         {
             Key(EKeys::Gamepad_LeftY, IE_Axis, 1.f);
             Key(EKeys::Gamepad_RightX, IE_Axis, 0.6f);
+            Key(EKeys::Gamepad_RightY, IE_Axis, 0.3f);
         }
         if (Step == 5 && Now < NextTime)
         {
@@ -113,17 +114,25 @@ public:
             Key(EKeys::SpaceBar, IE_Released, 0);
             Key(EKeys::Gamepad_LeftThumbstick, IE_Pressed);
             Yaw = PC->GetControlRotation().Yaw;
+            Pitch = FRotator::NormalizeAxis(PC->GetControlRotation().Pitch);
             Delay = 0.8;
             break;
         case 4:
+        {
             Test.TestTrue(TEXT("Analog sprint"), Speed > WalkSpeed + 50);
             Test.TestTrue(TEXT("Stick yaw"), PC->GetControlRotation().Yaw > Yaw + 5);
             Test.AddInfo(FString::Printf(TEXT("Stick turn: %.3f degrees"), PC->GetControlRotation().Yaw - Yaw));
+            const double Raised = FRotator::NormalizeAxis(PC->GetControlRotation().Pitch) - Pitch;
+            Test.TestTrue(TEXT("Stick pitch follows the inversion setting"), (Player->InvertsStickPitch() ? -Raised : Raised) > 2);
+            Test.AddInfo(FString::Printf(TEXT("Stick pitch: %.3f degrees"), Raised));
+            PC->SetControlRotation(FRotator(Pitch, PC->GetControlRotation().Yaw, 0));
             Key(EKeys::Gamepad_LeftThumbstick, IE_Released, 0);
+            Key(EKeys::Gamepad_RightY, IE_Axis, 0);
             Key(EKeys::Gamepad_LeftY, IE_Axis, 0);
             Key(EKeys::Gamepad_RightX, IE_Axis, 0);
             Delay = 0.5;
             break;
+        }
         case 5:
             Key(EKeys::Gamepad_LeftY, IE_Axis, 0);
             Key(EKeys::Gamepad_RightX, IE_Axis, 0);
@@ -261,6 +270,7 @@ private:
     double NextTime = 0;
     double WalkSpeed = 0;
     double Yaw = 0;
+    double Pitch = 0;
     double StandingView = 0;
     double KeyboardStop = 0;
     bool bIntermediateView = false;

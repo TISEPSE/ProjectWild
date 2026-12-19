@@ -355,10 +355,16 @@ private:
             SetButton(PC, CrouchKey, false);
             RootStage = 5;
         }
+        if (bReleaseSprintToggle)
+        {
+            SetButton(PC, SprintKey(), false);
+            bReleaseSprintToggle = false;
+        }
         const bool bSprintSection = P.X > 8 && P.X < 21;
         if (bSprintSection != bSprinting)
         {
-            SetButton(PC, SprintKey(), bSprintSection);
+            SetButton(PC, SprintKey(), bGamepad || bSprintSection);
+            bReleaseSprintToggle = bGamepad;
             bSprinting = bSprintSection;
         }
         static constexpr double Points[] = {11, 16, 19, 14};
@@ -386,6 +392,7 @@ private:
     int32 ArchShots = 0;
     double NextView = 0;
     bool bSprinting = false;
+    bool bReleaseSprintToggle = false;
     bool bWalkedLow = false;
     bool bReturning = false;
     const bool bCheckShrubs = FParse::Param(FCommandLine::Get(), TEXT("CheckShrubs"));

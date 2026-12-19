@@ -82,6 +82,10 @@ Le Scout reste identifiable au départ et au retour, y compris lorsqu’une raci
 
 ## Pistes à valider
 
+**Végétation en pixel art fin.** Baptiste envisage pour plus tard des arbres, des buissons et des herbes au motif pixelisé assez fin pour préserver le relief des volumes 3D. Une piste serait de travailler les textures des troncs et des feuilles en gardant la scène en 1080p natif. La taille du pixel reste à choisir en mouvement, de près et au loin.
+
+Si cet essai est autorisé, conserver le cadrage de la [clôture droite](Arche.html) et les mêmes plantations pour comparer les textures. Chercher le scintillement des feuilles, vérifier la silhouette du Scout et mesurer les temps par image sur le PC cible. Tester ensuite la répartition automatique séparément pour distinguer son coût de celui du rendu.
+
 Explorer des formes low poly lisibles, des textures stylisées, des ombres douces et une végétation légèrement animée. Comparer le gain d’ambiance et le coût du brouillard, du vent, des particules et des variations de lumière. Les sons localisés et les pas selon la surface peuvent renforcer l’immersion.
 
 La palette, le niveau de détail, les mains et les armes en vue subjective restent à définir avec Baptiste. Blender sert à produire la texture de cet essai. Consigner la source et la licence de chaque ressource externe avant intégration.

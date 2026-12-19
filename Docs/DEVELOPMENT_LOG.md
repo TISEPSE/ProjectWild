@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Pistes pour la végétation
+
+- **Q-2 et Q-5**. Baptiste envisage une végétation 3D au pixel art fin et demande quels outils pourraient répartir les plantes autour des chemins. Les deux pistes restent à valider séparément.
+- **Vérifications documentaires**. Le journal de la traversée confirme le chargement du module PCG. `Tools/BuildAmberwood.py` produit le sol sous forme de maillage. D’après la documentation Epic, Landscape Grass nécessite un terrain Landscape. Une courbe pourrait guider PCG dans Amberwood et réserver une bande libre le long du chemin et des clôtures.
+- **Périmètre**. Documentation uniquement. Aucun changement de jeu, lancement, test de périphérique ou nouveau relevé de performances.
+
 ## 19 décembre 2026 — Clôture droite du moulin
 
 - **TSK-26 · 217d400**. Avec l’accord de Baptiste, deux des sept noisetiers en bordure droite ont été retirés et deux autres réduits dans le secteur 5. [Comparer à 38 m](Arche.html). Les arbres, le fond boisé, les herbes, les collisions et les réglages graphiques sont inchangés.

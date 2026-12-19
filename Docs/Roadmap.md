@@ -65,6 +65,8 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [x] Identifier les tests à l’origine des 20 messages et vérifier leur effet sur le démarrage et le contrôle de carte.
 - [x] Vérifier le suivi LFS de la carte et des neuf instances de matériau.
 
+**Piste ultérieure, à valider.** Comparer une [végétation 3D au pixel art fin](ART_DIRECTION.md) avec le rendu actuel sur un court tronçon, à densité constante. Décider après examen en mouvement et mesure des temps par image en 1080p.
+
 ## Phases du projet
 
 Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commencé aux étapes 13, 15 et 16. Les phases suivantes restent prévisionnelles et demandent un accord avant développement.
@@ -77,5 +79,5 @@ Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commenc�
 | 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |
 | 5. Créature interactive | À valider | Tester une rencontre complète si son déroulement est approuvé. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
-| 7. Monde ouvert | Ultérieure | Évaluer World Partition et les HLOD sur un terrain étendu. Les sous-niveaux actuels couvrent uniquement le sous-bois de la zone d’essai. |
+| 7. Monde ouvert | Ultérieure | Évaluer World Partition et les HLOD sur un terrain étendu. Étudier séparément la répartition de la végétation avec PCG autour d’un chemin tracé par une courbe. Préserver les passages et les vues sur les repères. |
 | 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

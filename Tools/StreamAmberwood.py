@@ -14,6 +14,11 @@ cell_width = 1000
 origin = -1200
 margin = 3950
 rock_distance = 6200.0
+trail_clearance = 6.0
+
+
+def near_trail(transform, clearance=trail_clearance):
+    return abs(transform.translation.y/100 - forest.trail(transform.translation.x/100)) < clearance
 
 
 def visibility_range(comp):
@@ -225,9 +230,43 @@ def remove_ferns(check):
     print("PW_NO_FERNS")
 
 
+def clear_trail(check):
+    counts = {limit: 0 for limit in (4.5, 5.0, 6.0, 7.0)}
+    total = 0
+    for index in range(9):
+        path = prefix + str(index)
+        cell = u.EditorLoadingAndSavingUtils.load_map(path)
+        dirty = False
+        for batch in u.GameplayStatics.get_all_actors_of_class(cell, u.WildFoliageBatch):
+            comp = batch.instances
+            if comp.static_mesh.get_name() != "SM_Hazel":
+                continue
+            transforms = [comp.get_instance_transform(i, True) for i in range(comp.get_instance_count())]
+            transforms = [t[-1] if isinstance(t, tuple) else t for t in transforms]
+            for limit in counts:
+                counts[limit] += sum(1 for t in transforms if near_trail(t, limit))
+            near = [i for i, t in enumerate(transforms) if near_trail(t)]
+            if near and not check:
+                comp.modify()
+                if not comp.remove_instances(near):
+                    raise RuntimeError(path)
+                dirty = True
+            total += comp.get_instance_count()
+        if dirty and not u.EditorLoadingAndSavingUtils.save_map(cell, path):
+            raise RuntimeError(path)
+    print("PW_TRAIL", total, {k: v for k, v in counts.items()})
+    if check and counts[trail_clearance]:
+        print("PW_TRAIL_BLOCKED", counts[trail_clearance])
+
+
 def convert(world):
     groups, plants = collect(world)
     ferns = sum(len(meshes.pop("SM_Fern", [])) for meshes in groups.values())
+    for meshes in groups.values():
+        if "SM_Hazel" in meshes:
+            kept = [t for t in meshes["SM_Hazel"] if not near_trail(t)]
+            ferns += len(meshes["SM_Hazel"]) - len(kept)
+            meshes["SM_Hazel"] = kept
     materials = {kind: lighting.vegetation(kind) for kind in (False, True)}
     volumes = {}
     for index in sorted(groups):
@@ -269,6 +308,10 @@ if __name__ == "__main__":
         raise RuntimeError(forest.target)
     if "-removeferns" in u.SystemLibrary.get_command_line().lower():
         remove_ferns(False)
+    elif "-cleartrail" in u.SystemLibrary.get_command_line().lower():
+        clear_trail(False)
+    elif "-checktrail" in u.SystemLibrary.get_command_line().lower():
+        clear_trail(True)
     elif "-checkferns" in u.SystemLibrary.get_command_line().lower():
         remove_ferns(True)
     elif "-checkvisibility" in u.SystemLibrary.get_command_line().lower():

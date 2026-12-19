@@ -80,15 +80,9 @@ Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte pr
 
 ## Jouer hors éditeur sous Windows
 
-Les raccourcis locaux de `Saved\Packages\AmberWood03\Windows` ouvrent les cartes en 1080p. Choisir `Movement.lnk` pour le freinage et les passages bas, `Directions.lnk` pour les animations ou `Amberwood.lnk` pour le sentier. Pour ouvrir la forêt dans PowerShell depuis `C:\Dev\ProjectWild`, utiliser la commande suivante.
+Pour les essais de Baptiste, lancer le mode jeu séparé avec la commande de la section précédente. Remplacer `L_Amberwood` par `L_Movement` ou `L_Directions` pour les autres cartes. Aucun paquet Windows n’est conservé dans `Saved\Packages`. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour en reconstruire un si besoin.
 
-```powershell
-& ".\Saved\Packages\AmberWood03\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
-```
-
-Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
-
-Le paquet `NoFern01` retire les fougères de la forêt, inverse l’axe vertical du stick droit et rend le sprint à la manette activable d’un clic. Remplacer `AmberWood03` par `NoFern01` dans la commande ci-dessus pour l’ouvrir. La DualSense n’est reconnue qu’à travers Steam Input. Le paquet `AmberWood03` étend la portée de la végétation et des rochers. Comparer les textures pixelisées des chênes et des rochers avec le témoin `AmberFade01`. Le témoin `b8fade3` affine le déplacement et corrige les appuis du Scout. Le témoin `217d400` reste disponible. Comparer les noisetiers en 1080p pour revoir la retouche précédente.
+Le stick droit inverse l’axe vertical et le clic du stick gauche active ou coupe le sprint. La DualSense n’est reconnue qu’à travers Steam Input, qui la présente comme une manette Xbox 360.
 
 ## Versionnement
 

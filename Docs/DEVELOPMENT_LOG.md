@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Sentier dégagé et fin des paquets d’essai
+
+Sur NoFern01, les plantes que Baptiste trouvait gênantes étaient les noisetiers. Il choisit de dégager le sentier. `-ClearTrail` retire les 88 noisetiers dont le pied est à moins de 6 m du milieu du chemin. Il en reste 185, les plus grands à environ 2,5 m du bord. La conversion depuis une carte vierge applique la même bande. Herbes, chênes et rochers inchangés.
+
+`-CheckTrail` ne trouve plus aucun noisetier dans la bande, `-CheckVisibility` retrouve 1 074 plantes. UnrealEditor-Cmd à 45 Hz fixes, traversée avec inspection réussie, aller-retour avec `-CheckShrubs` réussi. Les deux options réunies dans un même essai échouent sur le passage accroupi près des racines. Aucune mesure de FPS.
+
+À la demande de Baptiste, plus de paquet Windows à chaque essai. Les onze paquets de `Saved/Packages` et la copie de `Saved/StagedBuilds/Windows` sont supprimés, environ 11,8 Go. La forêt est lancée en mode jeu séparé depuis l’éditeur pour son essai. La manette Xbox 360 virtuelle de Steam Input est présente.
+
 ## 19 décembre 2026 — Forêt sans fougères
 
 Baptiste n’aime pas traverser les fougères et demande leur retrait. `-RemoveFerns` retire le groupe de 138 fougères de `L_Amberwood`. La conversion depuis une carte vierge les écarte désormais. Les ajouts de scripts liés aux fougères depuis `eb9b9de` sont retirés. `SM_Fern` et `M_Fern` restent dans le dépôt sans être utilisés, leur suppression demande l’accord de Baptiste. Baptiste a supprimé les pages de comparaison HTML. Les liens qui y menaient sont retirés des documents.

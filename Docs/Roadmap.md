@@ -44,8 +44,9 @@
 | 36. Fougères stables en approche | Taille conservée, fondu tramé et trois niveaux de détail. Paquet `Fern01`. Juger l’approche en marche et en sprint. |
 | 37. Fougères lointaines et manette | Fougères dans le niveau principal jusqu’à environ 50 m, stick droit inversé verticalement et sprint à bascule à la manette. Paquet `Fern02`. |
 | 38. Forêt sans fougères | Fougères retirées à la demande de Baptiste, gênantes quand on les traverse. Paquet `NoFern01`. |
+| 39. Sentier dégagé | 88 noisetiers retirés à moins de 6 m du chemin, 185 conservés. Essai en mode jeu séparé, sans paquet. |
 
-Prochain contrôle sur NoFern01 en 1080p, au clavier-souris puis à la manette via Steam Input. Vérifier l’approche des fougères, la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
+Prochain contrôle en mode jeu séparé en 1080p, au clavier-souris puis à la manette via Steam Input. Vérifier l’approche des fougères, la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
 
 ## Priorité du premier prototype
 

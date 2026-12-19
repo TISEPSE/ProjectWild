@@ -2,6 +2,13 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Ralentissements du deuxième aller
+
+- **TSK-23**. Six lancements de la version Windows Development `217d400`. Douze allers-retours réussis avec vérification des collisions et des secteurs. Aucune modification du jeu, du moteur ni des réglages. Aucune compilation ou session éditeur.
+- **Clavier simulé**. Trois séries entre 168,05 et 168,58 FPS. **Stick simulé**. Trois séries entre 168,81 et 169,47 FPS. Le clavier-souris et la manette physiques restent à tester.
+- **Résultats**. [74 intervalles au-delà du budget](PERFORMANCE.md) sur 54 040. Une partie des ralentissements coïncide avec l’attente des résultats d’occlusion du GPU. Aucun dépassement à proximité immédiate des ajouts et retraits de niveaux observés. Cause unique non établie.
+- **Outillage**. [Analyse des traces et des passages CSV](ARCHITECTURE.md). Vérifications synthétiques, reprise des anciens CSV et contrôle des six traces. Proposer un essai réversible, sans changer le rendu de référence.
+
 ## 19 décembre 2026 — Pistes pour la végétation
 
 - **Q-2 et Q-5**. Baptiste envisage une végétation 3D au pixel art fin et demande quels outils pourraient répartir les plantes autour des chemins. Les deux pistes restent à valider séparément.

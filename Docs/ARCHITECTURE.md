@@ -164,6 +164,25 @@ $package = "$out\Windows"
 
 `Movement` utilise la carte par défaut. `Directions` contrôle les huit orientations des sprites. `Forest` demande des captures pendant l’aller-retour. Les deux derniers essais mesurent le sentier sans capture d’écran et utilisent Python 3 avec le lanceur Windows `py` pour lire les CSV. Les journaux, captures et mesures restent dans `ProjectWild/Saved` sous le dossier Windows. Vérifier la réussite du test dans le journal même si le programme renvoie 0. Voir les [résultats](PERFORMANCE.md).
 
+### Isoler les ralentissements du deuxième aller
+
+[AnalyzeForest.py](../Tools/AnalyzeForest.py) fournit `second_outbound_32_35s_by_lap` pour les captures CSV comportant plusieurs boucles. La fenêtre de référence va de 32 s incluses à 35 s exclues sur la traversée. Pour chaque aller, le script recale cette fenêtre par rapport au dernier retour au départ. Il compare aussi le maximum de chaque aller au même endroit à ±1 m en X, dans le sens de la montée.
+
+Pour le contrôle indépendant, relancer le binaire Windows avec les options du test clavier de [TestWindows.ps1](../Tools/TestWindows.ps1), deux boucles, sans `-ProfileForest`, avec `-trace=cpu,frame,bookmark,log`, `-tracefile=<chemin absolu vers la trace .utrace>` et `-abslog=<chemin absolu vers le journal .log>`. Ajouter `-ForestPad` pour le stick simulé. Répéter avec `-ProfileForest` pour comparer les deux mesures, puis avec le canal `gpu` ajouté aux quatre premiers sans CSV. Utiliser des noms distincts et lancer les essais successivement.
+
+Pour analyser une trace existante, depuis la racine du dépôt, choisir un nom parmi `KeyPlain`, `KeyCSV`, `PadCSV`, `PadPlain`, `KeyGPU` et `PadGPU`. Adapter le dossier de traces au poste utilisé.
+
+```powershell
+$engine = "$env:USERPROFILE\Epic Games\UE_5.8\Engine"
+$base = "$PWD\Saved\Profiling\TSK23\KeyPlain"
+$export = "$base-summary-events.csv"
+$cmd = "TimingInsights.ExportTimingEvents $export -columns=ThreadName,TimerName,StartTime,EndTime,Duration,Depth -timers=FEngineLoop_UpdateTimeAndHandleMaxTickRate,AutomationTest*Traverse,AddToWorld,RemoveFromWorld,UWorld::RemoveFromWorld,UWorld::AddToWorld,Sync_RenderingThread,SceneRender,WaitForVisibilityTasks,GPUBound_WaitingForGPUForOcclusionQueries_SeeGPUTrack,UpdateCoreCsvStats_BeginFrame,UpdateCoreCsvStats_EndFrame,RHIGetRenderQueryResult_GPU_Wait,RenderTranslucency,OcclusionCullPipe,D3D12_Present,FRealtimeGC_PerformReachabilityAnalysis"
+& "$engine\Binaries\Win64\UnrealInsights.exe" "-OpenTraceFile=$base.utrace" -NoUI -AutoQuit -unattended "-ExecOnAnalysisCompleteCmd=$cmd" | Out-Null
+py -3 -B .\Tools\AnalyzeForestTrace.py $export "$base.log"
+```
+
+[AnalyzeForestTrace.py](../Tools/AnalyzeForestTrace.py) prend pour origine le premier appel de mise à jour du temps après le marqueur du test. Il calcule les intervalles entre deux appels successifs et coupe à la durée du trajet arrondie au centième dans le journal. Ce sont des intervalles du moteur, distincts des présentations à l’écran. La dernière image peut varier selon l’arrondi. Le script compte les fins d’images lentes entre 16,67 ms avant le début et 16,67 ms après la fin des ajouts et retraits de niveaux. Les durées sur des fils différents se chevauchent. Ne pas les additionner.
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

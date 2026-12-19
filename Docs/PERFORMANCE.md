@@ -250,6 +250,31 @@ Les deux dernières séries se suivent, sans autre travail lancé par l’assist
 
 Fichiers locaux dans `Saved/Packages/<paquet>/Windows/ProjectWild/Saved/Profiling/CSV/Profile(20261219_<CSV>).csv`. Les relevés incluent la première boucle et excluent les captures comparatives.
 
+## Deuxième aller sous Unreal Insights le 19 décembre 2026
+
+**TSK-23.** Paquet Windows Development `217d400`, 1080p à 100 %, son et VSync coupés, fenêtre demandée masquée. Six processus successifs de deux allers-retours chacun. Les entrées sont simulées. Les [intervalles moteur](ARCHITECTURE.md) proviennent de la trace CPU pour toutes les lignes. La fenêtre de 32 à 35 s est mesurée depuis le début de la marche.
+
+| Trace locale | FPS moyens | Images au-delà de 8,33 ms | Maximum global en ms | Maximum de 32 à 35 s en ms | Instant en s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| KeyPlain · clavier sans CSV | 168,05 | 25 / 8 970 | 13,35 | 8,58 | 32,87 |
+| KeyCSV · clavier avec CSV | 168,26 | 20 / 8 980 | 14,90 | 8,65 | 34,10 |
+| PadCSV · stick avec CSV | 168,81 | 9 / 9 012 | 10,13 | 8,87 | 32,59 |
+| PadPlain · stick sans CSV | 169,47 | 5 / 9 044 | 9,92 | 7,75 | 32,48 |
+| KeyGPU · clavier avec canal GPU sans CSV | 168,58 | 9 / 8 999 | 13,04 | 7,66 | 34,22 |
+| PadGPU · stick avec canal GPU sans CSV | 169,27 | 6 / 9 035 | 12,87 | 7,58 | 32,17 |
+
+**74 dépassements sur 54 040 intervalles.** Le minimum de 120 FPS reste à atteindre. Seuls quatre dépassements se situent dans la fenêtre étudiée. Les anciens pics de 21,35 et 14,97 ms du paquet `e00273c` ne se reproduisent pas dans cette fenêtre. Sur `217d400`, le CSV antérieur `123716` y atteint 17,98 ms à X = 27,34 m. Les deux autres passages au même endroit à ±1 m restent sous 7,57 ms.
+
+**Chargement.** Les contrôles alternent entre cinq et six secteurs sur neuf. Chaque trace compte 28 ajouts ou retraits de niveaux. Aucun intervalle lent ne se termine dans la marge de 16,67 ms avant ou après ces opérations ni pendant celles-ci. L’ajout vers 34,24 s dure de 0,149 à 0,285 ms. Les compteurs de chargement CSV restent à zéro pendant les deux relevés, alors que les traces montrent les transitions. Les opérations asynchrones en amont restent possibles.
+
+**Attentes.** Sur les quatre premiers essais, le fil du jeu passe entre 5,69 et 6,81 ms à se synchroniser avec le rendu pendant la pire image de la fenêtre. Au clavier sans CSV, le fil de rendu attend les tâches de visibilité pendant 4,92 ms. En parallèle, une tâche attend 5,33 ms les résultats d’occlusion du GPU. Au stick avec CSV, le rendu des transparences atteint 1,54 ms sur le fil de rendu, avec une médiane de 0,046 ms dans la fenêtre.
+
+Sur les six trajets, une attente des résultats d’occlusion d’au moins 4 ms recouvre 21 des 74 images lentes et 330 des 53 966 autres. Seule la plus longue intersection par image est comptée. Le seuil de 4 ms est un repère de diagnostic. Cette association justifie un essai ciblé, sans établir la cause de toutes les pointes. Les deux contrôles GPU indiquent des durées médianes de 5,85 et 5,84 ms sur la piste graphique de 32 à 35 s. Aucun des deux ne reproduit de pic moteur supérieur à 8,33 ms dans cette fenêtre.
+
+**Effet de la mesure.** Les captures CSV `125018` et `125120` situent les pics de la fenêtre à X = 30,46 et 23,86 m. Elles donnent 20 et 10 dépassements sur les parcours entiers. Le CSV et Insights diffèrent d’une image au stick selon les bornes de mesure. Le compteur `UpdateCoreCsvStats_BeginFrame` occupe en médiane 0,061 et 0,056 ms dans la fenêtre. Le coût total du profileur reste inconnu. Une pointe survient aussi sans CSV au clavier.
+
+Les traces, journaux et exports restent dans `Saved/Profiling/TSK23`. Insights signale des erreurs de suivi des allocations, des événements de fin incomplets et des horodatages GPU parfois désordonnés. Les événements sans fin sont exclus. Aucune conclusion sur les allocations ni sur l’ordre exact des événements GPU proches. Un essai comparatif sur la synchronisation des requêtes d’occlusion reste à soumettre à Baptiste.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

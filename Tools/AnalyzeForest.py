@@ -105,6 +105,37 @@ def analyze(path):
         return [i, *[round(v, 2) for v in frame[:5]], [k for k, ids in windows.items() if i in ids],
                 round(frame[10]/100, 2), "out" if frame[11] >= 0 else "back"]
 
+    def compare_passes():
+        if len(returns) < 1:
+            return []
+        elapsed = []
+        time = 0.0
+        for frame in frames:
+            time += frame[0] / 1000
+            elapsed.append(time)
+        offset = elapsed[returns[0]]
+        result = []
+        for start, turn in zip(boundaries, turns):
+            origin = elapsed[start] if start else 0
+            indices = [i for i in range(start, turn) if 32 <= elapsed[i] - origin + offset < 35]
+            if not indices:
+                continue
+            worst = max(indices, key=lambda i: frames[i][0])
+            result.append({
+                "time_s": round(elapsed[worst], 4),
+                "peak": peak(worst),
+                "frames": len(indices),
+                "over_budget": sum(frames[i][0] > budget for i in indices),
+                "near_stream": sum(i in windows["stream"] for i in indices),
+                "near_gc": sum(i in windows["gc"] for i in indices),
+                "same_position_max_ms": [
+                    max((frames[j][0] for j in range(a, b)
+                         if abs(frames[j][10] - frames[worst][10]) <= 100), default=None)
+                    for a, b in zip(boundaries, turns)
+                ]
+            })
+        return result
+
     def same_section():
         worst = max(frames, key=lambda frame: frame[0])
         for start, end in zip(boundaries, boundaries[1:]):
@@ -121,6 +152,7 @@ def analyze(path):
         "pending_levels_peak": max(frame[9] for frame in frames),
         "peak_fields": ["index", "frame_ms", "game_ms", "render_ms", "rhi_ms", "gpu_ms", "near", "x_m", "leg"],
         "worst_section_max_ms_by_lap": list(same_section()),
+        "second_outbound_32_35s_by_lap": compare_passes(),
         "gc_peaks": [peak(max(range(max(0, i-2), min(len(frames), i+3)), key=lambda j: frames[j][0])) for i in gc],
         "slowest": [peak(i) for i in sorted(range(len(frames)), key=lambda j: -frames[j][0])[:8]],
     }

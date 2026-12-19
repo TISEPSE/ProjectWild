@@ -36,6 +36,7 @@
 | 28. Variante de l’arche | Essai autorisé et disponible dans le paquet Windows `f09e8cd`. [Comparer les captures](Arche.html) et consulter les [mesures](PERFORMANCE.md). |
 | 29. Du Scout au moulin | Direction de l’arche retenue par Baptiste et prolongée sur la carte existante. [Comparer la montée et le moulin](Arche.html) et consulter les [mesures Windows](PERFORMANCE.md). |
 | 30. Clôture droite | [Comparer les noisetiers](Arche.html) dans la montée. Cinq buissons au lieu de sept en bordure, deux hauteurs réduites. |
+| 31. Diagnostic du deuxième aller | [Six traces Windows](PERFORMANCE.md) et douze allers-retours. Les attentes de visibilité méritent un essai ciblé. Aucun réglage modifié. |
 
 ## Priorité du premier prototype
 
@@ -55,7 +56,8 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.
 - [x] Effectuer un premier relevé des [temps par image](PERFORMANCE.md) sur le parcours.
 - [x] Construire la version Windows Development et vérifier le lancement, les commandes simulées, les sprites et les secteurs du sous-bois.
-- [ ] Rechercher l’origine des pics du deuxième aller dans la version autonome avec une trace indépendante du profileur CSV.
+- [x] Comparer les pics du deuxième aller avec et sans CSV dans Unreal Insights. Les attentes observées ne suffisent pas à établir une cause unique.
+- [ ] Soumettre un essai temporaire sur la synchronisation des requêtes d’occlusion et contrôler les apparitions tardives en tournant la caméra.
 - [ ] Vérifier les **120 FPS minimum en 1080p** sur des essais longs et une version autonome.
 - [x] Relever les temps par image, la mémoire et les nettoyages sur plusieurs minutes de trajets répétés entre le départ et le moulin.
 - [x] Examiner les collectes et les attentes du fil de jeu avec Unreal Insights.

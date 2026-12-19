@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Fougères visibles en approche
+
+Baptiste voit encore apparaître les fougères en avançant dans AmberWood03. Les fougères partagent avec les herbes la réduction autour du pied en fonction de la distance. En approche, les feuilles reprennent leur taille, ce qui peut rendre la transition visible. Le contrôle du code ne suffit pas à exclure une coupure de rendu. Tester après accord une silhouette stable à distance sur les fougères seules, en marche et en sprint. Retour à synchroniser avec TSK-11 et TEC-6 dès reconnexion du Hub.
+
 ## 19 décembre 2026 — Essai manuel d’AmberWood03
 
 À la demande de Baptiste, ne plus créer de pages de comparaison. Lancement de la forêt en 1080p confirmé sur le paquet Windows issu de `fffd05e`. Vérifier en jeu la rotation rapide et la montée vers le moulin. Le rapprochement des mesures et du journal D3D12 est consigné dans PERFORMANCE.md. Hub toujours inaccessible, ajouter ce résultat à TSK-11 et aux documents lors de la reconnexion.

@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Clôture droite du moulin
+
+- **TSK-26 · 217d400**. Avec l’accord de Baptiste, deux des sept noisetiers en bordure droite ont été retirés et deux autres réduits dans le secteur 5. [Comparer à 38 m](Arche.html). Les arbres, le fond boisé, les herbes, les collisions et les réglages graphiques sont inchangés.
+- **Unreal**. Relecture du sous-niveau réussie, 34 noisetiers sans collision. Traversée aller-retour réussie avec UnrealEditor-Cmd et cinq captures 1080p à pas fixe. Le comparateur propose cinq choix testés par script. Aucune modification C++.
+- **Windows Development**. BuildCookRun réussi. Le SDK d’intégration de Visual Studio est signalé absent. Lancement de la forêt et traversées réussis, avec cinq ou six secteurs chargés sur neuf aux points de contrôle. [Mesures](PERFORMANCE.md) distinctes des captures.
+- **Clavier simulé**. Deux séries de trois allers-retours à 162,60 et 160,81 FPS. Ancien paquet rejoué à 160,97 FPS. **Stick simulé**. Trois allers-retours à 166,02 FPS. Les pointes dépassent 8,33 ms dans chaque série.
+- **À vérifier**. Rendu de la clôture en mouvement avec Baptiste (TSK-11), clavier-souris physique (TSK-9), manette physique (TSK-10) et origine des ralentissements (TSK-23).
+
 ## 19 décembre 2026 — Du sous-bois au moulin
 
 - **TSK-25**. Baptiste retient la direction visuelle de l’arche. Le commit `f684f75` étend le [rendu](ART_DIRECTION.md) au sentier, aux clôtures, aux lanternes et au moulin avec les ressources existantes. Aucun changement de maillage, de collision, de commande ou de configuration globale.

@@ -62,6 +62,10 @@ Baptiste autorise une comparaison locale de la terre et des pierres pixelisées,
 
 Baptiste confirme que la [variante de l’arche](Arche.html) correspond à l’ambiance recherchée et demande de poursuivre. Prolonger ce traitement sur le sentier existant jusqu’au moulin. Le tracé, les commandes et les collisions sont conservés. Une extension du monde reste à discuter séparément.
 
+## Retouche locale du 19 décembre 2026
+
+Baptiste autorise à éclaircir les buissons de 25 à 30 % au premier plan droit de la montée du moulin. Conserver la densité de la forêt au fond. Le résultat reste à examiner en mouvement.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

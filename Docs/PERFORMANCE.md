@@ -235,6 +235,21 @@ Pour la montée et le moulin, filtrer les images dont `View/PosX` est compris en
 
 Fichiers locaux `Profile(20261219_120311).csv` et `Profile(20261219_120440).csv` dans `Saved/Packages/f684f75/Windows/ProjectWild/Saved/Profiling/CSV`. Les comparaisons utilisent les fichiers `004637`, `005115` et `004807` du paquet `f09e8cd`.
 
+## Clôture droite du moulin le 19 décembre 2026
+
+Windows Development, 1080p à 100 %, trois allers-retours par série avec `Tools/TestWindows.ps1`. Même protocole que pour le sentier prolongé. La colonne « Clôture » isole uniquement la montée de X = 38 à 48 m, caméra tournée vers le moulin (`View/ForwardX > 0`). Les dépassements concernent les images de plus de 1/120 s.
+
+| Paquet et entrée simulée | CSV | FPS parcours | Maximum en ms | Dépassements parcours | Clôture, GPU moyen en ms | Dépassements clôture |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 217d400 clavier | 123408 | 162,60 | 26,84 | 157 / 13 019 | 5,708 | 13 / 1 123 |
+| 217d400 stick | 123538 | 166,02 | 36,52 | 145 / 13 296 | 5,555 | 4 / 1 161 |
+| 217d400 clavier répété | 123716 | 160,81 | 20,81 | 159 / 12 879 | 5,602 | 0 / 1 157 |
+| f684f75 clavier rejoué | 123857 | 160,97 | 39,73 | 227 / 12 889 | 5,919 | 27 / 1 088 |
+
+Les deux dernières séries se suivent, sans autre travail lancé par l’assistant pendant les mesures. L’ancien paquet avait atteint 170,11 FPS au clavier plus tôt dans la journée. Sur ce premier témoin, le GPU prenait 5,533 ms devant la clôture avec zéro dépassement sur 1 172 images. La variation entre essais dépasse l’écart des moyennes des deux derniers parcours. Aucun gain de performance démontré. **Le seuil de 120 FPS minimum reste à atteindre.**
+
+Fichiers locaux dans `Saved/Packages/<paquet>/Windows/ProjectWild/Saved/Profiling/CSV/Profile(20261219_<CSV>).csv`. Les relevés incluent la première boucle et excluent les captures comparatives.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

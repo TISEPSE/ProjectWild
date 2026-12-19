@@ -137,6 +137,8 @@ $script = (Resolve-Path .\Tools\ArchPass.py).Path
 
 Pour reproduire les [vues comparées](Arche.html), utiliser la commande de traversée 1080p avec `-ForestReturn -CaptureForest -UseFixedTimeStep -fps=45` sans `-ProfileForest`. Les captures à pas fixe servent uniquement à comparer le cadrage. Mesurer les temps par image séparément dans le paquet Windows.
 
+[ThinMillHedge.py](../Tools/ThinMillHedge.py) s’exécute avec la commande Python d’Unreal sur le sous-niveau `L_Undergrowth_5` déjà réparti par secteurs. La bordure correspond à X entre 38 et 48 m et à un décalage en Y de 0 à 6 m à droite de `trail(x)`. Le script identifie les instances de `SM_Hazel` par leurs coordonnées mondiales arrondies au centimètre. Il réduit deux échelles uniformes à 0,83 et 0,72, puis retire deux instances par indices décroissants. Il recharge le secteur pour vérifier les cinq arbustes de bordure, les 34 noisetiers du secteur et l’absence de collision. Sur la carte déjà éclaircie, il vérifie sans réécrire.
+
 ## Version Windows Development
 
 Depuis la racine du dépôt, définir `$engine` et `$project` comme dans le [guide](../README.md). Utiliser un nouveau dossier de sortie pour chaque version. Conserver le dossier Windows complet avec les données du jeu. L’option `-culture=en` vise le processus de cuisson pour éviter les échecs de tests internes en français. Elle ne modifie pas la langue par défaut du projet.

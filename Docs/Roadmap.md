@@ -35,6 +35,7 @@
 | 27. Inspiration | [Guns ’n Goblins](ART_DIRECTION.md) devient la référence principale. Un essai visuel sous l’arche est proposé à Baptiste. |
 | 28. Variante de l’arche | Essai autorisé et disponible dans le paquet Windows `f09e8cd`. [Comparer les captures](Arche.html) et consulter les [mesures](PERFORMANCE.md). |
 | 29. Du Scout au moulin | Direction de l’arche retenue par Baptiste et prolongée sur la carte existante. [Comparer la montée et le moulin](Arche.html) et consulter les [mesures Windows](PERFORMANCE.md). |
+| 30. Clôture droite | [Comparer les noisetiers](Arche.html) dans la montée. Cinq buissons au lieu de sept en bordure, deux hauteurs réduites. |
 
 ## Priorité du premier prototype
 
@@ -48,6 +49,7 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [x] Tester en simulation les deux postures près du chêne de gauche et le sprint sous l’arche dans les deux sens.
 - [x] Tester localement la variante autorisée de l’arche en gardant un témoin.
 - [x] Confirmer avec Baptiste la direction du rendu de l’arche.
+- [ ] Vérifier en montant et en redescendant que les poteaux de droite restent visibles et que le talus conserve assez de végétation.
 - [ ] Examiner la frise et la lumière du moulin en mouvement, puis la transition de retour vers le sous-bois.
 - [ ] Examiner en jeu le raccord herbe-pierre au virage et la forme sombre au retour sous l’arche. Revoir la lisibilité du Scout et les racines avec les deux périphériques réels.
 - [ ] Juger le confort des [transitions de lumière et des effets](ART_DIRECTION.md) en marchant puis en sprintant dans les deux sens.

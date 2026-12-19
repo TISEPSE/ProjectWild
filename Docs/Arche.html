@@ -33,11 +33,11 @@ footer{padding-top:16px;margin-top:22px;border-top:1px solid #334740;color:#a8b8
 <main>
 <header><small>ProjectWild · Amberwood</small><a href="Amberwood.html">Galerie du sentier</a></header>
 <div class="row"><h1>Du Scout au moulin</h1>
-<nav aria-label="Point de vue"><button id="lamp">Près du Scout</button><button id="arch">Sous l’arche</button><button id="hill">Montée</button><button id="mill">Moulin</button></nav>
+<nav aria-label="Point de vue"><button id="lamp">Près du Scout</button><button id="arch">Sous l’arche</button><button id="hill">Montée</button><button id="hedge">Clôture droite</button><button id="mill">Moulin</button></nav>
 </div>
 <div class="scene" id="scene">
-<img id="after" alt="Montée vers le moulin" src="Amberwood/ApresMontee.png">
-<img id="before" alt="Montée d’origine" src="Amberwood/AvantMontee.png">
+<img id="after" alt="Clôture dégagée dans la montée" src="Amberwood/MonteeAeree.png">
+<img id="before" alt="Clôture masquée par les noisetiers" src="Amberwood/ApresMontee.png">
 <span id="oldTag" class="tag">Avant</span><span id="newTag" class="tag">Variante</span>
 <div class="line" id="divider" aria-hidden="true"><b>↔</b></div>
 <input type="range" min="0" max="100" value="38" id="slider" aria-label="Part de la vue d’origine" aria-describedby="hint">
@@ -61,6 +61,7 @@ function cut(value){
  el('divider').hidden=x===0||x===100
 }
 const views={
+ hedge:['Montee','à droite de la montée','Faites glisser la ligne sur les poteaux de droite. Deux noisetiers ont été retirés et deux autres réduits pour laisser voir la clôture et le talus.'],
  lamp:['Lanterne','près du Scout','Observez le contour du Scout près des racines et les deux bannières au fond du sentier.'],
  arch:['Arche','sous l’arche','Comparez le grain des pierres, la terre et la lumière sur le pilier droit.'],
  hill:['Montee','dans la montée','Suivez la clôture jusqu’au moulin. Les tons froids du sous-bois laissent progressivement place à la clairière.'],
@@ -68,12 +69,13 @@ const views={
 }
 function view(id){
  const [part,place,note]=views[id]
- el('before').src='Amberwood/Avant'+part+'.png'
- el('after').src='Amberwood/Apres'+part+'.png'
+ el('before').src=id==='hedge'?'Amberwood/ApresMontee.png':'Amberwood/Avant'+part+'.png'
+ el('after').src=id==='hedge'?'Amberwood/MonteeAeree.png':'Amberwood/Apres'+part+'.png'
  el('before').alt='Vue d’origine '+place
  el('after').alt='Variante '+place
  for(const key of Object.keys(views))el(key).setAttribute('aria-pressed',String(key===id))
- const pair=id==='arch'||id==='lamp'?'Essai de l’arche · e00273c → f09e8cd':'Sentier prolongé · f09e8cd → f684f75'
+ const pair=id==='hedge'?'Noisetiers · f684f75 → 217d400':
+  id==='arch'||id==='lamp'?'Essai de l’arche · e00273c → f09e8cd':'Sentier prolongé · f09e8cd → f684f75'
  el('note').textContent=pair+' · '+note
 }
 el('slider').oninput=e=>cut(e.target.value)
@@ -81,7 +83,7 @@ el('old').onclick=()=>cut(100)
 el('new').onclick=()=>cut(0)
 el('split').onclick=()=>cut(50)
 for(const key of Object.keys(views))el(key).onclick=()=>view(key)
-view('hill')
-cut(38)
+view('hedge')
+cut(76)
 </script>
 </html>

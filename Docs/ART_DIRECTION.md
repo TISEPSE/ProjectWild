@@ -20,6 +20,8 @@ Les pierres prennent une teinte d’ardoise et les ornements ressortent sur les 
 
 **Du sous-bois au moulin.** Baptiste confirme que le rendu de l’arche correspond à la direction recherchée. La [montée](Amberwood/ApresMontee.png) reprend le grain de la terre et du bois. La lumière revient progressivement sur la clairière. Sur le [moulin](Amberwood/ApresMoulin.png), la frise rouge et or rappelle les losanges des bannières. Les fenêtres ambrées se détachent de la pierre froide.
 
+**Clôture droite.** Dans la [montée éclaircie](Amberwood/MonteeAeree.png), les deux traverses en bois guident le regard vers le moulin. Entre les groupes de noisetiers, on distingue maintenant le talus et les fleurs. Pour vérifier le résultat, choisir « Clôture droite » dans le [comparateur](Arche.html) et déplacer la ligne sur le poteau au premier plan.
+
 À revoir en jouant dans les deux sens, au clavier-souris et à la manette. Examiner le scintillement de la terre, la transition entre les zones de lumière et les contours du Scout près des racines.
 
 ## Vérifier l’intégration dans le décor

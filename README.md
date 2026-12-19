@@ -80,15 +80,15 @@ Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte pr
 
 ## Jouer hors éditeur sous Windows
 
-Sur le poste de développement, double-cliquer sur le raccourci local `Saved\Packages\f684f75\Windows\Amberwood.lnk`. Il ouvre directement la forêt en 1080p. Pour démarrer le même paquet depuis PowerShell, exécuter cette commande dans `C:\Dev\ProjectWild`.
+Sur le poste de développement, double-cliquer sur le raccourci local `Saved\Packages\217d400\Windows\Amberwood.lnk`. Il ouvre directement la forêt en 1080p. Pour démarrer le même paquet depuis PowerShell, exécuter cette commande dans `C:\Dev\ProjectWild`.
 
 ```powershell
-& ".\Saved\Packages\f684f75\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
+& ".\Saved\Packages\217d400\Windows\ProjectWild.exe" /Game/ProjectWild/Maps/L_Amberwood -windowed -ResX=1920 -ResY=1080
 ```
 
 Sans argument, `ProjectWild.exe` ouvre le parcours de déplacement. Remplacer `L_Amberwood` par `L_Directions` pour voir les sprites. Conserver le dossier Windows complet. Cette version locale ne se met pas à jour avec Git. Voir [la création du paquet et les tests](Docs/ARCHITECTURE.md) pour reconstruire une version depuis les sources.
 
-Le paquet `f684f75` prolonge le rendu de l’arche jusqu’au moulin. Les paquets `f09e8cd` (essai de l’arche) et `e00273c` (premier témoin Windows) restent disponibles localement. [Comparer les rendus en 1080p](Docs/Arche.html) à l’aide du curseur, du Scout au moulin.
+Le paquet `217d400` dégage la clôture droite dans la montée. [Comparer les noisetiers en 1080p](Docs/Arche.html) avec le paquet précédent `f684f75`. Les vues du Scout, de l’arche, de la montée et du moulin conservent les comparaisons antérieures.
 
 ## Versionnement
 

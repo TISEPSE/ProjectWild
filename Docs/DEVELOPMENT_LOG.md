@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Forêt sans noisetiers
+
+Après le dégagement du sentier, Baptiste trouve encore les noisetiers gênants et demande leur retrait complet. `-RemovePlants` retire les 185 noisetiers restants et remplace `-RemoveFerns`, `-ClearTrail` et leurs contrôles. Le sous-niveau 8 ne contenait que des noisetiers et reste vide, le contrôle l’accepte. `-CheckRemoved` réussi, `-CheckVisibility` retrouve 889 touffes d’herbe. Traversée avec inspection réussie dans UnrealEditor-Cmd à 45 Hz fixes, 6, 7 puis 6 secteurs. Aucune mesure de FPS. Forêt relancée en mode jeu séparé pour Baptiste. Les deux éléments ProjectWild du Bureau étaient des raccourcis déjà retirés.
+
 ## 19 décembre 2026 — Sentier dégagé et fin des paquets d’essai
 
 Sur NoFern01, les plantes que Baptiste trouvait gênantes étaient les noisetiers. Il choisit de dégager le sentier. `-ClearTrail` retire les 88 noisetiers dont le pied est à moins de 6 m du milieu du chemin. Il en reste 185, les plus grands à environ 2,5 m du bord. La conversion depuis une carte vierge applique la même bande. Herbes, chênes et rochers inchangés.

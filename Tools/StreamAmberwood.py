@@ -14,11 +14,7 @@ cell_width = 1000
 origin = -1200
 margin = 3950
 rock_distance = 6200.0
-trail_clearance = 6.0
-
-
-def near_trail(transform, clearance=trail_clearance):
-    return abs(transform.translation.y/100 - forest.trail(transform.translation.x/100)) < clearance
+removed_plants = ("SM_Fern", "SM_Hazel")
 
 
 def visibility_range(comp):
@@ -70,8 +66,6 @@ def refresh_visibility(world, check=False):
         path = prefix + str(index)
         cell = u.EditorLoadingAndSavingUtils.load_map(path)
         batches = u.GameplayStatics.get_all_actors_of_class(cell, u.WildFoliageBatch)
-        if not batches:
-            raise RuntimeError(path)
         for batch in batches:
             comp = batch.instances
             plants += comp.get_instance_count()
@@ -209,64 +203,28 @@ def oak_levels():
         print("PW_LOD", name, list(subsystem.get_lod_screen_sizes(mesh)))
 
 
-def fern_batches(world, path):
+def removed_batches(world, path):
     return [b for b in u.GameplayStatics.get_all_actors_of_class(world, u.WildFoliageBatch)
-            if b.instances.static_mesh.get_name() == "SM_Fern" and b.get_path_name().startswith(path + ".")]
+            if b.instances.static_mesh.get_name() in removed_plants and b.get_path_name().startswith(path + ".")]
 
 
-def remove_ferns(check):
-    world = u.EditorLoadingAndSavingUtils.load_map(forest.target)
-    batches = fern_batches(world, forest.target)
-    if batches and not check:
-        if not forest.actors.destroy_actors(batches) or not u.EditorLoadingAndSavingUtils.save_map(world, forest.target):
-            raise RuntimeError(forest.target)
-        print("PW_FERNS_REMOVED", len(batches))
-    elif batches:
-        raise RuntimeError("Ferns left in " + forest.target)
-    for index in range(9):
-        path = prefix + str(index)
-        if fern_batches(u.EditorLoadingAndSavingUtils.load_map(path), path):
-            raise RuntimeError("Ferns left in " + path)
-    print("PW_NO_FERNS")
-
-
-def clear_trail(check):
-    counts = {limit: 0 for limit in (4.5, 5.0, 6.0, 7.0)}
-    total = 0
-    for index in range(9):
-        path = prefix + str(index)
-        cell = u.EditorLoadingAndSavingUtils.load_map(path)
-        dirty = False
-        for batch in u.GameplayStatics.get_all_actors_of_class(cell, u.WildFoliageBatch):
-            comp = batch.instances
-            if comp.static_mesh.get_name() != "SM_Hazel":
-                continue
-            transforms = [comp.get_instance_transform(i, True) for i in range(comp.get_instance_count())]
-            transforms = [t[-1] if isinstance(t, tuple) else t for t in transforms]
-            for limit in counts:
-                counts[limit] += sum(1 for t in transforms if near_trail(t, limit))
-            near = [i for i, t in enumerate(transforms) if near_trail(t)]
-            if near and not check:
-                comp.modify()
-                if not comp.remove_instances(near):
-                    raise RuntimeError(path)
-                dirty = True
-            total += comp.get_instance_count()
-        if dirty and not u.EditorLoadingAndSavingUtils.save_map(cell, path):
-            raise RuntimeError(path)
-    print("PW_TRAIL", total, {k: v for k, v in counts.items()})
-    if check and counts[trail_clearance]:
-        print("PW_TRAIL_BLOCKED", counts[trail_clearance])
+def remove_plants(check):
+    removed = 0
+    for path in [forest.target] + [prefix + str(index) for index in range(9)]:
+        world = u.EditorLoadingAndSavingUtils.load_map(path)
+        batches = removed_batches(world, path)
+        if batches and check:
+            raise RuntimeError("Removed plants left in " + path)
+        if batches:
+            removed += sum(b.instances.get_instance_count() for b in batches)
+            if not forest.actors.destroy_actors(batches) or not u.EditorLoadingAndSavingUtils.save_map(world, path):
+                raise RuntimeError(path)
+    print("PW_REMOVED_PLANTS", removed)
 
 
 def convert(world):
     groups, plants = collect(world)
-    ferns = sum(len(meshes.pop("SM_Fern", [])) for meshes in groups.values())
-    for meshes in groups.values():
-        if "SM_Hazel" in meshes:
-            kept = [t for t in meshes["SM_Hazel"] if not near_trail(t)]
-            ferns += len(meshes["SM_Hazel"]) - len(kept)
-            meshes["SM_Hazel"] = kept
+    dropped = sum(len(meshes.pop(name, [])) for meshes in groups.values() for name in removed_plants)
     materials = {kind: lighting.vegetation(kind) for kind in (False, True)}
     volumes = {}
     for index in sorted(groups):
@@ -293,7 +251,7 @@ def convert(world):
         print("PW_CELL", index, len(meshes), initial, volumes[index].get_actor_bounds(False)[1].x)
     all_batches = u.GameplayStatics.get_all_actors_of_class(world, u.WildFoliageBatch)
     count = sum(a.instances.get_instance_count() for a in all_batches)
-    if count != len(plants) - ferns:
+    if count != len(plants) - dropped:
         raise RuntimeError("Instance count mismatch " + str(count))
     if not forest.actors.destroy_actors(plants):
         raise RuntimeError("Could not replace the original plants")
@@ -306,14 +264,10 @@ if __name__ == "__main__":
     level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
     if not level:
         raise RuntimeError(forest.target)
-    if "-removeferns" in u.SystemLibrary.get_command_line().lower():
-        remove_ferns(False)
-    elif "-cleartrail" in u.SystemLibrary.get_command_line().lower():
-        clear_trail(False)
-    elif "-checktrail" in u.SystemLibrary.get_command_line().lower():
-        clear_trail(True)
-    elif "-checkferns" in u.SystemLibrary.get_command_line().lower():
-        remove_ferns(True)
+    if "-removeplants" in u.SystemLibrary.get_command_line().lower():
+        remove_plants(False)
+    elif "-checkremoved" in u.SystemLibrary.get_command_line().lower():
+        remove_plants(True)
     elif "-checkvisibility" in u.SystemLibrary.get_command_line().lower():
         refresh_visibility(level, check=True)
     elif "-visibilityonly" in u.SystemLibrary.get_command_line().lower():

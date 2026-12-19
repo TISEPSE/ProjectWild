@@ -6,7 +6,7 @@
 
 Avec l’accord de Baptiste, les fougères quittent le matériau des herbes. `M_Fern` conserve leur taille et les efface par un fondu tramé entre 26,5 et 36,5 m, avec un décalage stable par instance. `SM_Fern` reçoit trois niveaux de détail générés par Geometry Script, de 888, 576 et 360 triangles, avec les mêmes douze frondes et les mêmes pointes. Seuls les détails internes changent avec la distance. Les herbes et les noisetiers sont inchangés.
 
-Contrôle Unreal `-CheckFerns` réussi, 138 fougères, seuils 1,0, 0,22 et 0,11, matériau à fondu tramé. Paquet Windows Development `Saved/Packages/Fern01/Windows` créé en 103 s. Traversée aller-retour avec captures réussie, 6, 7 puis 6 secteurs chargés. Aucune mesure de FPS sur ce paquet. Juger l’approche à pied et en sprint, puis les demi-tours, au clavier-souris et à la manette physiques. Hub inaccessible, à synchroniser avec TSK-11 et TEC-6.
+Contrôle Unreal `-CheckFerns` réussi, 138 fougères, seuils 1,0, 0,22 et 0,11, matériau à fondu tramé. Paquet Windows Development `Saved/Packages/Fern01/Windows` créé en 103 s. Traversée aller-retour avec captures réussie, 6, 7 puis 6 secteurs chargés. Aucune mesure de FPS sur ce paquet. Juger l’approche à pied et en sprint, puis les demi-tours, au clavier-souris et à la manette physiques. TSK-11 et TSK-18 synchronisés après reconnexion du Hub. Raccourcis `Amberwood`, `Directions` et `Movement` créés dans le paquet, plus un raccourci de la forêt sur le Bureau. Forêt lancée en fenêtre 1080p pour l’essai de Baptiste, fenêtre réactive.
 
 ## 19 décembre 2026 — Fougères visibles en approche
 

@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Du sous-bois au moulin
+
+- **TSK-25**. Baptiste retient la direction visuelle de l’arche. Le commit `f684f75` étend le [rendu](ART_DIRECTION.md) au sentier, aux clôtures, aux lanternes et au moulin avec les ressources existantes. Aucun changement de maillage, de collision, de commande ou de configuration globale.
+- **Racines**. Sur la pente derrière le moulin, les neuf extrémités de racines du chêne situé près de X = 72 m et Y = 1,82 m ont été comparées à la surface reconstruite avec la graine 8721. Le point le plus haut de chaque extrémité reste sous la surface, avec une profondeur minimale de 6,5 cm. La teinte locale de la mousse renforce le contact sans déplacer l’arbre.
+- **Éditeur**. Deux applications du script Unreal et deux allers-retours réussis au clavier simulé à pas fixe. Contrôle du niveau après rechargement. Comparateur [Du Scout au moulin](Arche.html) vérifié par script avec quatre paires de captures en 1080p.
+- **Windows**. Win64 Development sous UE 5.8.4. BuildCookRun réussi en 79,70 s avec deux actions parallèles demandées. Avertissement d’intégration Visual Studio. Cuisson de 620 paquets sans erreur ni avertissement. Lancement par la commande du raccourci avec options de test, aller-retour en 26,65 s. Témoin `f09e8cd` conservé. Aucune modification C++.
+- **Essais chronométrés**. Trois allers-retours au clavier simulé et trois au stick simulé. Voir les [mesures Windows](PERFORMANCE.md). Le minimum de 120 FPS reste à atteindre. Tester ensuite la montée et le retour avec clavier-souris et manette physiques.
+
 ## 19 décembre 2026 — Variante jouable de l’arche
 
 - **TSK-24**. Essai autorisé par Baptiste, commit `f09e8cd`. [Matériaux et éclairage](ARCHITECTURE.md) locaux appliqués par Unreal, sans changement du contrôleur, des maillages ni des réglages globaux. Réutilisation de la texture du projet. Le deuxième essai atténue le damier de terre et l’éclairage du pilier droit.

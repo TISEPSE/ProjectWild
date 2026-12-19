@@ -58,6 +58,10 @@ Baptiste a insisté sur Guns ’n Goblins comme [inspiration principale](ART_DIR
 
 Baptiste autorise une comparaison locale de la terre et des pierres pixelisées, d’un sous-bois assombri et d’une lumière ambrée dans Amberwood. Conserver le tracé, les collisions et les commandes. L’extension de ce rendu au reste du monde demande un nouvel accord.
 
+## Direction retenue pour Amberwood le 19 décembre 2026
+
+Baptiste confirme que la [variante de l’arche](Arche.html) correspond à l’ambiance recherchée et demande de poursuivre. Prolonger ce traitement sur le sentier existant jusqu’au moulin. Le tracé, les commandes et les collisions sont conservés. Une extension du monde reste à discuter séparément.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.

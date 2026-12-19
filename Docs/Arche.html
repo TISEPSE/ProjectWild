@@ -2,7 +2,7 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amberwood · L’arche du sentier</title>
+<title>Amberwood · Du Scout au moulin</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0f1916;color:#f8eedb;font:16px/1.5 system-ui,sans-serif}
@@ -32,12 +32,12 @@ footer{padding-top:16px;margin-top:22px;border-top:1px solid #334740;color:#a8b8
 </style>
 <main>
 <header><small>ProjectWild · Amberwood</small><a href="Amberwood.html">Galerie du sentier</a></header>
-<div class="row"><h1>L’arche du sentier</h1>
-<nav aria-label="Point de vue"><button id="arch" aria-pressed="true">Sous l’arche</button><button id="lamp" aria-pressed="false">Près du Scout</button></nav>
+<div class="row"><h1>Du Scout au moulin</h1>
+<nav aria-label="Point de vue"><button id="lamp">Près du Scout</button><button id="arch">Sous l’arche</button><button id="hill">Montée</button><button id="mill">Moulin</button></nav>
 </div>
 <div class="scene" id="scene">
-<img id="after" alt="Variante de l’arche" src="Amberwood/ApresArche.png">
-<img id="before" alt="Arche d’origine" src="Amberwood/AvantArche.png">
+<img id="after" alt="Montée vers le moulin" src="Amberwood/ApresMontee.png">
+<img id="before" alt="Montée d’origine" src="Amberwood/AvantMontee.png">
 <span id="oldTag" class="tag">Avant</span><span id="newTag" class="tag">Variante</span>
 <div class="line" id="divider" aria-hidden="true"><b>↔</b></div>
 <input type="range" min="0" max="100" value="38" id="slider" aria-label="Part de la vue d’origine" aria-describedby="hint">
@@ -60,24 +60,28 @@ function cut(value){
  el('newTag').hidden=x>78
  el('divider').hidden=x===0||x===100
 }
-function view(arch){
- const part=arch?'Arche':'Lanterne'
- const place=arch?'sous l’arche':'près du Scout'
+const views={
+ lamp:['Lanterne','près du Scout','Observez le contour du Scout près des racines et les deux bannières au fond du sentier.'],
+ arch:['Arche','sous l’arche','Comparez le grain des pierres, la terre et la lumière sur le pilier droit.'],
+ hill:['Montee','dans la montée','Suivez la clôture jusqu’au moulin. Les tons froids du sous-bois laissent progressivement place à la clairière.'],
+ mill:['Moulin','devant le moulin','Observez la frise au-dessus des fenêtres, la pierre du soubassement et le contact des racines avec la pente derrière la lanterne.']
+}
+function view(id){
+ const [part,place,note]=views[id]
  el('before').src='Amberwood/Avant'+part+'.png'
  el('after').src='Amberwood/Apres'+part+'.png'
  el('before').alt='Vue d’origine '+place
  el('after').alt='Variante '+place
- el('arch').setAttribute('aria-pressed',String(arch))
- el('lamp').setAttribute('aria-pressed',String(!arch))
- el('note').textContent=arch?'Comparez le grain des pierres, la terre et la lumière sur le pilier droit. Le chemin reste-t-il facile à suivre dans la pénombre ?':'Observez le contour du Scout près des racines et la lisibilité des deux bannières au fond du sentier.'
+ for(const key of Object.keys(views))el(key).setAttribute('aria-pressed',String(key===id))
+ const pair=id==='arch'||id==='lamp'?'Essai de l’arche · e00273c → f09e8cd':'Sentier prolongé · f09e8cd → f684f75'
+ el('note').textContent=pair+' · '+note
 }
 el('slider').oninput=e=>cut(e.target.value)
 el('old').onclick=()=>cut(100)
 el('new').onclick=()=>cut(0)
 el('split').onclick=()=>cut(50)
-el('arch').onclick=()=>view(true)
-el('lamp').onclick=()=>view(false)
-view(true)
+for(const key of Object.keys(views))el(key).onclick=()=>view(key)
+view('hill')
 cut(38)
 </script>
 </html>

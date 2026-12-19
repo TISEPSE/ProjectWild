@@ -119,13 +119,14 @@ Geometry Script reconstruit les chênes à partir de la même graine que la vall
 
 Lancer `FinishAmberwood.py` avec `-CheckTrees` dans une nouvelle session pour relire les maillages sauvegardés. La collision complexe utilise le niveau 0 à toutes les distances. La section du bois y est active et celle des feuilles inactive. Les niveaux 1 et 2 générés automatiquement ont les deux sections cochées après rechargement. Ils servent uniquement au rendu. Revoir ces options avant tout changement du niveau utilisé pour la collision.
 
-## Variante de l’arche dans Amberwood
+## Rendu du sentier et du moulin dans Amberwood
 
-[ArchPass.py](../Tools/ArchPass.py) s’exécute après les finitions sur la carte existante. Il réutilise la texture de masques `T_Woodland` et crée deux matériaux dans `Finish/Arch`. Il applique les matériaux sur les composants du niveau, sans réécrire les maillages. Le script retrouve les acteurs par leur libellé et régénère ses deux graphes à chaque application.
+[ArchPass.py](../Tools/ArchPass.py) s’exécute après les finitions sur la carte existante. Il réutilise la texture de masques `T_Woodland` et applique quatre matériaux du dossier `Finish/Arch` aux composants du niveau, sans réécrire les maillages. Le script retrouve les acteurs par leur libellé et conserve le matériau de l’arche si celui-ci est déjà appliqué.
 
-- `M_ArchTrail` conserve le sol d’origine en dehors de la zone. La zone s’étend progressivement de X = 1 à 29 m, jusqu’à 9 m de l’axe du chemin. Elle atteint sa pleine intensité entre 7,5 et 22,5 m à moins de 4 m du centre. Le motif utilise des cellules d’environ 8 × 7 cm. Le calcul du motif supplémentaire est évité hors zone.
+- `M_ArchTrail` applique le motif de terre sur le sentier entier. Les cellules mesurent environ 8 × 7 cm. L’effet est complet à moins de 4 m de l’axe et s’estompe jusqu’à 9 m. La terre laisse place à la mousse derrière le moulin. Une teinte plus sombre à X = 71,3 m et Y = 1,82 m renforce le contact du chêne avec la pente. Revoir ce repère si l’arbre est déplacé.
 - `M_ArchStone` utilise une projection par face dans le repère local, des cellules de 5 cm, les couleurs des sommets et une émission sur les ornements. Les deux matériaux utilisent les dérivées des coordonnées avant discrétisation pour choisir les niveaux de texture et atténuer la grille en vue rasante ou lointaine.
-- `Arch_Shade` est un volume de post-traitement local centré à X = 14 m. Le fondu s’étend sur 7,4 m. `Arch_Ember` est un point lumineux sans ombres, de rayon 3,65 m avec extinction à 17,5 m. Le premier réverbère et la seconde trouée de lumière sont ajustés. Aucun changement de la configuration globale.
+- `M_MillHouse` projette la texture autour de la tour. Les couleurs des sommets et la hauteur séparent les joints de pierre, l’enduit, la frise et les fenêtres. La lumière près des vitres vient du matériau. `M_TrailTimber` utilise le même grain pour les barrières et garde une légère variation de l’éclat des lanternes.
+- `Arch_Shade` est centré à X = 19 m. Il couvre le sentier jusqu’à X = 38,3 m, avec un fondu sur les 14,6 m suivants. `Arch_Ember` garde sa portée de 3,65 m et son extinction à 17,5 m. Les quatre lanternes réutilisent leurs lumières locales sans ombres. Aucun changement de la configuration globale.
 
 Avec les variables du README, la commande suivante vérifie la carte enregistrée. Enlever `-CheckArch` uniquement pour appliquer la variante et sauvegarder le niveau.
 

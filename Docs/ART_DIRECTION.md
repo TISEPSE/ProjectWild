@@ -18,7 +18,9 @@ Baptiste a précisé cette priorité le 19 décembre 2026. La [fiche Steam de Gu
 
 Les pierres prennent une teinte d’ardoise et les ornements ressortent sur les bannières. Une lumière ambrée éclaire le pilier droit. Le passage est plus sombre que la clairière. Sur le premier essai, le sol formait un damier trop marqué. La variante jouable réintroduit une partie de la terre d’origine entre les motifs. Les [matériaux et l’éclairage](ARCHITECTURE.md) sont propres à ProjectWild.
 
-À revoir en jouant dans les deux sens, au clavier-souris et à la manette. Examiner le scintillement de la terre, la transition entre les zones de lumière et les contours du Scout près des racines. Le choix du rendu définitif reste ouvert.
+**Du sous-bois au moulin.** Baptiste confirme que le rendu de l’arche correspond à la direction recherchée. La [montée](Amberwood/ApresMontee.png) reprend le grain de la terre et du bois. La lumière revient progressivement sur la clairière. Sur le [moulin](Amberwood/ApresMoulin.png), la frise rouge et or rappelle les losanges des bannières. Les fenêtres ambrées se détachent de la pierre froide.
+
+À revoir en jouant dans les deux sens, au clavier-souris et à la manette. Examiner le scintillement de la terre, la transition entre les zones de lumière et les contours du Scout près des racines.
 
 ## Vérifier l’intégration dans le décor
 

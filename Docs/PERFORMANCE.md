@@ -220,6 +220,21 @@ Sur les deux derniers contrôles au clavier, le temps GPU moyen passe de 5,469 �
 
 Les CSV restent dans `ProjectWild/Saved/Profiling/CSV` sous chaque paquet. Noms au format `Profile(20261219_HHMMSS).csv`. Dans l’ordre du tableau, les heures sont `004637`, `004807`, `004942` et `005115`.
 
+## Sentier prolongé jusqu’au moulin le 19 décembre 2026
+
+Paquet Windows Development `f684f75` sur le PC cible. Les [tests automatisés](ARCHITECTURE.md) ont effectué trois allers-retours par commande en 1 920 × 1 080 à 100 %, son et VSync coupés, fenêtre demandée masquée. Première boucle incluse, aucune capture d’écran ni pas fixe pendant la mesure.
+
+| Entrée simulée | Durée | Images | FPS moyens | GPU moyen | 99ᵉ centile | Pic | Plus de 8,33 ms | Plus de 16,67 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clavier | 80,082 s | 13 623 | 170,11 | 5,615 ms | 7,19 ms | 19,10 ms | 16 | 1 |
+| Stick | 80,088 s | 13 695 | 171,00 | 5,586 ms | 7,13 ms | 10,82 ms | 16 | 0 |
+
+**Le minimum de 120 FPS reste à atteindre.** Sur 27 318 images, 32 dépassent le budget. Les deux pics se produisent au retour, à X = 19,18 m au clavier et X = 42,98 m au stick. Les fenêtres des deux collectes restent sous le budget. Pics de mémoire physique de 1 027,5 et 1 136,9 Mo, mémoire GPU locale de 485,2 et 486,2 Mo.
+
+Pour la montée et le moulin, filtrer les images dont `View/PosX` est compris entre 3 800 et 6 000 cm dans les deux sens. Le temps GPU moyen passe de 5,389 et 5,307 ms sur les deux anciens essais clavier à 5,504 ms sur le nouveau. Au stick, il passe de 5,435 à 5,456 ms. Huit images dépassent le budget sur cette portion de la nouvelle version. Ces essais de sessions différentes ne suffisent pas à isoler le coût des matériaux.
+
+Fichiers locaux `Profile(20261219_120311).csv` et `Profile(20261219_120440).csv` dans `Saved/Packages/f684f75/Windows/ProjectWild/Saved/Profiling/CSV`. Les comparaisons utilisent les fichiers `004637`, `005115` et `004807` du paquet `f09e8cd`.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

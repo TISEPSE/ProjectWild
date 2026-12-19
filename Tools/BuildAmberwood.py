@@ -181,7 +181,7 @@ def place(mesh,p=(0,0,0),yaw=0,scale=1,solid=True,shadow=True):
     a.set_actor_label(mesh.get_name())
     c=a.static_mesh_component
     c.set_static_mesh(mesh)
-    if mesh.get_name().startswith(("SM_WildGrass","SM_Fern")):
+    if mesh.get_name().startswith("SM_WildGrass"):
         c.set_editor_property("ld_max_draw_distance",2150.0)
     if mesh.get_name()=="SM_MossStone":
         c.set_editor_property("ld_max_draw_distance",6200.0)
@@ -330,22 +330,6 @@ def rocks():
     m.crown((-0.97,-0.29,0.15),(0.5,0.48,0.51),mul(stone,1.22),5)
     return m.save("MossStone",True)
 
-def fern():
-    m=Mesh()
-    for j in range(12):
-        a=j*2.4
-        l=rand(0.5,1.15)
-        h=rand(0.33,0.8)
-        col=mul((0.096,0.31,0.056),rand(0.58,1.28))
-        def q(t):
-            return radial(l*t,a,h*(2.5*t-1.9*t*t)-0.07)
-        m.tube([q(k/6) for k in range(7)],[0.014]*7,mul(col,1.4),3)
-        for k in range(1,10):
-            t=k/10
-            for s in (-1,1):
-                leaf(m,q(t),a+s*0.94,0.047*(1-0.61*t),0.255*(1-0.77*t),0.075,col)
-    return m.save("Fern")
-
 def tuft(idx):
     m=Mesh()
     tone=[(0.24,0.375,0.043),(0.135,0.268,0.037),(0.315,0.443,0.043)][idx]
@@ -372,7 +356,6 @@ def tuft(idx):
 def woodland():
     oaks=[oak(i) for i in range(4)]
     boulder=rocks()
-    frond=fern()
     grasses=[tuft(i) for i in range(3)]
     def plant(mesh,x,y,s,solid=True,shadow=True):
         place(mesh,(x,y,ground(x,y)),rand(0,360),s,solid,shadow)
@@ -385,12 +368,8 @@ def woodland():
             continue
         if all(hypot(x-a,y-b)>4.4 for a,b,c in trunks):
             trunks.append((x,y,rand(0.59,1.24)))
-    for i,(x,y,s) in enumerate(trunks):
+    for x,y,s in trunks:
         plant(oaks[choice([0,0,0,1,1,2,3])],x,y,s)
-        if i<11:
-            for k in range(7):
-                angle=rand(0,6.28)
-                plant(frond,x+1.66*cos(angle),y+1.66*sin(angle),rand(0.7,1.3),False)
     for i in range(230):
         x=rand(-9,69)
         y=rand(-19,19)
@@ -402,9 +381,7 @@ def woodland():
         x=rand(-6,65)
         d=choice([-1,1])*(width(x)+0.45+rand(0,1)**1.8*8.6)
         y=trail(x)+d
-        if abs(d)<2.8 and i%4==0:
-            plant(frond,x,y,rand(0.37,0.82),False)
-        else:
+        if abs(d)>=2.8 or i%4:
             plant(choice(grasses if i%5==0 else grasses[:2]),x,y,rand(0.72,1.45),False,False)
     m=Mesh()
     for i in range(970):
@@ -534,7 +511,7 @@ def scenery():
         a.static_mesh_component.set_visibility(False)
         a.set_actor_label("PrototypeBoundary")
 
-def hazel_leaf(m, origin, angle, length, width, rise, lean, color, lod):
+def broad_leaf(m, origin, angle, length, width, rise, lean, color, lod):
     def blade(t, side, height, light):
         middle = add(origin, radial(length*t, angle, rise*t+length*height))
         p = add(middle, radial(side*width, angle+pi/2, lean*side*width))
@@ -558,55 +535,7 @@ def hazel_leaf(m, origin, angle, length, width, rise, lean, color, lod):
         for a,b in zip(edge,edge[1:]):
             m.tri(a,b,ridge)
 
-
-def hazel(lod=0):
-    seed = random.Random(2735)
-    m = Mesh()
-    for i in range(16):
-        angle = i*2.39996 + seed.uniform(-0.15,0.15)
-        tier = i/15
-        radius = (1.21-0.98*tier) * seed.uniform(0.84,1.18)
-        height = (0.66+0.91*tier) * seed.uniform(0.89,1.13)
-        base = radial(radius*0.14, angle, -0.32)
-        fork = radial(radius*0.52, angle-0.16, height*0.51)
-        end = radial(radius, angle, height)
-        stem = [base,fork,end]
-        stem_color = (0.13,0.112,0.036)
-        for j in range(3):
-            for corner in range(3):
-                offset = radial([0.038,0.021,0.01][j],corner*2*pi/3)
-                m.point(add(stem[j],offset),mul(stem_color,0.5+j*0.22))
-            if j:
-                m.strip(len(m.v)-6,len(m.v)-3,3)
-        hue = seed.uniform(-0.02,0.022)
-        for j,t in enumerate([0.37,0.58,0.8,1]):
-            p = mix(base,fork,2*t) if t<0.5 else mix(fork,end,2*t-1)
-            shade = clamp((p[2]-0.18)/1.62)
-            color = mix((0.026,0.116,0.035),(0.196+hue,0.332,0.057),shade)
-            for k in range(3):
-                direction = angle+2*pi*k/3+j*2.88+seed.uniform(-0.24,0.24)
-                length = seed.uniform(0.36,0.55)*(1.08-0.21*tier)
-                width = length*seed.uniform(0.29,0.44)
-                rise = length*(seed.uniform(-0.41,0.18)+0.36*tier+0.18*(t-0.5))
-                lean = seed.uniform(-0.48,0.48)
-                tint = mul(color,seed.uniform(0.74,1.22))
-                if lod == 2 and j == 0:
-                    continue
-                hazel_leaf(m,p,direction,length,width,rise,lean,tint,lod)
-    return m
-
-
-def undergrowth():
-    shrub=hazel().save("Hazel")
-    for i in range(220):
-        x=rand(-8,69)
-        y=trail(x)+choice([-1,1])*rand(4.5,17)
-        scale=rand(0.57,1.57)
-        place(shrub,(x,y,ground(x,y)-0.25),rand(0,359),scale,False,False)
-    for i in range(55):
-        x=rand(-7,60)
-        y=trail(x)+choice([-1,1])*rand(2.85,4.7)
-        place(shrub,(x,y,ground(x,y)-0.17),rand(0,359),rand(0.29,0.63),False,False)
+def settle():
     for a in u.GameplayStatics.get_all_actors_of_class(world,u.StaticMeshActor):
         c=a.static_mesh_component
         name=c.static_mesh.get_name()
@@ -615,9 +544,7 @@ def undergrowth():
             c.set_cast_shadow(abs(p.y)<1050 and p.x<6500)
             p.z-=min(110,24+max(0,abs(p.y)-700)*0.064)
             a.set_actor_location(p,False,True)
-        if name=="SM_Hazel":
-            c.set_editor_property("ld_max_draw_distance",3300.0)
-        if name.startswith(("SM_Fern","SM_WildGrass","SM_MossStone")):
+        if name.startswith(("SM_WildGrass","SM_MossStone")):
             p.z-=max(0,abs(p.y)-280)*0.015
             a.set_actor_location(p,False,True)
 
@@ -637,7 +564,7 @@ def clear_roots():
             actor.set_actor_location(p,False,True)
         if name=="SM_MossStone":
             stones.append((p.x/100,p.y/100,1.38*actor.get_actor_scale3d().x))
-        if name.startswith(("SM_Fern","SM_WildGrass","SM_Hazel")):
+        if name.startswith("SM_WildGrass"):
             plants.append(actor)
     entrance=[(x,y,r*1.28) for x,y,r in oaks if 4<x<6 and abs(y)<5]
     pillars=[(16+side*0.64,trail(16)+side*2.78,1.14) for side in (-1,1)]
@@ -648,11 +575,7 @@ def clear_roots():
             move_plant(actor,p.x/100,p.y/100,obstacles,clearances,obstacles is landmarks)
 
 def move_plant(actor,x,y,obstacles,clearances,near_landmarks):
-    name=actor.static_mesh_component.static_mesh.get_name()
-    radius=0.86 if name=="SM_Fern" else 1.15 if name=="SM_Hazel" else 0.42
-    radius*=actor.get_actor_scale3d().x
-    if near_landmarks and name=="SM_Hazel":
-        radius*=1.9
+    radius=0.42*actor.get_actor_scale3d().x
     distance,ox,oy,limit=min((hypot(x-a,y-b)-r-radius,a,b,r+radius) for a,b,r in obstacles)
     if distance>=-0.001:
         return
@@ -666,7 +589,7 @@ def move_plant(actor,x,y,obstacles,clearances,near_landmarks):
             continue
         if any(hypot(px-a,py-b)<r+radius-0.001 for a,b,r in clearances):
             continue
-        z=ground(px,py)-(0.21 if name=="SM_Hazel" else max(0,abs(py)-2.8)*0.015)
+        z=ground(px,py)-max(0,abs(py)-2.8)*0.015
         actor.set_actor_location(V(px*100,py*100,z*100),False,True)
         return
     if near_landmarks:
@@ -734,7 +657,7 @@ if __name__=="__main__":
     arch()
     mill()
     scenery()
-    undergrowth()
+    settle()
     clear_roots()
     setup()
     if not u.EditorLoadingAndSavingUtils.save_map(world,target):

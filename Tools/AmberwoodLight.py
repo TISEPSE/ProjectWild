@@ -89,16 +89,15 @@ return 0.055 + 0.69 * smoothstep(-0.82,1.14,a*0.6+b+c*0.42);
     return finish(mat)
 
 
-def vegetation(shrub=False):
-    mat = material("M_Hazel" if shrub else "M_MeadowBreeze")
+def vegetation():
+    mat = material("M_MeadowBreeze")
     mat.set_editor_property("used_with_instanced_static_meshes", True)
     tint = node(mat, "VertexColor", -880, -400)
     connect(tint, P.MP_BASE_COLOR)
-    bounce = "float3(0.125,0.127,0.085)" if shrub else "float3(0.042,0.043,0.022)"
-    fill = shader(mat, "Leaf bounce", {"Tint": tint}, "return Tint.rgb * " + bounce + ";", -400)
+    fill = shader(mat, "Leaf bounce", {"Tint": tint}, "return Tint.rgb * float3(0.042,0.043,0.022);", -400)
     connect(fill, P.MP_EMISSIVE_COLOR)
     rough = node(mat, "Constant", -440, -205)
-    rough.set_editor_property("r", 0.94 if shrub else 0.87)
+    rough.set_editor_property("r", 0.87)
     connect(rough, P.MP_ROUGHNESS)
     pivot = node(mat, "TransformPosition", -860, 0)
     pivot.set_editor_property("transform_source_type", u.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_INSTANCE)
@@ -108,16 +107,10 @@ def vegetation(shrub=False):
     inputs = {"Pivot": pivot, "Pos": node(mat, "WorldPosition", -860, 405),
               "Fade": node(mat, "PerInstanceFadeAmount", -860, 220),
               "Seed": node(mat, "PerInstanceRandom", -860, 810)}
-    mat.set_editor_property("dithered_lod_transition", shrub)
+    mat.set_editor_property("dithered_lod_transition", False)
     transition = """
 float keep = smoothstep(0.035 + Seed*0.10, 0.86 + Seed*0.14, Fade);
 """
-    if shrub:
-        sink = shader(mat, "Distant shrub", inputs, transition + """
-return (Pivot-Pos)*(1-keep);
-""")
-        connect(sink, P.MP_WORLD_POSITION_OFFSET)
-        return finish(mat)
     inputs["Clock"] = node(mat, "Time", -860, 630)
     sway = shader(mat, "Sheltered breeze", inputs, transition + """
 float2 p = Pos.xy * 0.01;
@@ -329,13 +322,11 @@ def apply(world):
     pools(placed)
     pollen(placed)
     breeze = vegetation()
-    if assets.does_asset_exist(folder + "/M_Hazel"):
-        vegetation(True)
     glass = lanterns()
     count = 0
     for actor in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor):
         mesh = actor.static_mesh_component
-        if mesh.static_mesh.get_name().startswith(("SM_WildGrass", "SM_Fern")):
+        if mesh.static_mesh.get_name().startswith("SM_WildGrass"):
             mesh.set_material(0, breeze)
             count += 1
         elif mesh.static_mesh.get_name() in ("SM_Wayside", "SM_Windmill"):

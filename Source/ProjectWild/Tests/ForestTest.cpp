@@ -53,7 +53,7 @@ void CheckForestCollisions(FAutomationTestBase& Test, UWorld* World, const UCaps
                 bCheckedLeftOak |= bLeftOak;
             }
         }
-        else if (Name.StartsWith(TEXT("SM_Fern")) || Name.StartsWith(TEXT("SM_WildGrass")) || Name == TEXT("SM_Hazel"))
+        else if (Name.StartsWith(TEXT("SM_WildGrass")))
         {
             ++IndividualPlants;
         }
@@ -150,53 +150,10 @@ public:
             return true;
         }
 
-        if (bCheckShrubs && !bShrubCaptured)
-        {
-            if (ShrubTime < 0)
-            {
-                FVector Eye;
-                FRotator View;
-                Player->GetActorEyesViewPoint(Eye, View);
-                double Best = TNumericLimits<double>::Max();
-                for (TActorIterator<AWildFoliageBatch> It(World); It; ++It)
-                {
-                    const auto* Mesh = It->Instances.Get();
-                    if (GetNameSafe(Mesh->GetStaticMesh()) != TEXT("SM_Hazel"))
-                    {
-                        continue;
-                    }
-                    Test.TestEqual(TEXT("Shrub detail levels"), Mesh->GetStaticMesh()->GetNumLODs(), 3);
-                    for (int32 Index = 0; Index < Mesh->GetInstanceCount(); ++Index)
-                    {
-                        FTransform Transform;
-                        if (!Mesh->GetInstanceTransform(Index, Transform, true))
-                        {
-                            continue;
-                        }
-                        const double Scale = Transform.GetScale3D().Z;
-                        const FVector Offset = Transform.TransformPosition(FVector(0, 0, 90)) - Eye;
-                        if (Offset.Size() > Scale*175 && Offset.Size()/Scale < Best)
-                        {
-                            Best = Offset.Size()/Scale;
-                            View = Offset.Rotation();
-                        }
-                    }
-                }
-                Test.TestTrue(TEXT("Nearby shrub for visual inspection"), Best < 1000);
-                PC->SetControlRotation(View);
-                ShrubTime = Now + 1.5;
-            }
-            if (Now >= ShrubTime)
-            {
-                FScreenshotRequest::RequestScreenshot(false);
-                bShrubCaptured = true;
-            }
-            return false;
-        }
         const FVector P = Player->GetActorLocation() / 100.0;
         if (StartTime < 0)
         {
-            if (bProfile && (bInspect || bCheckShrubs || bCapture))
+            if (bProfile && (bInspect || bCapture))
             {
                 Test.AddError(TEXT("Run visual checks separately from -ProfileForest"));
                 return true;
@@ -395,9 +352,6 @@ private:
     bool bReleaseSprintToggle = false;
     bool bWalkedLow = false;
     bool bReturning = false;
-    const bool bCheckShrubs = FParse::Param(FCommandLine::Get(), TEXT("CheckShrubs"));
-    bool bShrubCaptured = false;
-    double ShrubTime = -1;
     const bool bCapture = FParse::Param(FCommandLine::Get(), TEXT("CaptureForest"));
     const bool bProfile = FParse::Param(FCommandLine::Get(), TEXT("ProfileForest"));
     const bool bGamepad = FParse::Param(FCommandLine::Get(), TEXT("ForestPad"));

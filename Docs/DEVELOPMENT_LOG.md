@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Suppression des fichiers de fougère et de noisetier
+
+Avec l’accord de Baptiste, `SM_Fern`, `M_Fern`, `SM_Hazel` et `M_Hazel` sont supprimés par l’outil Unreal après contrôle de l’absence de références. `BuildAmberwood.py` ne génère et ne place plus ni fougère ni noisetier, `AmberwoodLight.py` ne crée plus que le matériau de l’herbe et `StreamAmberwood.py` perd `-HazelOnly`, `-RemovePlants` et `-CheckRemoved`. La fonction de feuille réutilisée par `FinishAmberwood.py` devient `broad_leaf`. `Tools/ThinMillHedge.py`, propre aux noisetiers du moulin, est supprimé. Le test de traversée perd `-CheckShrubs`. Une reconstruction depuis une carte vierge donnerait une répartition aléatoire de l’herbe différente de la carte versionnée.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. `-CheckVisibility` (889 touffes) et `-CheckAmberwood` réussis, sans référence manquante. Dans UnrealEditor-Cmd, traversée avec inspection à 45 Hz fixes et `ProjectWild.Player.Movement` à 60 Hz fixes réussis. Forêt relancée en mode jeu séparé pour Baptiste. Aucune mesure de FPS.
+
 ## 19 décembre 2026 — Forêt sans noisetiers
 
 Après le dégagement du sentier, Baptiste trouve encore les noisetiers gênants et demande leur retrait complet. `-RemovePlants` retire les 185 noisetiers restants et remplace `-RemoveFerns`, `-ClearTrail` et leurs contrôles. Le sous-niveau 8 ne contenait que des noisetiers et reste vide, le contrôle l’accepte. `-CheckRemoved` réussi, `-CheckVisibility` retrouve 889 touffes d’herbe. Traversée avec inspection réussie dans UnrealEditor-Cmd à 45 Hz fixes, 6, 7 puis 6 secteurs. Aucune mesure de FPS. Forêt relancée en mode jeu séparé pour Baptiste. Les deux éléments ProjectWild du Bureau étaient des raccourcis déjà retirés.

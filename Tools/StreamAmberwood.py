@@ -14,12 +14,7 @@ cell_width = 1000
 origin = -1200
 margin = 3950
 rock_distance = 6200.0
-removed_plants = ("SM_Fern", "SM_Hazel")
-
-
-def visibility_range(comp):
-    shrub = comp.static_mesh.get_name() == "SM_Hazel"
-    return (2400, 3650) if shrub else (2000, 3550)
+grass_range = (2000, 3550)
 
 
 def refresh_visibility(world, check=False):
@@ -72,22 +67,21 @@ def refresh_visibility(world, check=False):
             if check:
                 distances = tuple(comp.get_editor_property("instance_" + key + "_cull_distance")
                                   for key in ("start", "end"))
-                if distances != visibility_range(comp) or distances[1] >= margin:
+                if distances != grass_range or distances[1] >= margin:
                     raise RuntimeError(f"{path} unexpected distances {distances}")
             else:
                 comp.modify()
-                comp.set_cull_distances(*visibility_range(comp))
+                comp.set_cull_distances(*grass_range)
         if not check and not u.EditorLoadingAndSavingUtils.save_map(cell, path):
             raise RuntimeError(path)
         print("PW_VISIBILITY", index, len(batches))
     if check:
-        for path in ("Finish/M_OakBark", "Finish/M_OakCrown", "Atmosphere/M_Hazel"):
+        for path in ("Finish/M_OakBark", "Finish/M_OakCrown"):
             if not u.load_asset(forest.art + "/" + path).get_editor_property("dithered_lod_transition"):
                 raise RuntimeError(path)
         print("PW_VERIFIED", plants)
         return
-    for shrub in (False, True):
-        lighting.vegetation(shrub)
+    lighting.vegetation()
     for name in ("M_OakBark", "M_OakCrown"):
         mat = u.load_asset(forest.art + "/Finish/" + name)
         mat.set_editor_property("dithered_lod_transition", True)
@@ -100,7 +94,7 @@ def collect(world):
     for actor in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor):
         comp = actor.static_mesh_component
         name = comp.static_mesh.get_name()
-        if not name.startswith(("SM_WildGrass", "SM_Fern", "SM_Hazel")):
+        if not name.startswith("SM_WildGrass"):
             continue
         if comp.get_collision_enabled() != u.CollisionEnabled.NO_COLLISION:
             raise RuntimeError("Unexpected blocking plant " + name)
@@ -123,57 +117,18 @@ def make_volume(index, center):
     return volume
 
 
-def make_batch(index, center, name, transforms, materials):
+def make_batch(index, center, name, transforms, material):
     actor = forest.actors.spawn_actor_from_class(u.WildFoliageBatch, u.Vector(center,0,0))
     actor.set_actor_label("Cell_" + str(index) + "_" + name)
     comp = actor.instances
     mesh = u.load_asset(forest.art + "/" + name)
     comp.set_static_mesh(mesh)
-    shrub = name == "SM_Hazel"
-    comp.set_material(0, materials[shrub])
-    comp.set_cull_distances(*visibility_range(comp))
+    comp.set_material(0, material)
+    comp.set_cull_distances(*grass_range)
     comp.add_instances(transforms, False, True, False)
     if comp.get_instance_count() != len(transforms):
         raise RuntimeError(name)
     return actor
-
-
-def shrub_levels():
-    mesh = u.load_asset(forest.art + "/SM_Hazel")
-    mat = u.load_asset(lighting.folder + "/M_Hazel")
-    subsystem = u.get_default_object(u.StaticMeshEditorSubsystem)
-    options = u.StaticMeshReductionOptions()
-    options.auto_compute_lod_screen_size = False
-    settings = []
-    for size in (1.0, 0.31, 0.17):
-        reduction = u.StaticMeshReductionSettings()
-        reduction.screen_size = size
-        reduction.percent_triangles = 1.0
-        settings.append(reduction)
-    options.reduction_settings = settings
-    subsystem.set_lods_with_notification(mesh, options, True)
-    for index in range(3):
-        source = forest.hazel(index)
-        dynamic = u.DynamicMesh()
-        source.append(dynamic, 0)
-        dynamic.set_per_face_normals()
-        edit = u.GeometryScriptCopyMeshToAssetOptions()
-        edit.enable_recompute_tangents = True
-        edit.replace_materials = index == 0
-        edit.new_materials = [mat]
-        edit.new_material_slot_names = ["Hazel"]
-        lod = u.GeometryScriptMeshWriteLOD()
-        lod.lod_index = index
-        _, result = u.GeometryScript_AssetUtils.copy_mesh_to_static_mesh(dynamic, mesh, edit, lod, False)
-        if result != u.GeometryScriptOutcomePins.SUCCESS or mesh.get_num_sections(index) != 1:
-            raise RuntimeError("Failed to build shrub level " + str(index))
-        print("PW_HAZEL", index, len(source.f))
-    lighting.save(mesh)
-
-
-def detail_levels():
-    shrub_levels()
-    oak_levels()
 
 
 def oak_levels():
@@ -203,29 +158,9 @@ def oak_levels():
         print("PW_LOD", name, list(subsystem.get_lod_screen_sizes(mesh)))
 
 
-def removed_batches(world, path):
-    return [b for b in u.GameplayStatics.get_all_actors_of_class(world, u.WildFoliageBatch)
-            if b.instances.static_mesh.get_name() in removed_plants and b.get_path_name().startswith(path + ".")]
-
-
-def remove_plants(check):
-    removed = 0
-    for path in [forest.target] + [prefix + str(index) for index in range(9)]:
-        world = u.EditorLoadingAndSavingUtils.load_map(path)
-        batches = removed_batches(world, path)
-        if batches and check:
-            raise RuntimeError("Removed plants left in " + path)
-        if batches:
-            removed += sum(b.instances.get_instance_count() for b in batches)
-            if not forest.actors.destroy_actors(batches) or not u.EditorLoadingAndSavingUtils.save_map(world, path):
-                raise RuntimeError(path)
-    print("PW_REMOVED_PLANTS", removed)
-
-
 def convert(world):
     groups, plants = collect(world)
-    dropped = sum(len(meshes.pop(name, [])) for meshes in groups.values() for name in removed_plants)
-    materials = {kind: lighting.vegetation(kind) for kind in (False, True)}
+    material = lighting.vegetation()
     volumes = {}
     for index in sorted(groups):
         center = origin + (index+0.5)*cell_width
@@ -245,13 +180,13 @@ def convert(world):
         stream.set_editor_property("initially_visible", initial)
         u.EditorLevelUtils.make_level_current(stream)
         for name, transforms in sorted(meshes.items()):
-            batch = make_batch(index, center, name, transforms, materials)
+            batch = make_batch(index, center, name, transforms, material)
             if batch.get_level() != stream.get_loaded_level():
                 raise RuntimeError("Wrong level " + batch.get_level().get_path_name())
         print("PW_CELL", index, len(meshes), initial, volumes[index].get_actor_bounds(False)[1].x)
     all_batches = u.GameplayStatics.get_all_actors_of_class(world, u.WildFoliageBatch)
     count = sum(a.instances.get_instance_count() for a in all_batches)
-    if count != len(plants) - dropped:
+    if count != len(plants):
         raise RuntimeError("Instance count mismatch " + str(count))
     if not forest.actors.destroy_actors(plants):
         raise RuntimeError("Could not replace the original plants")
@@ -264,22 +199,14 @@ if __name__ == "__main__":
     level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
     if not level:
         raise RuntimeError(forest.target)
-    if "-removeplants" in u.SystemLibrary.get_command_line().lower():
-        remove_plants(False)
-    elif "-checkremoved" in u.SystemLibrary.get_command_line().lower():
-        remove_plants(True)
-    elif "-checkvisibility" in u.SystemLibrary.get_command_line().lower():
+    if "-checkvisibility" in u.SystemLibrary.get_command_line().lower():
         refresh_visibility(level, check=True)
     elif "-visibilityonly" in u.SystemLibrary.get_command_line().lower():
         refresh_visibility(level)
-    elif "-hazelonly" in u.SystemLibrary.get_command_line().lower():
-        lighting.vegetation(True)
-        shrub_levels()
     else:
         if "-detailsonly" in u.SystemLibrary.get_command_line().lower():
-            lighting.vegetation(False)
-            lighting.vegetation(True)
+            lighting.vegetation()
         else:
             convert(level)
-        detail_levels()
+        oak_levels()
     print("PW_DETAILS", "Ready")

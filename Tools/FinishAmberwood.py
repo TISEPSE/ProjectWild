@@ -175,7 +175,7 @@ def meadow_sprig(mesh, p, a, height):
     mesh.tube([p, mid, top], [0.009, 0.006, 0.004], stem, 3, False)
     for i in range(5):
         origin = f.mix(p, mid, 0.32+i*0.16)
-        f.hazel_leaf(mesh, origin, a+i*2.4, 0.142, 0.046, 0.061, 0.14, stem, 1)
+        f.broad_leaf(mesh, origin, a+i*2.4, 0.142, 0.046, 0.061, 0.14, stem, 1)
     for i in range(3):
         angle = a+i*2.4
         bud = f.mix(mid, top, 0.46+i*0.27)
@@ -206,7 +206,7 @@ def trail_details(terrain):
                 p = ground(px, py, 0.003)
                 end = f.add(p, f.radial(2*r, a))
                 rise = ground(*end[:2], 0.005)[2]-p[2]
-                f.hazel_leaf(mesh, p, a, 2*r, 0.65*r, rise, pick(-0.16, 0.16), color, 0)
+                f.broad_leaf(mesh, p, a, 2*r, 0.65*r, rise, pick(-0.16, 0.16), color, 0)
             else:
                 tint = f.mix((0.115, 0.104, 0.092), (0.38, 0.29, 0.19), rng.random())
                 p = ground(px, py, -r*0.12)

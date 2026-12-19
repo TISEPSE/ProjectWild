@@ -33,6 +33,8 @@ def material(name, domain=None, additive=False, directory=None):
         mat.set_editor_property("material_domain", domain)
     else:
         mat.set_editor_property("two_sided", True)
+        if name in ("M_OakBark", "M_OakCrown"):
+            mat.set_editor_property("dithered_lod_transition", True)
     if additive:
         mat.set_editor_property("blend_mode", u.BlendMode.BLEND_ADDITIVE)
         mat.set_editor_property("shading_model", u.MaterialShadingModel.MSM_UNLIT)
@@ -104,21 +106,25 @@ def vegetation(shrub=False):
     if not M.connect_material_expressions(node(mat, "Constant3Vector", -1280, 0), "", pivot, ""):
         raise RuntimeError("Missing plant pivot")
     inputs = {"Pivot": pivot, "Pos": node(mat, "WorldPosition", -860, 405),
-              "Fade": node(mat, "PerInstanceFadeAmount", -860, 220)}
+              "Fade": node(mat, "PerInstanceFadeAmount", -860, 220),
+              "Seed": node(mat, "PerInstanceRandom", -860, 810)}
+    mat.set_editor_property("dithered_lod_transition", shrub)
+    transition = """
+float keep = smoothstep(0.035 + Seed*0.10, 0.86 + Seed*0.14, Fade);
+"""
     if shrub:
-        sink = shader(mat, "Distant shrub", inputs, """
-return (Pivot-Pos)*(1-smoothstep(0,0.87,Fade));
+        sink = shader(mat, "Distant shrub", inputs, transition + """
+return (Pivot-Pos)*(1-keep);
 """)
         connect(sink, P.MP_WORLD_POSITION_OFFSET)
         return finish(mat)
     inputs["Clock"] = node(mat, "Time", -860, 630)
-    sway = shader(mat, "Sheltered breeze", inputs, """
+    sway = shader(mat, "Sheltered breeze", inputs, transition + """
 float2 p = Pos.xy * 0.01;
 float height = saturate((Pos.z-Pivot.z) * 0.021);
 float wave = sin(dot(p,float2(1.05,0.63)) - Clock*1.56);
 float gust = sin(dot(p,float2(0.31,-0.48)) - Clock*0.72);
 float bend = height*height * (1.7*wave + 1.15*gust + 0.53*sin(3.9*p.y-Clock*2.35));
-float keep = smoothstep(0,0.9,Fade);
 return (Pivot-Pos)*(1-keep) + keep*float3(0.84*bend,0.62*bend,-0.032*bend*bend);
 """)
     connect(sway, P.MP_WORLD_POSITION_OFFSET)

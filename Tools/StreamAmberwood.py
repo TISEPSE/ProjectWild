@@ -12,7 +12,64 @@ import AmberwoodLight as lighting
 prefix = "/Game/ProjectWild/Maps/Amberwood/L_Undergrowth_"
 cell_width = 1000
 origin = -1200
-margin = 3700
+margin = 3400
+
+
+def visibility_range(comp):
+    shrub = comp.static_mesh.get_name() == "SM_Hazel"
+    return (2000, 3000) if shrub else (1450, 2850)
+
+
+def refresh_visibility(world, check=False):
+    volumes = [v for v in u.GameplayStatics.get_all_actors_of_class(world, u.LevelStreamingVolume)
+               if v.get_actor_label().startswith("UndergrowthVolume_")]
+    if len(volumes) != 9:
+        raise RuntimeError("Unexpected streaming volumes")
+    for volume in volumes:
+        extent = volume.get_actor_bounds(False)[1].x
+        if check:
+            if abs(extent - (cell_width/2 + margin)) > 1:
+                raise RuntimeError(f"Unexpected volume extent {extent}")
+            continue
+        scale = volume.get_actor_scale3d()
+        scale.x *= (cell_width/2 + margin) / extent
+        volume.modify()
+        volume.set_actor_scale3d(scale)
+    if not check and not u.EditorLoadingAndSavingUtils.save_map(world, forest.target):
+        raise RuntimeError(forest.target)
+    plants = 0
+    for index in range(len(volumes)):
+        path = prefix + str(index)
+        cell = u.EditorLoadingAndSavingUtils.load_map(path)
+        batches = u.GameplayStatics.get_all_actors_of_class(cell, u.WildFoliageBatch)
+        if not batches:
+            raise RuntimeError(path)
+        for batch in batches:
+            comp = batch.instances
+            plants += comp.get_instance_count()
+            if check:
+                distances = tuple(comp.get_editor_property("instance_" + key + "_cull_distance")
+                                  for key in ("start", "end"))
+                if distances != visibility_range(comp) or distances[1] >= margin:
+                    raise RuntimeError(f"{path} unexpected distances {distances}")
+            else:
+                comp.modify()
+                comp.set_cull_distances(*visibility_range(comp))
+        if not check and not u.EditorLoadingAndSavingUtils.save_map(cell, path):
+            raise RuntimeError(path)
+        print("PW_VISIBILITY", index, len(batches))
+    if check:
+        for path in ("Finish/M_OakBark", "Finish/M_OakCrown", "Atmosphere/M_Hazel"):
+            if not u.load_asset(forest.art + "/" + path).get_editor_property("dithered_lod_transition"):
+                raise RuntimeError(path)
+        print("PW_VERIFIED", plants)
+        return
+    for shrub in (False, True):
+        lighting.vegetation(shrub)
+    for name in ("M_OakBark", "M_OakCrown"):
+        mat = u.load_asset(forest.art + "/Finish/" + name)
+        mat.set_editor_property("dithered_lod_transition", True)
+        lighting.finish(mat)
 
 
 def collect(world):
@@ -53,7 +110,7 @@ def make_batch(index, center, name, transforms, materials):
     shrub = name == "SM_Hazel"
     comp.set_material(0, materials[shrub])
     comp.set_cast_shadow(name == "SM_Fern")
-    comp.set_cull_distances(2650 if shrub else 1550, 3300 if shrub else 2150)
+    comp.set_cull_distances(*visibility_range(comp))
     comp.add_instances(transforms, False, True, False)
     if comp.get_instance_count() != len(transforms):
         raise RuntimeError(name)
@@ -166,7 +223,11 @@ if __name__ == "__main__":
     level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
     if not level:
         raise RuntimeError(forest.target)
-    if "-hazelonly" in u.SystemLibrary.get_command_line().lower():
+    if "-checkvisibility" in u.SystemLibrary.get_command_line().lower():
+        refresh_visibility(level, check=True)
+    elif "-visibilityonly" in u.SystemLibrary.get_command_line().lower():
+        refresh_visibility(level)
+    elif "-hazelonly" in u.SystemLibrary.get_command_line().lower():
         lighting.vegetation(True)
         shrub_levels()
     else:

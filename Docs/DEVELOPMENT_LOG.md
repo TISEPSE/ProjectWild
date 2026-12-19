@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 19 décembre 2026 — Transitions de végétation dans Amberwood
+
+Baptiste valide provisoirement le rendu et autorise la correction des apparitions devant le joueur. Les transitions des herbes et fougères passent de 6 à 14 m de largeur nominale, avec décalage par instance. Les noisetiers et les chênes utilisent un fondu entre niveaux de détail. Les volumes passent de 37 à 34 m de marge de chaque côté. Le déchargement suit la position pour préserver les demi-tours. La cause exacte des apparitions de chênes reste à confirmer.
+
+Génération Unreal sans erreur ni avertissement. Paquet Windows Development `Saved/Packages/AmberFade01/Windows` créé. Traversée automatisée réussie avant et après. Les cinq paires de captures montrent une bordure proche du rendu précédent. Au départ, au moulin et au retour, les deux versions chargent respectivement 5, 6 et 5 secteurs sur 9. Ces points de contrôle ne démontrent aucun gain de mémoire.
+
+Le contrôle Unreal `-CheckVisibility` retrouve 1 300 plantes après la retouche de la haie et vérifie les distances des 41 groupes, les volumes et les matériaux à fondu. Clavier simulé 166,10 FPS moyens, stick simulé 170,30 FPS. Deux dépassements du budget sur 17 941 images, au démarrage des mesures. Vérifier les apparitions à pied et en sprint, puis les demi-tours au clavier-souris et à la manette physiques.
+
 ## 19 décembre 2026 — Déplacement et marche du Scout
 
 - **TSK-14 et TSK-28 · b8fade3**. Huit Flipbooks de marche corrigés dans Unreal. [Comparer les appuis du Scout](Marche.html). Les illustrations et les animations de repos sont conservées. La caméra d’accroupissement, le freinage et les petites rotations au stick ont été ajustés sans modifier les commandes, les vitesses de pointe ou le champ de vision.

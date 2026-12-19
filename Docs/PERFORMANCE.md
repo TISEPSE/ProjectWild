@@ -303,6 +303,18 @@ Paquet Windows Development `b8fade3` à 1080p natif. Deux allers-retours sur le 
 
 **19 images sur 18 530 dépassent 8,33 ms.** La pointe clavier apparaît au retour vers X = 24,50 m et la pointe stick à l’aller vers X = 5,61 m. La cible de 120 FPS minimum reste à atteindre. Les mesures portent sur Amberwood, où le Scout est immobile. Elles ne mesurent ni le coût d’un groupe de marcheurs ni la précision de la rotation manuelle.
 
+## Végétation d’Amberwood le 19 décembre 2026
+
+Windows Development à 1 920 × 1 080, échelle 100 %. Deux allers-retours par série avec entrées simulées et caméra automatique. Même trajet et protocole que pour le Scout, sans capture pendant la mesure.
+
+| Paquet, entrée et CSV | FPS moyens | GPU moyen | 99e centile | Maximum | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| b8fade3 · clavier · 173105 | 173,62 | 5,503 ms | 6,64 ms | 8,24 ms | 0 / 9 261 |
+| AmberFade01 · clavier · 173438 | 166,10 | 5,757 ms | 7,01 ms | 9,92 ms | 1 / 8 859 |
+| AmberFade01 · stick · 173541 | 170,30 | 5,609 ms | 6,76 ms | 8,46 ms | 1 / 9 082 |
+
+Deux images sur 17 941 dépassent le budget sur AmberFade01, toutes deux au tout début des enregistrements. Aucune dans les fenêtres de demi-tour. Le coût GPU moyen au clavier augmente de 0,254 ms sur ces essais courts. Le minimum de 120 FPS reste à confirmer sur la durée.
+
 ## État initial de l’éditeur avant configuration
 
 Le journal de l’éditeur indique une qualité de niveau 3 pour les ombres, les reflets, l’éclairage global et l’anticrénelage. La résolution maximale des ombres est réglée sur 2048. Le brouillard volumétrique est autorisé et la qualité du flou de mouvement vaut 4. Les variables de qualité autorisent Lumen pour l’éclairage indirect et les reflets. Ces valeurs ne prouvent pas que chaque effet est rendu dans une scène.

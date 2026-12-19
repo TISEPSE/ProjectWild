@@ -39,6 +39,7 @@
 | 31. Diagnostic du deuxième aller | [Six traces Windows](PERFORMANCE.md) et douze allers-retours. Les attentes de visibilité méritent un essai ciblé. Aucun réglage modifié. |
 | 32. Requêtes de visibilité | [Comparaison temporaire sur huit allers-retours](PERFORMANCE.md). Réglage initial conservé. |
 | 33. Déplacement et marche du Scout | Freinage, visée au stick, transition de posture et [huit vues de marche](Marche.html). Les réglages restent à juger en main. |
+| 34. Végétation en mouvement | Transitions étalées par touffe, fondu entre les niveaux de détail et volumes de chargement resserrés. Vérifier en jeu la vue vers le moulin et les demi-tours avant le premier ennemi. |
 
 ## Priorité du premier prototype
 

@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 24 décembre 2026 — Demi-tours dans le sous-bois allégé
+
+Reprise sur `50026c1` sans réintroduire les plantes retirées. Traversée de la forêt en mode jeu séparé réussie au clavier simulé puis au stick simulé, six secteurs au départ, sept au moulin et six au retour. Arrêt après 10 cm et 15,4 cm respectivement. Voir les [mesures 1080p](PERFORMANCE.md). Chargement de L_Amberwood confirmé pour l’essai manuel. L’aspect en mouvement et les périphériques physiques restent à vérifier.
+
+Hub indisponible. Synchroniser ces résultats dans TSK-11 et les documents TEC-2, TEC-5 et TEC-6 à la reconnexion.
+
 ## 19 décembre 2026 — Suppression des fichiers de fougère et de noisetier
 
 Avec l’accord de Baptiste, `SM_Fern`, `M_Fern`, `SM_Hazel` et `M_Hazel` sont supprimés par l’outil Unreal après contrôle de l’absence de références. `BuildAmberwood.py` ne génère et ne place plus ni fougère ni noisetier, `AmberwoodLight.py` ne crée plus que le matériau de l’herbe et `StreamAmberwood.py` perd `-HazelOnly`, `-RemovePlants` et `-CheckRemoved`. La fonction de feuille réutilisée par `FinishAmberwood.py` devient `broad_leaf`. `Tools/ThinMillHedge.py`, propre aux noisetiers du moulin, est supprimé. Le test de traversée perd `-CheckShrubs`. Une reconstruction depuis une carte vierge donnerait une répartition aléatoire de l’herbe différente de la carte versionnée.

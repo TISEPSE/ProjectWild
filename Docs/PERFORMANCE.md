@@ -6,6 +6,17 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Sous-bois allégé le 24 décembre 2026
+
+UnrealEditor-Cmd en mode jeu séparé sur `50026c1`, en 1 920 × 1 080 à 100 %, sans VSync ni pas fixe. Un aller-retour par entrée simulée, caméra automatique, environ 26,65 s par série. Aucun paquet Windows créé.
+
+| Entrée et CSV | FPS moyens | GPU moyen | 99e centile | Maximum | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clavier · 204347 | 160,42 | 5,95 ms | 7,72 ms | 14,08 ms | 12 / 4 275 |
+| Stick · 204440 | 170,05 | 5,62 ms | 7,05 ms | 10,50 ms | 2 / 4 533 |
+
+Le maximum de chaque série correspond à la première image enregistrée. Sur les 31 images centrées sur le changement de signe de `View/ForwardX` au moulin, le maximum atteint 6,84 ms au clavier et 6,29 ms au stick. Ces mesures ne détectent pas les apparitions visuelles. Les 14 dépassements sur 8 808 images empêchent de confirmer le minimum de 120 FPS.
+
 ## Premier relevé du 17 décembre 2026
 
 Carte `L_Movement`, profil initial, mode jeu d’UnrealEditor-Cmd en Development, fenêtre de 1920 × 1080, échelle de rendu 100 %, VSync désactivée. Le test automatisé a déclenché le profileur CSV pendant ses actions après le chargement, sans pas fixe. Le parcours comprend deux repositionnements du personnage.

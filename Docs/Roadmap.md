@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Vision du jeu](Vision.md)
 
-## État au 19 décembre 2026
+## État au 24 décembre 2026
 
 | Étape | Résultat |
 | --- | --- |
@@ -45,8 +45,9 @@
 | 37. Fougères lointaines et manette | Fougères dans le niveau principal jusqu’à environ 50 m, stick droit inversé verticalement et sprint à bascule à la manette. Paquet `Fern02`. |
 | 38. Forêt sans fougères | Fougères retirées à la demande de Baptiste, gênantes quand on les traverse. Paquet `NoFern01`. |
 | 39. Sous-bois allégé | Noisetiers retirés à la demande de Baptiste, après un premier dégagement du sentier. Fichiers et génération des fougères et noisetiers supprimés. Il reste 889 touffes d’herbe. Essai en mode jeu séparé, sans paquet. |
+| 40. Demi-tours en 1080p | [Deux trajets simulés](PERFORMANCE.md) réussis le 24 décembre en mode jeu séparé. Aucun dépassement sur les 62 images autour des deux rotations. Contrôle visuel en main à faire. |
 
-Prochain contrôle en mode jeu séparé en 1080p, au clavier-souris puis à la manette via Steam Input. Vérifier l’approche des fougères, la réapparition des plantes en demi-tour et isoler les saccades du premier passage avant le bilan de traversée.
+Prochain contrôle en mode jeu séparé en 1080p, au clavier-souris puis à la manette via Steam Input. Observer les touffes d’herbe en avançant et les chênes en demi-tour. Isoler les saccades du premier passage avant le bilan de traversée.
 
 ## Priorité du premier prototype
 

@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 24 décembre 2026 — Contrôle des secteurs et reconnexion au Hub
+
+Accès au Hub rétabli via Tailscale. Reprise des mises à jour en attente du 24 décembre sur AIW-2, TSK-11, TSK-18, TSK-23 et les documents techniques. Les anciennes mentions d’indisponibilité ci-dessous décrivent les sessions précédentes.
+
+Le test de traversée contrôle désormais les secteurs chargés et visibles à chaque passage. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. En mode jeu séparé 1080p sans Python à 45 Hz fixes, trois allers-retours réussis au clavier simulé et trois au stick simulé. Ces essais ne mesurent pas les performances.
+
+En réactivant uniquement pour le contrôle négatif les réglages incrémentaux du relevé 222110, le test signale correctement les secteurs 7 et 8 manquants au troisième passage au moulin, avec cinq secteurs chargés au lieu de sept. Le personnage termine le trajet mais le test échoue comme prévu. Écarter le relevé 225539 des comparaisons de performance. Les réglages de jeu restent inchangés.
+
 ## 24 décembre 2026 — Réduction des pointes de nettoyage en mode jeu
 
 Trois séries de cinq allers-retours au clavier simulé. Le lancement sans Python réduit la plus longue image proche des collectes de 26,65 à 9,47 ms. La [variante incrémentale](PERFORMANCE.md) est écartée pour des problèmes de chargement. Le guide recommande désormais `-DisablePython` uniquement pour jouer depuis l’éditeur. Forêt rouverte en 1080p avec ce paramètre vérifié. Aucun réglage moteur permanent modifié. Pas de nouvelle mesure à la manette ou dans un paquet Windows.

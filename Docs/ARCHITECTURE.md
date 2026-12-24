@@ -97,7 +97,9 @@ Pour reconstruire depuis une carte vierge, exécuter dans l’ordre `BuildAmberw
 
 Les chênes utilisent la réduction native d’Unreal. Le ciel de cette scène est fixe et la Sky Light ne le recapture plus en continu.
 
-Le test `ProjectWild.Forest.Traverse` journalise les secteurs chargés et les instances actives au départ et au moulin. Ajouter `-ForestReturn` pour faire demi-tour et vérifier que les mêmes secteurs reviennent au départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
+Le test `ProjectWild.Forest.Traverse` vérifie les neuf sous-niveaux déclarés. À chaque passage, il exige que les secteurs 0 à 5 au départ et 2 à 8 au moulin soient chargés et visibles. Ces plages découlent du tracé et de la marge de 39,5 m. Le secteur 8 reste contrôlé même sans végétation. Un échec indique le nom du secteur et le point de contrôle. Recalculer les plages si le découpage ou le parcours change.
+
+Ajouter `-ForestReturn` pour vérifier que les mêmes secteurs reviennent au départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
 
 ### Parcours répétés et inspection visuelle
 

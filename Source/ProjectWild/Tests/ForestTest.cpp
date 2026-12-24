@@ -63,9 +63,16 @@ void CheckForestCollisions(FAutomationTestBase& Test, UWorld* World, const UCaps
     Test.TestEqual(TEXT("Individual plants outside batches"), IndividualPlants, 0);
 }
 
-TSet<FName> CheckForestCells(FAutomationTestBase& Test, UWorld* World)
+enum class EForestCheckpoint
+{
+    Entrance,
+    Mill
+};
+
+TSet<FName> CheckForestCells(FAutomationTestBase& Test, UWorld* World, EForestCheckpoint Checkpoint)
 {
     TSet<FName> Loaded;
+    TArray<FString> Visible;
     int32 Total = 0;
     for (const ULevelStreaming* Cell : World->GetStreamingLevels())
     {
@@ -75,8 +82,26 @@ TSet<FName> CheckForestCells(FAutomationTestBase& Test, UWorld* World)
             if (Cell->IsLevelLoaded())
             {
                 Loaded.Add(Cell->GetWorldAssetPackageFName());
+                if (Cell->IsLevelVisible())
+                {
+                    Visible.Add(Cell->GetWorldAssetPackageName());
+                }
             }
         }
+    }
+
+    const bool bMill = Checkpoint == EForestCheckpoint::Mill;
+    const int32 First = bMill ? 2 : 0;
+    const int32 Last = bMill ? 8 : 5;
+    Test.TestEqual(TEXT("Amberwood streaming sector count"), Total, 9);
+    for (int32 Index = First; Index <= Last; ++Index)
+    {
+        const FString Suffix = FString::Printf(TEXT("L_Undergrowth_%d"), Index);
+        const bool bVisible = Visible.ContainsByPredicate([&Suffix](const FString& Path)
+        {
+            return Path.EndsWith(Suffix);
+        });
+        Test.TestTrue(FString::Printf(TEXT("%s loaded and visible at %s"), *Suffix, bMill ? TEXT("mill") : TEXT("entrance")), bVisible);
     }
 
     int32 Plants = 0;
@@ -138,7 +163,7 @@ public:
             const double Drift = FVector::Dist2D(Player->GetActorLocation(), ReleasePosition);
             Test.AddInfo(FString::Printf(TEXT("Travel after input release %.1f cm"), Drift));
             Test.TestTrue(TEXT("Stopped within one metre of release"), Drift < 100.0);
-            const TSet<FName> FinalCells = CheckForestCells(Test, World);
+            const TSet<FName> FinalCells = CheckForestCells(Test, World, bReturning ? EForestCheckpoint::Entrance : EForestCheckpoint::Mill);
             const TSet<FName>& MillCells = bReturning ? TurnCells : FinalCells;
             Test.TestTrue(TEXT("Approaching the mill loaded new cells"), !MillCells.Difference(StartCells).IsEmpty());
             Test.TestTrue(TEXT("Distant start cells unloaded"), !StartCells.Difference(MillCells).IsEmpty());
@@ -159,7 +184,7 @@ public:
                 return true;
             }
             CheckForestCollisions(Test, World, Player->GetCapsuleComponent());
-            StartCells = CheckForestCells(Test, World);
+            StartCells = CheckForestCells(Test, World, EForestCheckpoint::Entrance);
             FVector2D Resolution;
             World->GetGameViewport()->GetViewportSize(Resolution);
             Test.AddInfo(FString::Printf(TEXT("Forest viewport: %.0f x %.0f"), Resolution.X, Resolution.Y));
@@ -212,7 +237,7 @@ public:
             {
                 CSV_EVENT_GLOBAL(TEXT("ForestMill%d"), Loop);
             }
-            TurnCells = CheckForestCells(Test, World);
+            TurnCells = CheckForestCells(Test, World, EForestCheckpoint::Mill);
             Test.TestTrue(TEXT("Mill sectors changed on this pass"), !TurnCells.Difference(StartCells).IsEmpty()
                 && !StartCells.Difference(TurnCells).IsEmpty());
             bReturning = true;
@@ -225,7 +250,7 @@ public:
             {
                 CSV_EVENT_GLOBAL(TEXT("ForestReturn%d"), Loop);
             }
-            const TSet<FName> ReturnedCells = CheckForestCells(Test, World);
+            const TSet<FName> ReturnedCells = CheckForestCells(Test, World, EForestCheckpoint::Entrance);
             Test.TestTrue(TEXT("Restored sectors between loops"), ReturnedCells.Num() == StartCells.Num()
                 && StartCells.Difference(ReturnedCells).IsEmpty());
             ++Loop;

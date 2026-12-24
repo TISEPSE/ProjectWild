@@ -25,6 +25,22 @@ Dans le résultat de `Tools/AnalyzeForest.py`, `route_sections_by_lap` regroupe 
 
 La capture historique `Profile(20261219_001043).csv` reste exclue. La vitesse horizontale de la caméra tombe de 450 cm/s à zéro au troisième aller et reste nulle de 56,18 s à la fin de la capture. L’outil signale désormais une position X stable à 1 cm près autour de 11,53 m pendant 63,84 s. Le rendu continue. Les données ne permettent pas de distinguer une perte d’entrée d’un obstacle.
 
+### Trois allers-retours par série le 24 décembre
+
+Même forêt sous UnrealEditor-Cmd, en mode jeu séparé à 1 920 × 1 080, échelle 100 %, sans VSync ni pas fixe. Chaque session dure environ 80 s. Les commandes et la caméra sont simulées. Les trois traversées complètes de chaque session retrouvent six secteurs au départ et sept au moulin. Aucune modification du projet entre les séries.
+
+| Entrée et CSV | FPS moyens | 99e centile | Maximum | Images au-delà de 8,33 ms | Durée entre marqueurs de collecte |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clavier · 205124 | 172,02 | 6,70 ms | 26,62 ms | 2 / 13 764 | 23,86 ms |
+| Stick · 205309 | 170,78 | 6,75 ms | 453,95 ms | 9 / 13 673 | 26,37 ms |
+| Clavier avec `-DisablePython` · 205453 | 174,88 | 6,41 ms | 9,45 ms | 2 / 13 992 | 6,21 ms |
+
+Les dépassements entre 5 et 8 m et entre 18 et 19 m ne se reproduisent sur aucun des neuf allers. Aucun dépassement sur les 465 images centrées sur les 15 changements de sens. Cela ne mesure pas la visibilité du feuillage. La collecte survient au deuxième retour vers 51 s dans les trois sessions. Son coût diminue sur le contrôle sans Python, option limitée à cette exécution de l’éditeur. Les trois mesures incluent la première image. Elles ne valident pas 120 FPS minimum.
+
+Au troisième retour avec le stick, le pic de 453,95 ms à X = 42,47 m suit une ligne CSV avec 479,0 ms sur le fil de jeu et 450,7 ms d’attente sur le fil de rendu. Ces temps se chevauchent. Aucun marqueur de collecte, de rotation ou de changement de secteur à deux images près. Le GPU reste sous 7,70 ms sur la série. La capture seule ne permet pas d’attribuer ce gel au périphérique ou au décor.
+
+Contrôle indépendant au stick avec Unreal Insights, sans profilage CSV en jeu, trace `Insight-Gamepad-20261224-205614` dans `Saved/Logs`. Sur les 80 premières secondes du test, une seule des 13 986 images dépasse le budget. Elle dure 27,14 ms vers 50,91 s, avec 13,23 ms d’analyse des objets encore accessibles. De 68 à 72 s, le maximum est de 6,70 ms. Le gel ne se reproduit pas. Sa cause reste ouverte.
+
 ## Premier relevé du 17 décembre 2026
 
 Carte `L_Movement`, profil initial, mode jeu d’UnrealEditor-Cmd en Development, fenêtre de 1920 × 1080, échelle de rendu 100 %, VSync désactivée. Le test automatisé a déclenché le profileur CSV pendant ses actions après le chargement, sans pas fixe. Le parcours comprend deux repositionnements du personnage.

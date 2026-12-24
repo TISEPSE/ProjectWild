@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 24 décembre 2026 — Douze allers-retours sur le sous-bois allégé
+
+Avec l’accord de Baptiste, fermeture de la partie puis réouverture au départ en 1080p après quatre tests réussis de trois boucles en mode jeu séparé. Clavier et stick simulés, contrôle clavier sans Python pour une seule session, puis trace Unreal Insights au stick. Les [mesures](PERFORMANCE.md) distinguent la collecte récurrente vers 51 s du gel de 453,95 ms observé une fois. Aucun changement de configuration ni paquet Windows. Hub inaccessible, synchroniser TSK-23, TEC-2, TEC-5 et TEC-6 à la reconnexion.
+
 ## 24 décembre 2026 — Analyse par sens de déplacement
 
 Analyse hors ligne pendant la partie de Baptiste. Les [14 images hors budget](PERFORMANCE.md) se trouvent à l’aller. Les totaux par mètre et par sens concordent avec les compteurs de chacune des 11 boucles de cinq captures complètes. La capture interrompue au troisième aller reste rejetée avec la position et la durée de l’arrêt. Aucune modification du jeu ni nouvelle mesure en parallèle. Hub indisponible, synchroniser TSK-11, TSK-23, TEC-2, TEC-5 et TEC-6 à la reconnexion.

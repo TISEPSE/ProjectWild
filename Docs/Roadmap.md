@@ -48,6 +48,7 @@
 | 40. Demi-tours en 1080p | [Deux trajets simulés](PERFORMANCE.md) réussis le 24 décembre en mode jeu séparé. Aucun dépassement sur les 62 images autour des deux rotations. Contrôle visuel en main à faire. |
 | 41. Nettoyage mémoire | Essais depuis l’éditeur sans Python. Intervalle mesuré de 61,1 s. Le gel isolé du troisième retour reste à diagnostiquer. |
 | 42. Chargement au moulin | Le [test de traversée](ARCHITECTURE.md) détecte les secteurs 7 et 8 absents au troisième passage avec la variante incrémentale. Six allers-retours réussis avec les réglages habituels. |
+| 43. Limites de chargement | 36 demi-tours de caméra réussis dans les deux sens à 45 Hz fixes, puis 36 en temps réel. Douze allers-retours supplémentaires sans reproduction des anciens gels. Le minimum de 120 FPS reste à atteindre. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 
@@ -77,7 +78,8 @@ Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. 
 - [x] Relever les temps par image, la mémoire et les nettoyages sur plusieurs minutes de trajets répétés entre le départ et le moulin.
 - [x] Examiner les collectes et les attentes du fil de jeu avec Unreal Insights.
 - [ ] Rechercher séparément la pointe de 597,61 ms et l’immobilisation au troisième aller lors d’un essai automatisé. Vérifier les entrées si le blocage revient.
-- [ ] Tester des demi-tours aux limites exactes des secteurs et vérifier les changements de détail en sprint et sur les profils supérieurs.
+- [x] Tester les demi-tours aux six limites des secteurs dans les deux sens et à 10 cm de chaque côté.
+- [ ] Vérifier visuellement les changements de détail en sprint et sur les profils supérieurs.
 - [ ] Évaluer la précision, le freinage, le confort de la caméra et le plaisir de jeu sur le parcours avec les deux périphériques réels.
 - [x] Identifier les tests à l’origine des 20 messages et vérifier leur effet sur le démarrage et le contrôle de carte.
 - [x] Vérifier le suivi LFS de la carte et des neuf instances de matériau.

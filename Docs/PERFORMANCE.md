@@ -6,6 +6,23 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Six allers-retours par commande le 24 décembre 2026
+
+Mode jeu séparé via UnrealEditor-Cmd sur Amberwood, 1080p à 100 %, sans VSync ni pas fixe, avec `-DisablePython -ProfileForest -ForestReturn -ForestLoops=6`. Les deux parcours ont réussi en 160,08 s chacun. Seul l’essai au stick simulé ajoute la trace CPU Insights. Les écarts ne peuvent donc pas être attribués au périphérique.
+
+| Entrée simulée et CSV | FPS moyens | P99 en ms | Maximum en ms | Hors budget | Pic RAM en Mo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stick · 225833 | 173,07 | 7,26 | 12,16 | 24 / 27 705 | 2 120,4 |
+| Clavier · 230306 | 174,97 | 6,41 | 9,63 | 4 / 28 009 | 2 112,4 |
+
+Aucune image au-delà de 16,67 ms. Sur les deux parcours réunis, aucun dépassement de 8,33 ms dans les 110 images autour des rotations ni les 60 autour des marqueurs de chargement (±2 images). Quatre dépassements coïncident avec les quatre collectes. Les 24 autres sont hors de ces fenêtres. Le minimum de 120 FPS reste non atteint sur ces mesures et reste à vérifier en version Windows autonome.
+
+Aux anciens points de gel, en revenant à ±1 m, les douze passages restent sous 7,59 ms à X = 42,47 m et sous 8,10 ms à X = 22 m. Les gels de 453,95 et 597,61 ms et l’immobilisation au troisième aller ne sont pas reproduits. Leur cause reste inconnue.
+
+Avec l’export CPU `LongTrace-Gamepad-20261224-225811`, Insights retrouve 24 dépassements, dont aucun à moins de 16,67 ms des 60 événements d’ajout ou de retrait. Le maximum atteint 6,73 ms entre 68 et 72 s et 9,79 ms entre 146,8 et 160 s. Le pic global survient à 146,498 s.
+
+`py -3 -B Tools/AnalyzeForestTrace.py <export.csv> <session.log> --window 68 72` analyse les images terminées dans cette plage en secondes, début inclus et fin exclue. Sans option, la plage reste de 32 à 35 s. Les cinq images les plus longues concernent le parcours entier. Les intervalles vides ou hors parcours sont refusés.
+
 ## Nettoyage mémoire le 24 décembre 2026
 
 Cinq allers-retours par processus en mode jeu séparé avec UnrealEditor-Cmd, clavier simulé, caméra automatique, 1080p à 100 %, sans VSync ni pas fixe. Même forêt et même trajet de 133 s. Les intervalles entre deux débuts de collecte sont proches de 61,1 s. La première collecte arrive vers 51 s de trajet, après le temps de démarrage.

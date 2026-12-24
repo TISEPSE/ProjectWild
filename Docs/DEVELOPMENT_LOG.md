@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 24 décembre 2026 — Limites du sous-bois et essais prolongés
+
+TSK-29. Ajout du test isolé `ProjectWild.Forest.Boundaries`. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. En mode jeu séparé 1080p, la caméra a réussi les 36 rotations à 45 Hz fixes puis les 36 en temps réel. Aucun changement de secteur visible en pivotant. La marge théorique documentée est corrigée à 4 m pour les herbes. Aucun changement de jeu ou de réglage.
+
+TSK-18. Six allers-retours au stick simulé avec Insights (24 images hors budget), puis six au clavier simulé sans Insights (4 images hors budget). Les anciens gels restent inexpliqués. Voir les [mesures](PERFORMANCE.md). L’analyseur accepte une plage en secondes. Vérifications sur export réel et données synthétiques, dont plages invalides et chronologie interrompue.
+
+À vérifier en jeu au clavier-souris et à la manette physiques, le fondu des touffes en sprint et les rotations libres. Le minimum de 120 FPS reste à mesurer sur la version Windows autonome.
+
 ## 24 décembre 2026 — Contrôle des secteurs et reconnexion au Hub
 
 Accès au Hub rétabli via Tailscale. Reprise des mises à jour en attente du 24 décembre sur AIW-2, TSK-11, TSK-18, TSK-23 et les documents techniques. Les anciennes mentions d’indisponibilité ci-dessous décrivent les sessions précédentes.

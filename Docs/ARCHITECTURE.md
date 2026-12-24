@@ -87,7 +87,7 @@ Le niveau persistant `L_Amberwood` conserve le sol, les collisions, les chênes,
 
 Le chemin suit principalement l’axe X. Chaque secteur de 10 m possède un volume de chargement couvrant la largeur jouable et dépassant de 39,5 m de chaque côté. Les six secteurs proches du départ sont demandés dès le chargement initial. La position de la caméra commande le chargement. La marge symétrique conserve les alentours lors des demi-tours et libère les secteurs éloignés à mesure que le joueur avance. Les ressources partagées peuvent rester en mémoire.
 
-Avant application du profil de distance, la transition des herbes couvre 20 à 35,5 m. Le matériau réduit chaque herbe autour de son pied avec un décalage stable par instance. La marge de chargement laisse 3 m avant la portée maximale nominale. Les chênes restent dans le niveau principal. Leurs deux matériaux utilisent le fondu tramé d’Unreal entre trois niveaux de détail. Seul le bois des chênes bloque le joueur.
+Avant application du profil de distance, la transition des herbes couvre 20 à 35,5 m. Le matériau réduit chaque herbe autour de son pied avec un décalage stable par instance. La marge de chargement laisse 4 m avant la portée maximale nominale des herbes (39,5 − 35,5 m). Les chênes restent dans le niveau principal. Leurs deux matériaux utilisent le fondu tramé d’Unreal entre trois niveaux de détail. Seul le bois des chênes bloque le joueur.
 
 Les 164 rochers ont une portée nominale de 62 m. Dans `DefaultEngine.ini`, les tests d’occlusion des objets réexaminés après une absence utilisent une marge de 48 pixels pendant quatre images. Le seuil moteur de cinq images sans test reste inchangé. Le réglage est commun aux cartes. Il favorise la visibilité en rotation et peut augmenter la charge graphique. Les volumes de chargement restent indépendants de l’orientation.
 
@@ -98,6 +98,8 @@ Pour reconstruire depuis une carte vierge, exécuter dans l’ordre `BuildAmberw
 Les chênes utilisent la réduction native d’Unreal. Le ciel de cette scène est fixe et la Sky Light ne le recapture plus en continu.
 
 Le test `ProjectWild.Forest.Traverse` vérifie les neuf sous-niveaux déclarés. À chaque passage, il exige que les secteurs 0 à 5 au départ et 2 à 8 au moulin soient chargés et visibles. Ces plages découlent du tracé et de la marge de 39,5 m. Le secteur 8 reste contrôlé même sans végétation. Un échec indique le nom du secteur et le point de contrôle. Recalculer les plages si le découpage ou le parcours change.
+
+Lancer séparément `Automation RunTests ProjectWild.Forest.Boundaries` sur `L_Amberwood` en mode jeu. Une caméra temporaire parcourt les six limites longitudinales à 8,5, 18,5, 28,5, 37,5, 47,5 et 57,5 m dans les deux sens. À 10 cm de chaque côté, le test attend au maximum cinq secondes que les secteurs chargés et visibles correspondent à la position. Sur la limite exacte, les deux états du secteur tangent sont acceptés. Après 0,35 s de stabilité, la caméra pivote de 180° et le masque des secteurs doit rester identique pendant 0,35 s. Les 36 rotations contrôlent les sous-niveaux. Examiner séparément le fondu individuel et la latence en sprint.
 
 Ajouter `-ForestReturn` pour vérifier que les mêmes secteurs reviennent au départ. Utiliser le mode jeu séparé pour le test de chargement. L’éditeur peut conserver les sous-niveaux pour l’édition.
 

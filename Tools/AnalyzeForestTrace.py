@@ -50,14 +50,14 @@ def read_trace(path):
     return events
 
 
-def analyze_trace(path, log):
+def analyze_trace(path, log, window_start=32, window_end=35):
     text = log.read_text(encoding="utf-8-sig")
     match = re.search(r"Forest endpoint .*?time ([0-9.]+) s", text)
     if not match or not re.search(r"Test Completed\. Result=\{Success\}.*ProjectWild\.Forest\.Traverse", text):
         raise ValueError("Missing successful traversal")
     duration = float(match[1])
-    if duration < 35:
-        raise ValueError("Expected at least two passes")
+    if not 0 <= window_start < window_end <= duration:
+        raise ValueError(f"Window must be inside the traversal (0 to {duration} s)")
     events = read_trace(path)
     (marker, _), = events["AutomationTest ProjectWild.Forest.Traverse"]
     ticks = sorted(a for a, _ in events["FEngineLoop_UpdateTimeAndHandleMaxTickRate"])
@@ -67,7 +67,9 @@ def analyze_trace(path, log):
     origin = ticks[start]
     frames = [(1000 * (b - a), a, b) for a, b in zip(ticks[start:], ticks[start+1:])
               if b <= origin + duration]
-    window = [row for row in frames if 32 <= row[2] - origin < 35]
+    window = [row for row in frames if window_start <= row[2] - origin < window_end]
+    if not window:
+        raise ValueError("No complete frame ends in this window")
     peak, left, right = max(window)
     slow = [b for ms, _, b in frames if ms > budget]
     changes = [(a, b) for name in ("AddToWorld", "RemoveFromWorld", "UWorld::AddToWorld", "UWorld::RemoveFromWorld")
@@ -77,7 +79,7 @@ def analyze_trace(path, log):
 
     def interval(name):
         spans = events[name]
-        costs = [1000 * (b-a) for a, b in spans if 32 <= a-origin < 35]
+        costs = [1000 * (b-a) for a, b in spans if window_start <= a-origin < window_end]
         overlap = [1000 * (min(right, b) - max(left, a)) for a, b in spans if a < right and b > left]
         return {
             "median_ms": round(median(costs), 4) if costs else None,
@@ -99,8 +101,11 @@ def analyze_trace(path, log):
         "over_budget": len(slow), "max_ms": round(max(frames)[0], 4),
         "sector_events": len(changes),
         "over_budget_near_sector": sum(any(a-1/60 <= t <= b+1/60 for a, b in changes) for t in slow),
+        "slowest_frames": [{"end_s": round(b-origin, 5), "ms": round(ms, 4)}
+                           for ms, _, b in sorted(frames, reverse=True)[:5]],
+        "window_s": [window_start, window_end],
         "window_sector_s_ms": sorted((round(a-origin, 4), round(1000*(b-a), 4))
-                                     for a, b in changes if 32 <= a-origin < 35),
+                                     for a, b in changes if window_start <= a-origin < window_end),
         "window_frames": len(window),
         "window_over_budget": sum(ms > budget for ms, _, _ in window),
         "peak_s": round(right-origin, 5), "peak_ms": round(peak, 4),
@@ -113,5 +118,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("events", type=Path)
     parser.add_argument("log", type=Path)
+    parser.add_argument("--window", nargs=2, type=float, default=(32, 35), metavar=("START", "END"))
     args = parser.parse_args()
-    print(json.dumps(analyze_trace(args.events, args.log), indent=2))
+    try:
+        print(json.dumps(analyze_trace(args.events, args.log, *args.window), indent=2))
+    except ValueError as error:
+        parser.error(str(error))

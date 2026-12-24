@@ -6,6 +6,19 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Nettoyage mémoire le 24 décembre 2026
+
+Cinq allers-retours par processus en mode jeu séparé avec UnrealEditor-Cmd, clavier simulé, caméra automatique, 1080p à 100 %, sans VSync ni pas fixe. Même forêt et même trajet de 133 s. Les intervalles entre deux débuts de collecte sont proches de 61,1 s. La première collecte arrive vers 51 s de trajet, après le temps de démarrage.
+
+| Session et CSV | FPS moyens | Durées entre marqueurs | Images les plus longues autour des deux collectes | Images au-delà de 8,33 ms |
+| --- | ---: | --- | --- | ---: |
+| Standard · 221555 | 174,54 | 22,55 et 24,05 ms | 24,97 et 26,65 ms | 3 / 23 283 |
+| Sans Python · 221833 | 174,83 | 6,36 et 6,16 ms | 9,47 et 8,46 ms | 3 / 23 323 |
+
+Sur ces deux séries, seule la désactivation de Python au lancement change. Le nombre d’images au-delà du budget reste identique, mais les deux pointes liées à la collecte diminuent. Le guide retient `-DisablePython` pour jouer dans l’éditeur. Cette option ne modifie ni les outils de création ni la version Windows autonome.
+
+Essai écarté, CSV 222110. Avec Python désactivé, `gc.AllowIncrementalReachability 1`, `gc.AllowIncrementalGather 1` et `gc.IncrementalReachabilityTimeLimit 0.001` pour ce processus uniquement, les deux collectes s’étalent sur trois images chacune. L’intervalle passe à 75,60 s. Le test de traversée annonce un succès mais le journal signale des échecs répétés de chargement des secteurs 7 et 8. Au troisième passage au moulin, cinq secteurs sont chargés au lieu de sept. La charge n’est plus comparable. Ces réglages ne sont pas conservés.
+
 ## Sous-bois allégé le 24 décembre 2026
 
 UnrealEditor-Cmd en mode jeu séparé sur `50026c1`, en 1 920 × 1 080 à 100 %, sans VSync ni pas fixe. Un aller-retour par entrée simulée, caméra automatique, environ 26,65 s par série. Aucun paquet Windows créé.

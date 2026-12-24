@@ -77,6 +77,39 @@ def collection_scopes(path):
     return [scope for scope in scopes if "reachability_ms" in scope]
 
 
+def collection_intervals(frames):
+    markers = re.compile(r"\bForestGC(Start|End)##(\d+(?:\.\d+)?)")
+    pending = None
+    intervals = []
+    unmatched = 0
+    for index, frame in enumerate(frames):
+        for kind, stamp in markers.findall(frame[-1]):
+            time = float(stamp)
+            if kind == "Start":
+                if pending is not None:
+                    unmatched += 1
+                pending = index, time
+                continue
+            if pending is None:
+                unmatched += 1
+                continue
+            first, begin = pending
+            pending = None
+            if time < begin:
+                raise ValueError("Non-monotonic collection markers")
+            window = frames[max(0, first - 2):index + 3]
+            intervals.append({
+                "start_s": begin,
+                "interval_s": round(begin - intervals[-1]["start_s"], 4) if intervals else None,
+                "elapsed_ms": round(1000 * (time - begin), 3),
+                "marker_frames": index - first + 1,
+                "peak_frame_ms": max(row[0] for row in window),
+                "peak_game_ms": max(row[1] for row in window),
+                "over_budget": sum(row[0] > budget for row in window),
+            })
+    return {"intervals": intervals, "unmatched_markers": unmatched + int(pending is not None)}
+
+
 def incomplete_route_message(frames):
     message = "Unexpected order of route markers"
     last_x = frames[-1][10]
@@ -181,6 +214,7 @@ def analyze(path):
 
     return {
         "file": path.name, "total": summary(frames),
+        "collections": collection_intervals(frames),
         "laps": [summary(frames[a:b]) for a, b in zip(boundaries, boundaries[1:])],
         "after_first": summary(frames[returns[0]:]) if returns else None,
         "windows": {k: {"frames": len(ids), "over_budget": sum(frames[i][0] > budget for i in ids),

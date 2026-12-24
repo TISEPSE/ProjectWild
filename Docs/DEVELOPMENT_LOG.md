@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 24 décembre 2026 — Réduction des pointes de nettoyage en mode jeu
+
+Trois séries de cinq allers-retours au clavier simulé. Le lancement sans Python réduit la plus longue image proche des collectes de 26,65 à 9,47 ms. La [variante incrémentale](PERFORMANCE.md) est écartée pour des problèmes de chargement. Le guide recommande désormais `-DisablePython` uniquement pour jouer depuis l’éditeur. Forêt rouverte en 1080p avec ce paramètre vérifié. Aucun réglage moteur permanent modifié. Pas de nouvelle mesure à la manette ou dans un paquet Windows.
+
+L’analyse CSV mesure désormais les intervalles et les pics proches des collectes. Vérification sur les trois séries précédentes et sur des marqueurs synthétiques, y compris les paires incomplètes. Hub toujours inaccessible, synchroniser TSK-23, TEC-2, TEC-4, TEC-5 et TEC-6 à la reconnexion.
+
 ## 24 décembre 2026 — Douze allers-retours sur le sous-bois allégé
 
 Avec l’accord de Baptiste, fermeture de la partie puis réouverture au départ en 1080p après quatre tests réussis de trois boucles en mode jeu séparé. Clavier et stick simulés, contrôle clavier sans Python pour une seule session, puis trace Unreal Insights au stick. Les [mesures](PERFORMANCE.md) distinguent la collecte récurrente vers 51 s du gel de 453,95 ms observé une fois. Aucun changement de configuration ni paquet Windows. Hub inaccessible, synchroniser TSK-23, TEC-2, TEC-5 et TEC-6 à la reconnexion.

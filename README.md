@@ -75,8 +75,10 @@ Pour évaluer [la lumière et les effets](Docs/ART_DIRECTION.md), observer les h
 Pour tester le [chargement progressif](Docs/ARCHITECTURE.md), ouvrir la carte principale `L_Amberwood`. Les neuf sous-niveaux du dossier `Maps/Amberwood` contiennent uniquement la végétation. Lancer le mode jeu séparé depuis la console préparée plus haut. La commande `stat levels` dans la console du jeu permet de suivre le changement de secteurs.
 
 ```powershell
-& "$engine\Binaries\Win64\UnrealEditor.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1920 -ResY=1080
+& "$engine\Binaries\Win64\UnrealEditor.exe" $project /Game/ProjectWild/Maps/L_Amberwood -game -windowed -ResX=1920 -ResY=1080 -DisablePython
 ```
+
+Le paramètre `-DisablePython` réduit le temps de nettoyage mémoire pour cette session de jeu. Les commandes de génération des ressources conservent Python. Les [mesures](Docs/PERFORMANCE.md) distinguent ces essais dans l’éditeur des performances du jeu Windows autonome.
 
 ## Jouer hors éditeur sous Windows
 

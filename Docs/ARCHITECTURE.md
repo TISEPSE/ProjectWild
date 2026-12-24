@@ -107,6 +107,8 @@ Le test `ProjectWild.Forest.Traverse` accepte `-ForestLoops=N` pour parcourir le
 
 Avec `-ProfileForest`, le CSV signale chaque arrivée au moulin (`ForestMillN`), les retours intermédiaires (`ForestReturnN`) et les bornes du nettoyage mémoire (`ForestGCStart`, `ForestGCEnd`). Le dernier retour termine la capture. Les abonnements aux notifications de nettoyage sont limités à la durée du test. Voir le [protocole de mesure](PERFORMANCE.md).
 
+Pour observer deux collectes, utiliser `-ForestLoops=5` à vitesse réelle. Dans la sortie de `Tools/AnalyzeForest.py`, `collections.intervals` donne le début de chaque collecte, l’écart entre deux débuts et le temps écoulé entre les marqueurs. Pour une collecte répartie sur plusieurs images, ce temps inclut aussi le travail effectué entre les étapes. Les maxima par image et sur le fil de jeu sont mesurés entre les marqueurs avec deux images de marge de chaque côté. Les marqueurs incomplets sont comptés dans `unmatched_markers`.
+
 Pour examiner les racines et l’arche dans les deux sens, utiliser la commande suivante avec les variables du [guide](../README.md). Ajouter `-ForestPad` pour simuler la manette. Ce test se déroule à pas fixe, sans mesure de performances. Les options de capture et d’inspection sont incompatibles avec `-ProfileForest`.
 
 ```powershell

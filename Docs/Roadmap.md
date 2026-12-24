@@ -46,6 +46,7 @@
 | 38. Forêt sans fougères | Fougères retirées à la demande de Baptiste, gênantes quand on les traverse. Paquet `NoFern01`. |
 | 39. Sous-bois allégé | Noisetiers retirés à la demande de Baptiste, après un premier dégagement du sentier. Fichiers et génération des fougères et noisetiers supprimés. Il reste 889 touffes d’herbe. Essai en mode jeu séparé, sans paquet. |
 | 40. Demi-tours en 1080p | [Deux trajets simulés](PERFORMANCE.md) réussis le 24 décembre en mode jeu séparé. Aucun dépassement sur les 62 images autour des deux rotations. Contrôle visuel en main à faire. |
+| 41. Nettoyage mémoire | Essais depuis l’éditeur sans Python. Intervalle mesuré de 61,1 s. Ajouter un contrôle des secteurs absents même si la traversée réussit. Le gel isolé du troisième retour reste à diagnostiquer. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 

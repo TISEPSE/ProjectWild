@@ -77,6 +77,19 @@ def collection_scopes(path):
     return [scope for scope in scopes if "reachability_ms" in scope]
 
 
+def incomplete_route_message(frames):
+    message = "Unexpected order of route markers"
+    last_x = frames[-1][10]
+    duration = 0.0
+    for frame in reversed(frames):
+        if abs(frame[10] - last_x) > 1:
+            break
+        duration += frame[0]
+    if duration >= 1000:
+        message += f". Final camera X stayed within 1 cm of {last_x / 100:.2f} m for {duration / 1000:.2f} s"
+    return message
+
+
 def analyze(path):
     frames = list(read_frames(path))
     if not frames or "csvprofile stop" not in frames[-1][-1].lower():
@@ -93,8 +106,8 @@ def analyze(path):
         if any(frame[6:9]):
             streaming.append(i)
     boundaries = [0, *returns, len(frames)]
-    if turns and (len(turns) != len(returns)+1 or any(not a < t < b for a, t, b in zip(boundaries, turns, boundaries[1:]))):
-        raise ValueError("Unexpected order of route markers")
+    if (turns or returns) and (len(turns) != len(returns)+1 or any(not a < t < b for a, t, b in zip(boundaries, turns, boundaries[1:]))):
+        raise ValueError(incomplete_route_message(frames))
     markers = {"gc": gc, "turn": turns+returns, "stream": streaming}
     windows = {key: {j for i in ids for j in range(max(0, i-2), min(len(frames), i+3))}
                for key, ids in markers.items()}
@@ -136,6 +149,30 @@ def analyze(path):
             })
         return result
 
+    def route_sections():
+        sections = {}
+        for lap, (start, end) in enumerate(zip(boundaries, boundaries[1:])):
+            for index in range(start, end):
+                frame = frames[index]
+                metre = math.floor(frame[10] / 100)
+                if metre not in sections:
+                    sections[metre] = {leg: [[] for _ in boundaries[1:]] for leg in ("out", "back")}
+                sections[metre]["out" if frame[11] >= 0 else "back"][lap].append(index)
+
+        def measure(indices):
+            slow = [i for i in indices if frames[i][0] > budget]
+            return {
+                "frames": len(indices),
+                "over_budget": len(slow),
+                "near_stream": sum(i in windows["stream"] for i in slow),
+                "peak_ms": round(max(frames[i][0] for i in indices), 3) if indices else None,
+            }
+
+        return [
+            {"x_start_m": metre, **{leg: [measure(ids) for ids in laps] for leg, laps in legs.items()}}
+            for metre, legs in sorted(sections.items())
+        ]
+
     def same_section():
         worst = max(frames, key=lambda frame: frame[0])
         for start, end in zip(boundaries, boundaries[1:]):
@@ -150,6 +187,7 @@ def analyze(path):
                         "over_16_67": sum(frames[i][0] > 1000/60 for i in ids)}
                     for k, ids in windows.items()},
         "pending_levels_peak": max(frame[9] for frame in frames),
+        "route_sections_by_lap": route_sections(),
         "peak_fields": ["index", "frame_ms", "game_ms", "render_ms", "rhi_ms", "gpu_ms", "near", "x_m", "leg"],
         "worst_section_max_ms_by_lap": list(same_section()),
         "second_outbound_32_35s_by_lap": compare_passes(),

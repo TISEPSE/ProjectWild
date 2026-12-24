@@ -47,7 +47,7 @@
 | 39. Sous-bois allégé | Noisetiers retirés à la demande de Baptiste, après un premier dégagement du sentier. Fichiers et génération des fougères et noisetiers supprimés. Il reste 889 touffes d’herbe. Essai en mode jeu séparé, sans paquet. |
 | 40. Demi-tours en 1080p | [Deux trajets simulés](PERFORMANCE.md) réussis le 24 décembre en mode jeu séparé. Aucun dépassement sur les 62 images autour des deux rotations. Contrôle visuel en main à faire. |
 
-Prochain contrôle en mode jeu séparé en 1080p, au clavier-souris puis à la manette via Steam Input. Observer les touffes d’herbe en avançant et les chênes en demi-tour. Isoler les saccades du premier passage avant le bilan de traversée.
+Prochain contrôle en mode jeu séparé en 1080p, au clavier-souris puis à la manette via Steam Input. Observer les touffes d’herbe en avançant et les chênes en demi-tour. Répéter plusieurs allers entre X = 5 et 8 m puis entre 18 et 19 m pour vérifier la récurrence des ralentissements.
 
 ## Priorité du premier prototype
 

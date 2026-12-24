@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 24 décembre 2026 — Analyse par sens de déplacement
+
+Analyse hors ligne pendant la partie de Baptiste. Les [14 images hors budget](PERFORMANCE.md) se trouvent à l’aller. Les totaux par mètre et par sens concordent avec les compteurs de chacune des 11 boucles de cinq captures complètes. La capture interrompue au troisième aller reste rejetée avec la position et la durée de l’arrêt. Aucune modification du jeu ni nouvelle mesure en parallèle. Hub indisponible, synchroniser TSK-11, TSK-23, TEC-2, TEC-5 et TEC-6 à la reconnexion.
+
 ## 24 décembre 2026 — Demi-tours dans le sous-bois allégé
 
 Reprise sur `50026c1` sans réintroduire les plantes retirées. Traversée de la forêt en mode jeu séparé réussie au clavier simulé puis au stick simulé, six secteurs au départ, sept au moulin et six au retour. Arrêt après 10 cm et 15,4 cm respectivement. Voir les [mesures 1080p](PERFORMANCE.md). Chargement de L_Amberwood confirmé pour l’essai manuel. L’aspect en mouvement et les périphériques physiques restent à vérifier.

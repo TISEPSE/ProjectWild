@@ -17,6 +17,14 @@ UnrealEditor-Cmd en mode jeu séparé sur `50026c1`, en 1 920 × 1 080 à 100 %,
 
 Le maximum de chaque série correspond à la première image enregistrée. Sur les 31 images centrées sur le changement de signe de `View/ForwardX` au moulin, le maximum atteint 6,84 ms au clavier et 6,29 ms au stick. Ces mesures ne détectent pas les apparitions visuelles. Les 14 dépassements sur 8 808 images empêchent de confirmer le minimum de 120 FPS.
 
+### Où les images dépassent le budget
+
+Sur les deux relevés du 24 décembre, les 14 dépassements se situent à l’aller. Aucun sur les 4 371 images du retour. Les premières images de chaque relevé restent incluses. Entre X = 5 et 8 m, quatre dépassements au clavier et un au stick. Entre 18 et 19 m, quatre au clavier et aucun au stick. Une seule des 14 images se trouve à deux images ou moins d’un changement actif de chargement ou de visibilité des secteurs. Ces deux trajets ne suffisent pas à attribuer les pics à la végétation.
+
+Dans le résultat de `Tools/AnalyzeForest.py`, `route_sections_by_lap` regroupe les images par mètre sur l’axe X, par sens de caméra et par boucle. Chaque tranche inclut sa borne basse et exclut sa borne haute. `near_stream` compte les images hors budget proches d’un changement de secteur. Un maximum nul au format JSON (`null`) indique une tranche non parcourue.
+
+La capture historique `Profile(20261219_001043).csv` reste exclue. La vitesse horizontale de la caméra tombe de 450 cm/s à zéro au troisième aller et reste nulle de 56,18 s à la fin de la capture. L’outil signale désormais une position X stable à 1 cm près autour de 11,53 m pendant 63,84 s. Le rendu continue. Les données ne permettent pas de distinguer une perte d’entrée d’un obstacle.
+
 ## Premier relevé du 17 décembre 2026
 
 Carte `L_Movement`, profil initial, mode jeu d’UnrealEditor-Cmd en Development, fenêtre de 1920 × 1080, échelle de rendu 100 %, VSync désactivée. Le test automatisé a déclenché le profileur CSV pendant ses actions après le chargement, sans pas fixe. Le parcours comprend deux repositionnements du personnage.

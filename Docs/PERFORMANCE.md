@@ -498,3 +498,14 @@ Amberwood sous UnrealEditor -game en 1080p à 100 %, son et compteur actifs. Six
 Sur 216 portions appariées avec CompareForestRuns, le PCSS ajoute 0,496 ms GPU en moyenne et coûte plus sur toutes les portions. Le PCF 5 × 5 ajoute 0,073 ms et coûte plus sur 145 portions. Il adoucit les bords des ombres du chemin sans masquer les motifs de pierre. Une série par variante ne suffit pas pour conclure à une réduction des ralentissements. Les trois variantes dépassent parfois le budget des 120 FPS.
 
 Après redémarrage sans surcharge, le profil Moyen applique bien la valeur 4. Sur Ryzen 5 3600 et GTX 1660 SUPER, clavier simulé, CSV 161231, 165,86 FPS moyens, 13 images hors budget sur 8 847. La pointe de 17,06 ms à X = 21,15 m à l’aller coïncide avec 17,20 ms sur le fil de jeu et 5,71 ms GPU. Cause à isoler. Aucune des 622 images à hauteur de l’arche ne dépasse 8,33 ms.
+
+### Transmission dans les chênes du 25 décembre 2026
+
+Amberwood sous UnrealEditor -game en 1080p à 100 %, son, compteur et PCF 5 × 5 actifs. Deux allers-retours par série au stick simulé. Les cinq vues de chaque variante au clavier simulé à 45 Hz fixes servent uniquement à examiner le rendu.
+
+| Variante et heure CSV | FPS moyens | GPU moyen (ms) | P99 image (ms) | Maximum (ms) | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Avant, 161716 | 159,89 | 5,911 | 8,546 | 71,322 | 123 / 8 529 |
+| Two Sided Foliage, 161932 | 169,84 | 5,609 | 6,625 | 13,164 | 3 / 9 058 |
+
+Sur 216 portions appariées, écart GPU moyen de −0,308 ms par rapport au témoin et −0,080 ms par rapport au précédent relevé PCF 5 × 5 de 16 h 11. Le témoin présente une pointe inhabituelle. La variabilité ne permet pas de conclure à un gain. Aucune des 638 images de la nouvelle variante à hauteur de l’arche ne dépasse 8,33 ms. Les 120 FPS minimum restent à atteindre sur le trajet entier.

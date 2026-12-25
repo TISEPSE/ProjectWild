@@ -145,12 +145,17 @@ def finish_material(texture, name, code, world=False):
 
 def canopy_material(texture):
     mat = lighting.material("M_OakCrown", directory=folder)
+    mat.set_editor_property("shading_model", u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
     tint = lighting.node(mat, "VertexColor", -830, -170)
     pattern = lighting.node(mat, "TextureObject", -890, 210)
     pattern.set_editor_property("texture", texture)
     pattern.set_editor_property("sampler_type", u.MaterialSamplerType.SAMPLERTYPE_MASKS)
     inputs = {"Pattern": pattern, "Pos": lighting.node(mat, "LocalPosition", -890, 0), "Tint": tint}
-    lighting.connect(lighting.shader(mat, "Oak leaves", inputs, crown_code, 300), P.MP_BASE_COLOR)
+    leaves = lighting.shader(mat, "Oak leaves", inputs, crown_code, 300)
+    lighting.connect(leaves, P.MP_BASE_COLOR)
+    transmission = lighting.shader(mat, "Leaf transmission", {"Leaves": leaves},
+                                   "return saturate(Leaves * float3(0.42,0.32,0.15));", 550)
+    lighting.connect(transmission, P.MP_SUBSURFACE_COLOR)
     lighting.connect(lighting.shader(mat, "Skylight through foliage", {"Tint": tint},
                                      "return Tint.rgb * float3(0.061,0.069,0.035);"), P.MP_EMISSIVE_COLOR)
     rough = lighting.node(mat, "Constant", -430, 250)
@@ -263,6 +268,22 @@ def check_trees():
             raise RuntimeError(mesh.get_name() + " collision")
 
 
+def check_canopy():
+    mat = u.load_asset(folder + "/M_OakCrown")
+    if mat.get_editor_property("shading_model") != u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE:
+        raise RuntimeError("Crown shading")
+    if mat.get_editor_property("blend_mode") != u.BlendMode.BLEND_OPAQUE:
+        raise RuntimeError("Crown opacity")
+    for prop in ("two_sided", "dithered_lod_transition"):
+        if not mat.get_editor_property(prop):
+            raise RuntimeError(prop)
+    for index in range(4):
+        if asset("Oak" + str(index)).get_material(1) != mat:
+            raise RuntimeError("Crown section")
+    check_trees()
+    print("PW_CANOPY Ready")
+
+
 def surfaces():
     texture = surface_data()
     bark = finish_material(texture, "M_OakBark", bark_code)
@@ -298,7 +319,13 @@ def surfaces():
 
 
 if __name__ == "__main__":
-    if "-checktrees" in u.SystemLibrary.get_command_line().lower():
+    args = u.SystemLibrary.get_command_line().lower()
+    if "-checkcanopy" in args:
+        check_canopy()
+    elif "-canopyonly" in args:
+        canopy_material(surface_data())
+        check_canopy()
+    elif "-checktrees" in args:
         check_trees()
     else:
         surfaces()

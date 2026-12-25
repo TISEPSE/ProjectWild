@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Lumière dans les chênes
+
+Transmission sur les couronnes uniquement. Matériau opaque, sans texture supplémentaire. Rechargement, affectation aux quatre variantes, niveaux de détail et collisions vérifiés. Aucune modification de carte ni de C++.
+
+Stride et Traverse réussis avant et après sous UnrealEditor. Au clavier simulé, les vues 659 et 664 montrent le dessous des couronnes plus lumineux au départ. Au stick simulé, 169,84 FPS moyens en 1080p après modification. Voir les [mesures](PERFORMANCE.md). La stabilité à 120 FPS, les périphériques physiques et la version autonome restent à vérifier.
+
 ## 25 décembre 2026 — Ombres du soleil
 
 Filtre PCF 5 × 5 sur le profil Moyen. PCSS écarté après comparaison sur Amberwood. Aucun changement de carte, de C++ ou des autres profils. Six vues au clavier simulé par variante, trois relevés au stick simulé et un contrôle clavier après redémarrage. Stride et Traverse réussis dans UnrealEditor. Voir les [mesures](PERFORMANCE.md). Minimum de 120 FPS non tenu. Reste à vérifier la pointe à 21 m, le confort avec les périphériques physiques et la version autonome.

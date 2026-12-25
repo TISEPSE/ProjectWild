@@ -61,6 +61,10 @@ Le générateur est destiné à une copie de travail où la carte et son dossier
 
 Les quatre chênes séparent le bois et le feuillage en deux sections. Seul le bois participe aux collisions. Les petites plantes utilisent le profil `NoCollision`. Le test `ProjectWild.Forest.Traverse` balaie le bois et la couronne avec la capsule du personnage pour chaque variante et pour le chêne de gauche. Il vérifie le profil des petites plantes puis suit le chemin jusqu’à la clairière.
 
+Le matériau opaque double face `M_OakCrown` utilise le modèle Two Sided Foliage. La couleur transmise reprend le motif des feuilles avec des coefficients RVB de 0,42, 0,32 et 0,15. Le calcul conserve le fondu entre niveaux de détail et réutilise la couleur de base sans ajouter de texture. Le bois et les plantes basses gardent leurs matériaux.
+
+Dans le commandlet Python Unreal, `Tools/FinishAmberwood.py -CanopyOnly` régénère uniquement ce matériau à partir de la texture existante. Utiliser `-CheckCanopy` pour contrôler après rechargement le modèle, l’opacité, le rendu double face, le fondu et l’affectation aux quatre chênes. Ce contrôle inclut celui des niveaux de détail et des collisions.
+
 La [commande de mesure](PERFORMANCE.md) utilise W simulé. Pour le test visuel à la manette, remplacer `-ProfileForest` par `-ForestPad -CaptureForest -UseFixedTimeStep -fps=45`. Le stick gauche est simulé. La caméra suit le chemin automatiquement dans les deux cas. Les captures sont dans `Saved/Screenshots/WindowsEditor`.
 
 ## Lumière et effets d’Amberwood

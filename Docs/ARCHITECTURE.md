@@ -269,3 +269,9 @@ Pour une créature, séparer mouvement et collisions, sélection de la vue et le
 | Behavior Tree, Blackboard, niveau | `BT_`, `BB_`, `L_` |
 
 Exemples proposés pour le prototype — `IA_Move`, `IMC_Player`, `FB_Goblin_Walk_Back` et `L_PrototypeForest`.
+
+## Pierre de l’arche
+
+`Tools/ArchRelief.py` dérive de `Saved/T_Woodland.tga` une texture linéaire 64 × 64. Les canaux rouge et vert codent les pentes et le bleu les creux. Dans Unreal, `Tools/ArchPass.py` avec `-StoneRelief` reconstruit uniquement `M_ArchStone`. La projection suit les faces géométriques. Le relief fin s’atténue avec la distance et le masque de pierre épargne les ornements. L’occlusion globale reste inchangée. Utiliser `-CheckArch` pour contrôler la scène sans la reconstruire.
+
+La migration Unreal `Tools/ArchStoneOnly.py` avec `-RemoveArchLeaves` est déjà appliquée. Utiliser `-CheckArchLeaves` pour vérifier le maillage. Geometry Script distingue les feuilles des pierres par position et couleur. La migration compare les coordonnées des 780 triangles conservés avant sauvegarde. Dans `BuildAmberwood.py`, `advance_arch_seed` consomme les anciens tirages du feuillage pour préserver les placements suivants.

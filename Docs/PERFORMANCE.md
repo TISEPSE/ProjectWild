@@ -458,3 +458,15 @@ Pour les créatures, mesurer le coût de l’IA, de l’animation et des calculs
 3. Utiliser `stat fps`, `stat unit` et `stat gpu`. Examiner les pointes avec Unreal Insights. Relever les temps CPU et GPU, la RAM et la mémoire vidéo.
 4. Consigner la durée, le temps maximal par image et le nombre d’images au-delà du budget. Une moyenne de 120 FPS ne suffit pas à démontrer le minimum demandé.
 5. Séparer les résultats dans l’éditeur et en version Windows autonome. Modifier un seul réglage à la fois et comparer aussi la qualité visuelle. Reporter les résultats dans le [journal](DEVELOPMENT_LOG.md).
+
+## Arche du 25 décembre 2026
+
+UnrealEditor en mode `-game`, 1920 × 1080, compteur et son actifs. Deux allers-retours par variante au stick simulé. Mesures en temps réel séparées des captures.
+
+| Variante et heure CSV | FPS moyens | GPU moyen (ms) | P99 image (ms) | Maximum (ms) | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initiale 144015 | 172,09 | 5,527 | 7,037 | 13,171 | 6 / 9 179 |
+| Relief et occlusion 144219 | 173,89 | 5,475 | 6,487 | 13,284 | 3 / 9 275 |
+| Sans feuilles 153900 | 173,22 | 5,492 | 6,459 | 13,355 | 2 / 9 238 |
+
+Sur 216 sections appariées, écarts GPU moyens successifs de −0,0181 puis −0,0045 ms. Ces petits écarts ne démontrent aucun gain reproductible. Minimum de 120 FPS non tenu sur chaque image. Version autonome à mesurer.

@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Arche dégagée
+
+Retrait des feuilles à la demande de Baptiste et ajout du relief local de la pierre. Après rechargement dans Unreal, 648 triangles retirés, 780 conservés, collision de section active. Aucun changement de carte. Même état aléatoire après génération sur 101 graines testées hors moteur.
+
+Contrôles de scène, Stride et Traverse réussis. Clavier simulé pour les vues et stick simulé pour les mesures. 173,22 FPS moyens en 1080p sous UnrealEditor, deux images sur 9 238 hors budget. Restent la prise en main au clavier-souris et à la manette physique, la revue visuelle et le test autonome. Aucun changement C++.
+
 ## 25 décembre 2026 — Comparaison de la rugosité sur le même trajet
 
 TSK-31 et TSK-18. Comparaison des deux matériaux historiques de dbc329f et des deux matériaux actuels de bb10087. Les deux versions proviennent du dépôt LFS. Le compteur, le son et le binaire restent identiques. Les empreintes des fichiers ont été contrôlées avant le changement et après restauration. Aucun changement de jeu conservé dans cette étape.

@@ -40,11 +40,31 @@ surface *= lerp(float3(1,1,1),float3(0.30,0.38,0.45),shade);
 return lerp(Original.rgb,surface,influence);
 """
 
-stone = """
-float3 n = abs(Surface);
+stone_plane = """
+float3 n = abs(cross(ddx(Pos),ddy(Pos)));
 float2 plane = n.z>max(n.x,n.y) ? Pos.xy : (n.x>n.y ? Pos.yz : Pos.xz);
 float2 grid = plane*0.195;
-""" + gradients + pixel_grid + """
+""" + gradients
+
+stone_detail = stone_plane + """
+float rate = max(abs(dx.x)+abs(dy.x),abs(dx.y)+abs(dy.y));
+float fade = 1.0-smoothstep(0.28,0.84,rate);
+float2 cell = lerp(grid,floor(grid)+0.5,0.68*fade);
+float3 mapData = Texture2DSampleGrad(Relief,ReliefSampler,cell/48.0,dx/48.0,dy/48.0).rgb;
+float stoneMask = 1-max(step(Tint.r*1.12,Tint.g),step(Tint.g*1.32,Tint.r));
+float2 slope = (mapData.rg-0.5)*0.46;
+float3 offset = n.z>max(n.x,n.y) ? float3(slope,0) :
+    (n.x>n.y ? float3(0,slope) : float3(slope.x,0,slope.y));
+float row = frac((Pos.z-44.0)/52.0);
+float block = step(44,Pos.z)*step(Pos.z,354)*step(abs(abs(Pos.y)-285),64);
+float bottom = 1-smoothstep(0.0,0.095,row);
+float top = smoothstep(0.88,0.965,row);
+offset.z += block*0.17*(top-bottom);
+float shade = 0.19*mapData.b + 0.16*block*max(bottom,top) + 0.12*(1-smoothstep(0,42,Pos.z));
+return float4(offset*fade*stoneMask,1.0-saturate(shade)*stoneMask*fade);
+"""
+
+stone = stone_plane + pixel_grid + """
 float h = Pos.z*0.01;
 float3 slate = lerp(float3(0.037,0.048,0.072),float3(0.234,0.277,0.285),levels);
 float3 tint = slate * (0.53+2.35*Tint.r);
@@ -130,8 +150,53 @@ surfaces = {
 }
 
 
+def relief_texture():
+    path = folder + "/T_ArchRelief"
+    if not forest.lib.does_asset_exist(path):
+        source = os.path.abspath(os.path.join(os.path.dirname(__file__), "../Saved/T_ArchRelief.tga"))
+        if not os.path.isfile(source):
+            raise RuntimeError("Run Tools/ArchRelief.py first")
+        task = u.AssetImportTask()
+        task.set_editor_property("filename", source)
+        task.set_editor_property("destination_path", folder)
+        task.set_editor_property("automated", True)
+        task.set_editor_property("factory", u.TextureFactory())
+        forest.tools.import_asset_tasks([task])
+        if not task.get_objects():
+            raise RuntimeError(path)
+        texture = task.get_objects()[0]
+        texture.set_editor_property("compression_settings", u.TextureCompressionSettings.TC_MASKS)
+        texture.set_editor_property("srgb", False)
+        lighting.save(texture)
+    return u.load_asset(path)
+
+
+def stone_relief(mat, pos, tint, texture):
+    pattern = lighting.node(mat, "TextureObject", -1260, 850)
+    pattern.set_editor_property("texture", texture)
+    pattern.set_editor_property("sampler_type", u.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    packed = lighting.shader(mat, "Stone relief", {"Relief": pattern, "Pos": pos, "Tint": tint}, stone_detail, 900)
+    packed.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT4)
+    offset = lighting.node(mat, "ComponentMask", -210, 840)
+    ao = lighting.node(mat, "ComponentMask", -210, 1100)
+    for mask, channels in [(offset, "rgb"), (ao, "a")]:
+        for channel in "rgba":
+            mask.set_editor_property(channel, channel in channels)
+        if not lighting.M.connect_material_expressions(packed, "", mask, ""):
+            raise RuntimeError("Stone relief mask")
+    tangent = lighting.node(mat, "Transform", 0, 840)
+    tangent.set_editor_property("transform_source_type", u.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+    tangent.set_editor_property("transform_type", u.MaterialVectorCoordTransform.TRANSFORM_TANGENT)
+    if not lighting.M.connect_material_expressions(offset, "", tangent, ""):
+        raise RuntimeError("Stone tangent transform")
+    normal = lighting.shader(mat, "Stone normal", {"Slope": tangent}, "return normalize(float3(Slope.xy,1.0));", 720)
+    lighting.connect(normal, P.MP_NORMAL)
+    lighting.connect(ao, P.MP_AMBIENT_OCCLUSION)
+
+
 def surface(name, texture, code, emission):
     is_ground = code == trail
+    relief = relief_texture() if code == stone else None
     mat = lighting.material(name, directory=folder)
     pattern = lighting.node(mat, "TextureObject", -1260, 0)
     pattern.set_editor_property("texture", texture)
@@ -144,7 +209,9 @@ def surface(name, texture, code, emission):
         original.set_editor_property("material_expression_editor_x", -820)
         inputs = {"Pattern": pattern, "Pos": pos, "Original": original}
     else:
-        if code != mill:
+        if code == stone:
+            stone_relief(mat, pos, tint, relief)
+        elif code != mill:
             inputs["Surface"] = lighting.node(mat, "PixelNormalWS", -1260, 270)
         emit_inputs = {"Tint": tint, "Pos": pos}
         if code == wayside:
@@ -250,6 +317,8 @@ if __name__ == "__main__":
     level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
     if not level:
         raise RuntimeError(forest.target)
-    if "-checkarch" not in u.SystemLibrary.get_command_line().lower():
+    if "-stonerelief" in u.SystemLibrary.get_command_line().lower():
+        surface("M_ArchStone", finish.surface_data(), stone, gold)
+    elif "-checkarch" not in u.SystemLibrary.get_command_line().lower():
         apply(level)
     check(level)

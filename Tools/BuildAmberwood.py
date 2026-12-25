@@ -396,6 +396,14 @@ def woodland():
             m.crown((x,y,ground(x,y)),(r,0.74*r,0.44*r),mul(stone,rand(0.65,1.5)),4)
     place(m.save("TrailDetails"),solid=False,shadow=False)
 
+def advance_arch_seed(strands, crowns):
+    for _ in range(strands):
+        random.random()
+        for _ in range(3 * random.randint(4, 17)):
+            random.random()
+    for _ in range(crowns * (2 + 4 * 5 * 3)):
+        random.random()
+
 def arch():
     m=Mesh()
     def brick():
@@ -410,10 +418,7 @@ def arch():
         for j in range(3):
             for k in range(5-j*2):
                 m.box((0.2*sign,sign*(4+k*1.04+0.29*j),j*0.46+0.19),(0.95,1.01,0.44),brick(),rand(-0.11,0.11))
-        for k in range(6):
-            y0=y+rand(-0.67,0.68)
-            for j in range(random.randint(4,17)):
-                leaf(m,(-0.71+rand(-0.05,0.05),y0+0.075*sin(j),3.7-j*0.107),rand(1.9,4.4),0.103,0.14,-0.19,mul((0.12,0.274,0.035),rand(0.45,1.22)))
+        advance_arch_seed(6, 0)
         m.box((-0.65,y,2.44),(0.055,0.53,1.58),(0.37,0.046,0.012))
         for z in [1.73,3.14]:
             m.box((-0.697,y,z),(0.046,0.55,0.045),cream)
@@ -431,9 +436,7 @@ def arch():
         m.strip(i,i+4,4)
         m.quad(i,i+3,i+2,i+1)
         m.quad(i+4,i+5,i+6,i+7)
-    for i in range(9):
-        y=rand(-1.9,1.9)
-        m.crown((0,y,3.72+sqrt(3.35**2-y*y)),(0.58,0.48,0.27),(0.115,0.24,0.03),5)
+    advance_arch_seed(0, 9)
     place(m.save("WayfarerArch",True),(16,trail(16),path_z(16)),-13)
 
 def mill():

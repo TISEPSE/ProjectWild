@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Coût des reflets en forêt
+
+Quatre séries croisées avec et sans le reflet des rochers. Matériau de babb524 conservé. Désactivation des reflets à l’écran sur le seul niveau Moyen des reflets. Aucun changement de carte, de C++ ou des profils supérieurs. AnalyzeForest recense les séries d’images lentes et les pics voisins. Vérification sur 1 022 suites synthétiques, un cas de décalage et deux relevés réels dont les anciens champs restent identiques.
+
+Stride et Traverse réussis dans UnrealEditor en 1080p. Au stick simulé, gain GPU de 0,246 à 0,262 ms. Au clavier simulé, onze paires de vues puis 177,61 FPS moyens après redémarrage. Voir les [mesures](PERFORMANCE.md). La pointe de 490 ms sans reflet de pierre reste inexpliquée. Contrôler le fil de jeu, les périphériques physiques et la version autonome.
+
 ## 25 décembre 2026 — Reflet des rochers
 
 Fresnel discret dans M_Lichen, sans émission ni nouvelle texture. Contrôle du graphe après rechargement réussi. Aucun changement de carte, de sprite ou de C++. Au clavier simulé, sur le rocher de gauche des vues 664 et 681, la luminance moyenne codée passe de 164,73 à 165,99 sur la zone claire et reste à 48,75 sur la face sombre. Ces petites zones ne représentent pas tous les angles de vue.

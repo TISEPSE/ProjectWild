@@ -49,6 +49,47 @@ def summary(frames):
     }
 
 
+def frame_budget(frames):
+    timings = {"game": 1, "render": 2, "rhi": 3, "gpu": 4}
+    slow = [i for i, frame in enumerate(frames) if frame[0] > budget]
+    spans = []
+    for i in slow:
+        if not spans or spans[-1][1] != i:
+            spans.append((i, i + 1))
+        else:
+            spans[-1] = (spans[-1][0], i + 1)
+
+    def describe(span):
+        start, end = span
+        rows = frames[start:end]
+        nearby = frames[max(0, start - 1):end + 1]
+        return {
+            "first_index": start, "frames": end - start,
+            "duration_ms": round(sum(row[0] for row in rows), 3),
+            "peak_ms": round(max(row[0] for row in rows), 3),
+            "nearby_peak_ms": {
+                name: round(max(row[column] for row in nearby), 3)
+                for name, column in timings.items()
+            },
+            "start_x_m": round(rows[0][10] / 100, 2),
+            "end_x_m": round(rows[-1][10] / 100, 2),
+        }
+
+    def peak_time(span):
+        return max(row[0] for row in frames[span[0]:span[1]])
+
+    return {
+        "over_percent": round(100 * len(slow) / len(frames), 4),
+        "over_runs": len(spans),
+        "longest_runs": [describe(span) for span in sorted(spans, key=lambda s: s[1] - s[0], reverse=True)[:5]],
+        "worst_run": describe(max(spans, key=peak_time)) if spans else None,
+        "same_row_over": {
+            name: sum(frames[i][column] > budget for i in slow)
+            for name, column in timings.items()
+        },
+    }
+
+
 def collection_scopes(path):
     phases = {
         "PyUtil::CollectGarbage": "python_ms",
@@ -215,6 +256,7 @@ def analyze(path):
     arch = [frame for frame in frames if 1400 <= frame[10] < 1800]
     return {
         "file": path.name, "total": summary(frames),
+        "frame_budget": frame_budget(frames),
         "first_frame_ms": frames[0][0],
         "after_first_frame": summary(frames[1:]) if len(frames) > 1 else None,
         "arch_x_14_18m": summary(arch) if arch else None,

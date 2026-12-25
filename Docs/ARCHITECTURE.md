@@ -239,6 +239,8 @@ $package = "$out\Windows"
 
 [AnalyzeForest.py](../Tools/AnalyzeForest.py) conserve toutes les images dans `total`, référence pour les 120 FPS. Les champs `first_frame_ms` et `after_first_frame` isolent l’effet éventuel du démarrage du relevé. Le champ `arch_x_14_18m` regroupe les passages dans les deux sens lorsque la caméra est entre 14 m inclus et 18 m exclus sur l’axe X du monde. Cette fenêtre suppose que l’arche reste à X = 16 m. Une fenêtre vide donne `null`.
 
+Le bloc `frame_budget` indique le pourcentage d’images au-delà de 1 000 / 120 ms et le nombre de séries consécutives hors budget. `longest_runs` décrit les cinq plus longues en nombre d’images. `worst_run` décrit la série contenant la pointe maximale, ou vaut `null` si le budget est respecté partout. Les indices commencent à zéro. `same_row_over` compte les dépassements simultanés par colonne du CSV. Pour tenir compte du décalage entre les fils, `nearby_peak_ms` inclut une ligne avant et après chaque série si disponible. Ces coïncidences ne démontrent pas un lien causal.
+
 Le champ `second_outbound_32_35s_by_lap` compare les captures CSV comportant plusieurs boucles. La fenêtre de référence va de 32 s incluses à 35 s exclues sur la traversée. Pour chaque aller, le script recale cette fenêtre par rapport au dernier retour au départ. Il compare aussi le maximum de chaque aller au même endroit à ±1 m en X, dans le sens de la montée.
 
 Pour le contrôle indépendant, relancer le binaire Windows avec les options du test clavier de [TestWindows.ps1](../Tools/TestWindows.ps1), deux boucles, sans `-ProfileForest`, avec `-trace=cpu,frame,bookmark,log`, `-tracefile=<chemin absolu vers la trace .utrace>` et `-abslog=<chemin absolu vers le journal .log>`. Ajouter `-ForestPad` pour le stick simulé. Répéter avec `-ProfileForest` pour comparer les deux mesures, puis avec le canal `gpu` ajouté aux quatre premiers sans CSV. Utiliser des noms distincts et lancer les essais successivement.
@@ -285,6 +287,10 @@ La migration Unreal `Tools/ArchStoneOnly.py` avec `-RemoveArchLeaves` est déjà
 ## Ombres du profil Moyen
 
 Dans `Config/DefaultScalability.ini`, la section `[ShadowQuality@1]` applique `r.ShadowQuality=4` à toutes les cartes du profil Moyen. Avec le filtre standard, Unreal 5.8.4 utilise un noyau PCF 5 × 5 au lieu de 3 × 3. La largeur du filtre est fixe. Les autres profils gardent leurs propres valeurs. Pour reproduire le témoin en session, utiliser `r.ShadowQuality 3`. Pour l’essai PCSS, ajouter `r.Shadow.FilterMethod 1` au témoin. Redémarrer sans surcharge entre mesures.
+
+## Reflets du profil Moyen
+
+La section `[ReflectionQuality@1]` de ce fichier fixe `r.SSR.Quality=0` sur toutes les cartes utilisant ce niveau de reflets. Le Fresnel de M_Lichen, la résolution interne et les niveaux supérieurs restent inchangés. Pour reproduire le témoin en session, utiliser `r.SSR.Quality 2`. Réexaminer ce compromis sur l’eau et sur les matériaux lisses ou mouillés.
 
 ## Contours des rochers
 

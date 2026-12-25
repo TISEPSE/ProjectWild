@@ -60,6 +60,7 @@
 | 52. Ombres du soleil | Filtre PCF 5 × 5 retenu sur le profil Moyen. PCSS écarté pour son coût. Vérifier le confort en mouvement et la stabilité des contours à la main. |
 | 53. Couronnes des chênes | Lumière transmise par les feuilles, matériau opaque. Contrôles automatiques réussis. Revoir le contraste en mouvement. |
 | 54. Arêtes des rochers | Reflet discret sur la pierre nue à contre-jour. Contrôle du matériau et de la traversée réussi. Revoir en mouvement les faces rasantes et les pointes près de l’arche. |
+| 55. Stabilité | Reflet de la pierre conservé. SSR coupés en qualité de reflets Moyenne après deux essais croisés. Identifier les pointes du fil de jeu avec une trace CPU. Revoir les surfaces humides lors de leur introduction. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 

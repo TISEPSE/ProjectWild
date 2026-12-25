@@ -521,3 +521,33 @@ Amberwood sous UnrealEditor -game en 1080p, son et compteur actifs, deux allers-
 | Répétition 162810 | 161,91 | 5,864 | 8,775 | 18,299 | 172 / 8 636 |
 
 Sur 216 portions appariées, les écarts GPU moyens sont de −0,053 et −0,018 ms. À hauteur de l’arche, 18 puis 15 images hors budget contre une pour le témoin. Les 15 dépassements du deuxième aller lors du premier essai ne reviennent pas sur le même passage. Pendant la répétition, la pointe à 44,06 m coïncide avec 20,81 ms sur le fil de rendu et 6,23 ms GPU. Les deux séries avec reflet dépassent plus souvent le budget. La cause reste à isoler par une comparaison alternée avec et sans effet.
+
+### Contrôle croisé du 25 décembre 2026
+
+Sur Amberwood en 1080p dans UnrealEditor -game, stick simulé, son et compteur actifs, deux allers-retours par série. Seul M_Lichen change entre les versions babb524 et 54b0d3f. Le fichier initial est rétabli et vérifié par empreinte LFS.
+
+| CSV | Reflet de la pierre | FPS moyens | GPU moyen (ms) | P99 image (ms) | Maximum (ms) | Hors budget |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 163205 | Oui | 161,33 | 5,875 | 8,019 | 15,45 | 49 / 8 606 |
+| 163324 | Non | 163,60 | 5,742 | 7,690 | 490,05 | 31 / 8 739 |
+| 163441 | Non | 170,06 | 5,601 | 6,576 | 13,49 | 5 / 9 071 |
+| 163559 | Oui | 169,98 | 5,604 | 6,622 | 13,20 | 3 / 9 067 |
+
+Avec le reflet, écarts GPU de +0,137 puis +0,006 ms sur 216 portions appariées. La fréquence des pointes ne suit pas le changement de matériau. Le plus gros blocage survient sans reflet, à X = 21,42 m au deuxième aller. Le fil de jeu atteint 507,07 ms à l’indice 5 093 juste avant la pointe de 490,05 ms à l’indice 5 094. Aucun de ces compteurs ne donne la cause du blocage. Conserver le matériau.
+
+### Coût des reflets à l’écran le 25 décembre 2026
+
+Même protocole, M_Lichen de babb524 sur les quatre séries. La dernière série précédente sert de premier témoin. Le réglage temporaire `r.SSR.Quality 0` coupe les reflets calculés à partir de l’image, indépendamment du Fresnel des rochers. Le réglage initial vaut 2.
+
+| CSV | SSR | FPS moyens | GPU moyen (ms) | P99 image (ms) | Maximum (ms) | Hors budget |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 163559 | 2 | 169,98 | 5,604 | 6,622 | 13,20 | 3 / 9 067 |
+| 163717 | 0 | 177,85 | 5,342 | 6,383 | 15,19 | 3 / 9 486 |
+| 163834 | 2 | 170,01 | 5,603 | 6,633 | 13,35 | 4 / 9 070 |
+| 163952 | 0 | 177,41 | 5,356 | 6,326 | 13,79 | 2 / 9 463 |
+
+Sur chacune des deux comparaisons, les 216 portions appariées coûtent moins au GPU sans SSR. Économie moyenne de 0,262 puis 0,246 ms. Les cinq images hors budget sans SSR sont isolées. Les durées maximales restent supérieures à 8,33 ms.
+
+Onze paires de vues à 45 Hz fixes au clavier simulé, captures 686 à 707. Écart absolu moyen de luminance codée entre 0,60 et 2,27 sur 255 selon le cadrage, hors des 55 premières lignes. Le vent et les particules varient aussi. La pierre reste lisible sur la vue de départ. Le réglage est limité au niveau Moyen des reflets, à réévaluer sur les surfaces humides.
+
+Après redémarrage sans surcharge, SSR à 0 via le profil et résolution interne à 100 %. Au clavier simulé, CSV 164227, deux allers-retours en 53,33 s, 177,61 FPS moyens, GPU moyen 5,349 ms, P99 de 6,374 ms, maximum de 13,662 ms. Deux images isolées sur 9 472 dépassent le budget, dont une près d’une collecte mémoire. Pic mémoire physique du processus de 2 163,3 Mo et pic GPU local de 442,7 Mo selon le CSV. Le minimum de 120 FPS reste à atteindre.

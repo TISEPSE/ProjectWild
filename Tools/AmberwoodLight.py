@@ -109,7 +109,7 @@ def vegetation():
               "Seed": node(mat, "PerInstanceRandom", -860, 810)}
     mat.set_editor_property("dithered_lod_transition", False)
     transition = """
-float keep = smoothstep(0.035 + Seed*0.10, 0.86 + Seed*0.14, Fade);
+float keep = smoothstep(0.01 + Seed*0.035, 0.96 + Seed*0.04, Fade);
 """
     inputs["Clock"] = node(mat, "Time", -860, 630)
     sway = shader(mat, "Sheltered breeze", inputs, transition + """
@@ -118,7 +118,7 @@ float height = saturate((Pos.z-Pivot.z) * 0.021);
 float wave = sin(dot(p,float2(1.05,0.63)) - Clock*1.56);
 float gust = sin(dot(p,float2(0.31,-0.48)) - Clock*0.72);
 float bend = height*height * (1.7*wave + 1.15*gust + 0.53*sin(3.9*p.y-Clock*2.35));
-return (Pivot-Pos)*(1-keep) + keep*float3(0.84*bend,0.62*bend,-0.032*bend*bend);
+return (Pivot-Pos)*(1-keep) + keep*keep*float3(0.84*bend,0.62*bend,-0.032*bend*bend);
 """)
     connect(sway, P.MP_WORLD_POSITION_OFFSET)
     return finish(mat)

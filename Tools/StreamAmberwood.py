@@ -17,6 +17,30 @@ rock_distance = 6200.0
 grass_range = (2000, 3550)
 
 
+def refresh_trail_readability(world, check):
+    targets = u.GameplayStatics.get_all_actors_of_class(world, u.WildSpriteTarget)
+    if len(targets) != 1:
+        raise RuntimeError("Expected one Scout in Amberwood")
+    visual = targets[0].get_component_by_class(u.PaperFlipbookComponent)
+    tint = visual.get_editor_property("sprite_color")
+    print("PW_SCOUT", tint)
+    def matches(color):
+        return all(abs(getattr(tint, key) - getattr(color, key)) < 0.001 for key in "rgba")
+    if check:
+        if not matches(forest.scout_tint):
+            raise RuntimeError("Unexpected Scout tint")
+        return
+    if not matches(forest.scout_tint) and not matches(u.LinearColor(0.32, 0.28, 0.23, 1)):
+        raise RuntimeError("Unexpected existing Scout tint")
+    lighting.vegetation()
+    if not matches(forest.scout_tint):
+        targets[0].modify()
+        visual.modify()
+        visual.set_sprite_color(forest.scout_tint)
+        if not u.EditorLoadingAndSavingUtils.save_map(world, forest.target):
+            raise RuntimeError(forest.target)
+
+
 def refresh_visibility(world, check=False):
     volumes = [v for v in u.GameplayStatics.get_all_actors_of_class(world, u.LevelStreamingVolume)
                if v.get_actor_label().startswith("UndergrowthVolume_")]
@@ -199,7 +223,12 @@ if __name__ == "__main__":
     level = u.EditorLoadingAndSavingUtils.load_map(forest.target)
     if not level:
         raise RuntimeError(forest.target)
-    if "-checkvisibility" in u.SystemLibrary.get_command_line().lower():
+    if "-trailreadability" in u.SystemLibrary.get_command_line().lower():
+        refresh_trail_readability(level, False)
+    elif "-checktrailreadability" in u.SystemLibrary.get_command_line().lower():
+        refresh_trail_readability(level, True)
+        refresh_visibility(level, check=True)
+    elif "-checkvisibility" in u.SystemLibrary.get_command_line().lower():
         refresh_visibility(level, check=True)
     elif "-visibilityonly" in u.SystemLibrary.get_command_line().lower():
         refresh_visibility(level)

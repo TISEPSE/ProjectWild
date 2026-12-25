@@ -121,6 +121,12 @@ Pour examiner les racines et l’arche dans les deux sens, utiliser la commande 
 
 Le trajet d’inspection quitte légèrement le centre du chemin pour s’approcher du chêne de gauche. Il compare deux postures au même endroit, longe les racines accroupi et franchit l’arche au sprint dans les deux sens. Les six captures dans `Saved/Screenshots/WindowsEditor` complètent la vérification des postures et de la vitesse.
 
+### Lisibilité dans Amberwood
+
+Depuis le 25 décembre, la réduction des touffes dans `M_MeadowBreeze` reste comprise entre 20 et 35,5 m. Selon la graine de chaque instance, le fondu actif occupe 14,73 à 14,80 m au lieu de 12,79 à 13,41 m. L’amplitude du vent varie avec le carré de la taille restante. La brise proche reste identique. Aucune modification du nombre d’instances, des distances ou des volumes.
+
+Le Scout d’Amberwood utilise la teinte linéaire (0,37, 0,325, 0,265) définie dans `BuildAmberwood.py`. Ses dessins et les acteurs de l’atelier sont inchangés. Pour réappliquer ces deux ajustements sur la carte convertie, utiliser le commandlet Python avec `Tools/StreamAmberwood.py -TrailReadability` (option séparée de la valeur de `-script`). Il vérifie la présence d’un seul Scout et sa teinte initiale ou actuelle avant d’écrire. Relancer avec `-CheckTrailReadability` seul pour contrôler la teinte et les paramètres de visibilité enregistrés. Vérifier le matériau en jeu avec les captures ci-dessous.
+
 ### Captures pendant les rotations et le sprint
 
 Dans deux processus séparés sur Amberwood en 1920 × 1080 avec `-UseFixedTimeStep -fps=45 -DisablePython`, sans profilage, les captures sont enregistrées dans `Saved/Screenshots/WindowsEditor`.

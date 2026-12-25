@@ -6,6 +6,12 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Après modification de la forêt le 25 décembre 2026
+
+CSV 104647. Deux allers-retours réussis au clavier simulé, caméra automatique, mode jeu séparé UnrealEditor-Cmd en 1920 × 1080 sans Python, sans VSync, sans pas fixe et sans capture d’écran. Sur 53,33 s et 9 393 images, moyenne de 176,12 FPS, P99 de 6,41 ms, GPU moyen de 5,42 ms, pic de RAM de 2 124,5 Mo.
+
+Deux images dépassent 8,33 ms. La première dure 10,11 ms et une autre atteint 8,79 ms près du nettoyage mémoire. Aucun dépassement dans les fenêtres de rotation ou de chargement à deux images près. Le minimum de 120 FPS reste non atteint. Cette série courte ne mesure pas un gain par rapport à la version précédente. Manette en temps réel et version Windows autonome à contrôler séparément.
+
 ## Six allers-retours par commande le 24 décembre 2026
 
 Mode jeu séparé via UnrealEditor-Cmd sur Amberwood, 1080p à 100 %, sans VSync ni pas fixe, avec `-DisablePython -ProfileForest -ForestReturn -ForestLoops=6`. Les deux parcours ont réussi en 160,08 s chacun. Seul l’essai au stick simulé ajoute la trace CPU Insights. Les écarts ne peuvent donc pas être attribués au périphérique.

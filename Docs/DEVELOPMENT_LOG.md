@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Fondu des herbes et lisibilité dans la forêt
+
+Après accord de Baptiste, ajustement du matériau de l’herbe et de la teinte du Scout dans Amberwood via Unreal. Le fondu utilise une plage plus large et réduit le vent au loin. Le contrôle après rechargement retrouve la teinte prévue et les 889 instances. Aucun changement C++ dans cette étape.
+
+TSK-11. En mode jeu séparé 1080p à 45 Hz fixes, 36 rotations réussies et 48 captures. Traversée avec sprint et accroupissement réussie au clavier simulé (35 captures), puis à la manette simulée (6 captures). La pente maximale théorique de la courbe de taille passe de 11,73 à 10,19 points de pourcentage par mètre pour une graine nulle. Cela ne garantit pas la disparition de toutes les apparitions tardives.
+
+TSK-15. À X = 18,5 m vers le départ, dans la zone de 68 × 110 pixels à partir de (920, 610) qui contient le Scout, l’écart type de la luminosité pondérée des pixels passe de 38,30 à 41,21 sur 255. La zone adjacente à droite passe de 17,41 à 17,37. Captures locales 223 et 430. Le contraste interne augmente dans ce cadrage. La lecture en déplacement entre 20 et 30 m reste à apprécier. Voir les [mesures en temps réel](PERFORMANCE.md).
+
 ## 25 décembre 2026 — Inspection de la forêt et du Scout
 
 TSK-11. Sur Amberwood en 1080p à 45 Hz fixes le 24, 48 captures sur douze demi-tours aux limites exactes. Dans les deux bandes latérales de 800 × 500 pixels (lignes 500 à 999), la différence de surface verte entre les captures 1 et 15 ne dépasse pas 389 pixels par bande (vert supérieur ou égal aux canaux rouge et bleu augmentés de 12). Près du départ, le Scout animé explique une forte différence au centre. Au retour en sprint, le pilier de l’arche masque progressivement le côté gauche. Aucun grand groupe de végétation apparu brutalement repéré sur les vues examinées. Ces observations ne suffisent pas à exclure une touffe isolée, un scintillement ou un changement de détail pendant une rotation libre.

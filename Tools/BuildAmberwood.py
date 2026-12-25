@@ -192,6 +192,8 @@ def place(mesh,p=(0,0,0),yaw=0,scale=1,solid=True,shadow=True):
     c.set_cast_shadow(shadow)
     return a
 
+scout_tint = C(0.37,0.325,0.265,1)
+
 def trail(x):
     return 2.8*sin(x*0.152)-1.4*sin(x*0.305)
 def path_z(x):
@@ -640,7 +642,7 @@ def setup():
     visual=t.get_component_by_class(u.PaperFlipbookComponent)
     visual.set_flipbook(u.load_asset(source+"FB_Scout_Idle_Front"))
     visual.set_material(0,u.load_asset("/Paper2D/MaskedUnlitSpriteMaterial"))
-    visual.set_sprite_color(C(0.32,0.28,0.23,1))
+    visual.set_sprite_color(scout_tint)
     shadow=t.get_component_by_class(u.PaperSpriteComponent)
     shadow.set_sprite(u.load_asset(source+"SPR_ScoutShadow"))
     shadow.set_material(0,u.load_asset("/Paper2D/TranslucentUnlitSpriteMaterial"))

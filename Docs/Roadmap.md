@@ -51,6 +51,7 @@
 | 43. Limites de chargement | 36 demi-tours de caméra réussis dans les deux sens à 45 Hz fixes, puis 36 en temps réel. Douze allers-retours supplémentaires sans reproduction des anciens gels. Le minimum de 120 FPS reste à atteindre. |
 | 44. Inspection en mouvement | Captures après rotation aux six limites et en sprint près de l’arche. Au clavier et au stick simulés, les 30 positions de sprint coïncident à 45 Hz fixes. Contrôler en jeu les petits changements de feuillage et la lecture du Scout entre 20 et 30 m. |
 | 45. Herbes et Scout | Fondu plus progressif et vent atténué au loin. Scout légèrement éclairci dans Amberwood. Revoir en mouvement les touffes éloignées et la silhouette dans les zones d’ombre. |
+| 46. Ligne de vue du Scout | Sur le sentier de retour, centre du sprite dégagé de 20 à 25 m aux positions testées. À 26 m, le mobilier du chemin coupe la vue, puis l’arche de 27 à 30 m. Examiner les transitions en caméra libre avant tout ajustement. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 

@@ -134,6 +134,12 @@ Dans deux processus séparés sur Amberwood en 1920 × 1080 avec `-UseFixedTimeS
 - `ProjectWild.Forest.Boundaries` avec `-CaptureTurns` place la caméra de test à 1,65 m au-dessus du profil théorique du chemin. Aux six limites exactes dans les deux sens, les mises à jour 1, 4, 10 et 15 après la rotation déclenchent une capture. La première capture peut manquer la première image rendue.
 - `ProjectWild.Forest.Traverse` avec `-InspectTrail -CaptureSprint` échantillonne chaque mise à jour entre 17,5 et 19,5 m dans les deux sens et contrôle une vitesse supérieure à 6 m/s. La vue de l’arche à 19 m est partagée avec cette série. Ajouter `-ForestPad` pour la manette simulée. Le stick est explicitement remis au neutre pendant les deux poses près du chêne. Les lignes `Oak stop`, `Oak pass` et `Sprint sample` permettent de vérifier les positions.
 
+### Visibilité du Scout sur le sentier
+
+Lancer `ProjectWild.Forest.ScoutSight` sur Amberwood en mode jeu séparé à 1920 × 1080, `-UseFixedTimeStep -fps=45`, sans profilage ni autre capture. La caméra temporaire reprend le profil du sentier à 1,65 m et vise le centre du sprite avec un champ horizontal de 95°. Elle se place à 10 et 15 m puis tous les mètres de 20 à 30 m. Le journal indique l’abscisse et le premier obstacle rencontré par le rayon central sur le canal Visibility. À chaque distance, deux captures montrent le Scout puis le décor seul après masquage temporaire du sprite. Le test rétablit ensuite le sprite et la caméra.
+
+Exécuter `./Tools/MeasureScoutSight.ps1 -Log <journal.log>` avec le journal de ce processus et ses 26 PNG locaux. Le carré centré couvre la hauteur théorique du sprite, arrondie au nombre pair supérieur. Chaque pixel modifié d’au moins 40 niveaux sur un canal RVB compte une fois. Le carré témoin est décalé à droite avec un intervalle de quatre pixels. Le vent et les particules peuvent modifier les deux zones. Le résultat signale les endroits à examiner. Il ne valide ni le confort de lecture ni la visibilité complète du personnage.
+
 ## Finitions du sentier
 
 Après la conversion du sous-bois, exécuter [FinishAmberwood.py](../Tools/FinishAmberwood.py) avec le même commandlet Python et `-nullrhi` pour éviter la compilation de graphes incomplets pendant leur construction. Contrôler les matériaux sauvegardés dans une session de jeu séparée. Sur la scène déjà finalisée, `-MaterialsOnly` régénère les matériaux sans reconstruire la géométrie des chênes et du sentier.

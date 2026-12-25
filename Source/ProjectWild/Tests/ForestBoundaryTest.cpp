@@ -3,6 +3,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Camera/CameraActor.h"
+#include "ForestTestPath.h"
 #include "Engine/Engine.h"
 #include "Engine/LevelStreaming.h"
 #include "Engine/World.h"
@@ -124,17 +125,12 @@ private:
         ++Step;
         bTurning = false;
         Started = StableSince = Now;
-        const double X = PositionX();
-        const double Y = 280 * FMath::Sin(0.00152 * X) - 140 * FMath::Sin(0.00305 * X);
-        double Z = 650;
-        if (bCapture)
+        FVector Eye = ForestTestPath::Eye(PositionX());
+        if (!bCapture)
         {
-            const double M = X / 100;
-            const double Hill = (M - 55) / 10;
-            Z = 165 + 100 * (0.045 * M - 0.8 * FMath::Sin(0.123 * M) - 0.25 * FMath::Sin(0.32 * M)
-                + 2.4 * FMath::Exp(-Hill * Hill));
+            Eye.Z = 650;
         }
-        Camera->SetActorLocationAndRotation(FVector(X, Y, Z), FRotator(0, IsReturning() ? 180 : 0, 0));
+        Camera->SetActorLocationAndRotation(Eye, FRotator(0, IsReturning() ? 180 : 0, 0));
     }
 
     static int32 VisibleMask(const UWorld* World)

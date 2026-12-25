@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Ligne de vue et mesure à la manette
+
+TSK-18. Deux allers-retours en temps réel avec le stick simulé après modification du rendu. 176,51 FPS moyens et deux dépassements du budget sur 9 414 images, au début et près du nettoyage mémoire. Voir les [mesures](PERFORMANCE.md). La version Windows autonome et les périphériques physiques restent à tester.
+
+TSK-15. Ajout du [test de ligne de vue](ARCHITECTURE.md) et partage du profil du chemin avec le test des limites. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Boundaries réussi avec captures après le partage du profil. Deux séries ScoutSight réussies à 45 Hz fixes, chacune avec 13 paires en 1080p. Aucun changement de carte, de personnage ou de réglage dans cette étape.
+
+Sur les deux séries, de 20 à 25 m inclus, 768 à 1 120 pixels changent au centre contre 0 à 1 dans le carré témoin. Le rayon central est libre. L’arche masque le centre à 15 m et de 27 à 30 m. À 26 m, le rayon rencontre SM_Wayside. À 30 m, 120 puis 122 pixels changent malgré l’obstacle central. Une occultation partielle reste possible. Ces résultats concernent le sentier dans le sens du retour avec une caméra orientée vers le Scout. Vérifier la lisibilité en déplacement libre et sur les pentes.
+
 ## 25 décembre 2026 — Fondu des herbes et lisibilité dans la forêt
 
 Après accord de Baptiste, ajustement du matériau de l’herbe et de la teinte du Scout dans Amberwood via Unreal. Le fondu utilise une plage plus large et réduit le vent au loin. Le contrôle après rechargement retrouve la teinte prévue et les 889 instances. Aucun changement C++ dans cette étape.

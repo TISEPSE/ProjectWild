@@ -10,7 +10,11 @@
 
 CSV 104647. Deux allers-retours réussis au clavier simulé, caméra automatique, mode jeu séparé UnrealEditor-Cmd en 1920 × 1080 sans Python, sans VSync, sans pas fixe et sans capture d’écran. Sur 53,33 s et 9 393 images, moyenne de 176,12 FPS, P99 de 6,41 ms, GPU moyen de 5,42 ms, pic de RAM de 2 124,5 Mo.
 
-Deux images dépassent 8,33 ms. La première dure 10,11 ms et une autre atteint 8,79 ms près du nettoyage mémoire. Aucun dépassement dans les fenêtres de rotation ou de chargement à deux images près. Le minimum de 120 FPS reste non atteint. Cette série courte ne mesure pas un gain par rapport à la version précédente. Manette en temps réel et version Windows autonome à contrôler séparément.
+Deux images dépassent 8,33 ms. La première dure 10,11 ms et une autre atteint 8,79 ms près du nettoyage mémoire. Aucun dépassement dans les fenêtres de rotation ou de chargement à deux images près.
+
+CSV 125340. Deux allers-retours réussis avec le stick simulé dans les mêmes conditions. Sur 53,33 s et 9 414 images, moyenne de 176,51 FPS, P99 de 6,42 ms, GPU moyen de 5,41 ms, pic de RAM de 2 120,2 Mo. La première image atteint 11,65 ms et une autre 10,27 ms près du nettoyage mémoire. Aucun autre dépassement.
+
+Le minimum de 120 FPS reste non atteint. Ces séries courtes ne mesurent pas un gain par rapport à la version précédente. Version Windows autonome à contrôler séparément.
 
 ## Six allers-retours par commande le 24 décembre 2026
 

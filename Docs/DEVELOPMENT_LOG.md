@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Collectes et intégrité des secteurs
+
+Trois séries complètes de cinq allers-retours sous UnrealEditor, chacune avec deux collectes et onze contrôles du décor. Au clavier simulé, témoin réussi, recherche incrémentale en échec au moulin et autre essai interrompu avant la première collecte. Au stick simulé, témoin et regroupement incrémental réussis sans gain reproductible. Voir les [mesures](PERFORMANCE.md). Aucune variante appliquée au jeu. Essais physiques et autonomes à faire.
+
+AnalyzeForest vérifie le retour final et propose `--forest-log` pour contrôler le chargement. Essais sur journaux réels et six cas invalides simulés. Les deux relevés en échec sont rejetés. Aucun changement C++.
+
 ## 25 décembre 2026 — Diagnostic du fil de jeu
 
 Deux tests Traverse réussis avec Unreal Insights. Au clavier simulé, une pointe de 9,70 ms. Au stick simulé, une pointe de 9,59 ms. Toutes deux pendant le nettoyage mémoire. Le blocage de 490 ms ne se reproduit pas. Voir les [mesures et limites](PERFORMANCE.md). Essais physiques et autonomes toujours ouverts.

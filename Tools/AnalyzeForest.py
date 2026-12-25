@@ -90,6 +90,27 @@ def frame_budget(frames):
     }
 
 
+def check_forest_log(path, capture, laps):
+    text = path.read_text(encoding="utf-8-sig")
+    outputs = re.findall(r"LogCsvProfiler: Display: Capture Ended\. Writing CSV to file\s*:\s*([^\r\n]+)", text)
+    if len(outputs) != 1 or outputs[0].strip().replace("\\", "/").split("/")[-1] != capture.name:
+        raise ValueError("Forest log does not match the capture")
+    for line in text.splitlines():
+        if "L_Undergrowth_" in line and re.search(r"fail|error|unable|could not|couldn't|not found|missing", line, re.I):
+            raise ValueError("Undergrowth streaming error in forest log")
+    if not re.search(r"Test Completed\. Result=\{Success\}.*ProjectWild\.Forest\.Traverse", text):
+        raise ValueError("Missing successful forest traversal")
+    pattern = r"Forest cells loaded (\d+)/(\d+), visible batches (\d+), plants (\d+)"
+    checks = [tuple(map(int, row)) for row in re.findall(pattern, text)]
+    if len(checks) != 2 * laps + 1:
+        raise ValueError("Missing or extra round-trip checkpoints")
+    for index, row in enumerate(checks):
+        loaded, total, batches, plants = row
+        if total != 9 or loaded != 6 + index % 2 or not 0 < batches < plants or row != checks[index % 2]:
+            raise ValueError(f"Inconsistent Amberwood checkpoint {index}: {row}")
+    return {"checkpoints": len(checks), "entrance": checks[0], "mill": checks[1]}
+
+
 def collection_scopes(path):
     phases = {
         "PyUtil::CollectGarbage": "python_ms",
@@ -151,8 +172,7 @@ def collection_intervals(frames):
     return {"intervals": intervals, "unmatched_markers": unmatched + int(pending is not None)}
 
 
-def incomplete_route_message(frames):
-    message = "Unexpected order of route markers"
+def incomplete_route_message(frames, message="Unexpected order of route markers"):
     last_x = frames[-1][10]
     duration = 0.0
     for frame in reversed(frames):
@@ -182,6 +202,8 @@ def analyze(path):
     boundaries = [0, *returns, len(frames)]
     if (turns or returns) and (len(turns) != len(returns)+1 or any(not a < t < b for a, t, b in zip(boundaries, turns, boundaries[1:]))):
         raise ValueError(incomplete_route_message(frames))
+    if turns and abs(frames[-1][10]) > 100:
+        raise ValueError(incomplete_route_message(frames, "Missing final return to the entrance"))
     markers = {"gc": gc, "turn": turns+returns, "stream": streaming}
     windows = {key: {j for i in ids for j in range(max(0, i-2), min(len(frames), i+3))}
                for key, ids in markers.items()}
@@ -280,16 +302,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--insights", type=Path, help="GameThread timing events CSV for a single capture")
+    parser.add_argument("--forest-log", type=Path, help="Check Amberwood round-trip sectors against the Unreal log")
     args = parser.parse_args()
-    if args.insights and len(args.files) != 1:
-        parser.error("Use one capture per Insights export")
+    if (args.insights or args.forest_log) and len(args.files) != 1:
+        parser.error("Use one capture per log or Insights export")
     for file in args.files:
-        result = analyze(file)
-        if args.insights:
-            try:
+        try:
+            result = analyze(file)
+            if args.forest_log:
+                result["forest"] = check_forest_log(args.forest_log, file, len(result["laps"]))
+            if args.insights:
                 result["trace_collections"] = collection_scopes(args.insights)
-            except (OSError, ValueError) as error:
-                parser.error(str(error))
-            if not result["trace_collections"]:
-                parser.error("No complete reachability analysis found in the trace export")
+                if not result["trace_collections"]:
+                    parser.error("No complete reachability analysis found in the trace export")
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
         print(json.dumps(result, ensure_ascii=False))

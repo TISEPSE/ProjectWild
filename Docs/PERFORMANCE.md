@@ -6,6 +6,29 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Collectes successives du 25 décembre 2026
+
+Sur le commit 75c9f45, Amberwood en mode jeu dans UnrealEditor à 1080p natif, son et compteur actifs, sans Python ni VSync. Cinq allers-retours prévus par processus avec CSV et trace CPU. Les réglages de collecte restent locaux aux processus. La purge périodique garde son intervalle de 61,1 s. Les fenêtres de mesure incluent deux images de marge avant et après les marqueurs. Les pics globaux peuvent survenir hors de ces fenêtres.
+
+Les séries retenues doivent présenter six secteurs chargés sur neuf à l’entrée et sept au moulin. Le témoin clavier compte 18 lots dans les deux cas, avec respectivement 688 et 709 plantes. Vérifier les onze points par série avec `--forest-log`.
+
+| CSV clavier simulé | Variante | Résultat |
+| --- | --- | --- |
+| 171002 | Témoin | 178,52 FPS moyens sur 133,38 s, 4 images hors budget sur 23 811. Pics de 10,55 puis 9,10 ms près des collectes. Pic mémoire du processus de 2 149,4 Mo. |
+| 171240 | Recherche incrémentale seule, limite 2 ms | Échec de Traverse. À partir du troisième passage au moulin, secteurs 7 et 8 absents, cinq secteurs chargés, 15 lots et 610 plantes. Mesure rejetée. |
+| 171519 | Regroupement incrémental seul | Arrêt avant la première collecte. Caméra immobile à X = 12,30 m pendant les 16,13 dernières secondes. Comparaison impossible. |
+
+Le premier essai modifié utilise `gc.AllowIncrementalReachability 1` et `gc.IncrementalReachabilityTimeLimit 0.002`, avec `gc.AllowIncrementalGather 0`. La seconde variante active uniquement `gc.AllowIncrementalGather 1`. Les fichiers restent dans `Saved/Profiling/TSK38` et `Saved/Profiling/CSV`.
+
+Au stick simulé, les deux séries de 133,38 s respectent les onze contrôles de secteurs et de végétation du témoin clavier. Les deux collectes, vers 51 et 112 s, tiennent chacune dans une seule image selon les marqueurs CSV. Les durées Insights correspondent à ConditionalCollectGarbage sur le fil de jeu.
+
+| CSV et variante | FPS moyens | Images hors budget | Pics près des collectes (ms) | Durées Insights (ms) | Maximum du trajet (ms) | Pic mémoire processus (Mo) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 211119 · Regroupement incrémental seul | 178,14 | 18 / 23 761 | 9,78 et 9,25 | 7,53 et 6,84 | 11,68 | 2 145,6 |
+| 211357 · Témoin | 175,54 | 18 / 23 413 | 8,99 et 11,20 | 6,67 et 8,45 | 11,20 | 2 140,1 |
+
+Deux dépassements autour des collectes dans chaque série au stick, aucun lors des demi-tours. Le premier pic augmente et le second baisse. Aucun gain reproductible sur le nettoyage. Conserver les réglages initiaux. Les 120 FPS minimum restent à atteindre. Les traces visent les durées CPU, sans diagnostic des allocations individuelles.
+
 ## Diagnostic CPU du 25 décembre 2026 après optimisation
 
 Version 95c126e dans UnrealEditor -game sur Amberwood en 1080p natif, son et compteur actifs, SSR à 0. Deux allers-retours par commande simulée, sans CSV, Python, VSync ni cadence imposée. Traces CPU locales dans `Saved/Profiling/TSK37`. Les valeurs décrivent les intervalles moteur pendant le trajet. Elles ne mesurent pas la présentation à l’écran.

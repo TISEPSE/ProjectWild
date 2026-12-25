@@ -140,6 +140,24 @@ Lancer `ProjectWild.Forest.ScoutSight` sur Amberwood en mode jeu séparé à 192
 
 Exécuter `./Tools/MeasureScoutSight.ps1 -Log <journal.log>` avec le journal de ce processus et ses 26 PNG locaux. Le carré centré couvre la hauteur théorique du sprite, arrondie au nombre pair supérieur. Chaque pixel modifié d’au moins 40 niveaux sur un canal RVB compte une fois. Le carré témoin est décalé à droite avec un intervalle de quatre pixels. Le vent et les particules peuvent modifier les deux zones. Le résultat signale les endroits à examiner. Il ne valide ni le confort de lecture ni la visibilité complète du personnage.
 
+## Son de la traversée
+
+La carte principale d’Amberwood contient un seul `AAmberwoodAudio`. Ses treize Sound Waves sont des références de la carte. La boucle stéréo démarre progressivement sur 1,5 s. Le vent et les oiseaux font partie du même enregistrement. Les douze pas mono sont répartis en deux banques, sans répétition immédiate dans une banque. La hauteur varie de ±4 %. Le volume de base des pas vaut 0,12 accroupi, 0,25 en marche et 0,36 au sprint. L’ambiance vaut 0,26.
+
+Le calcul suit la distance horizontale du personnage local au sol. Un pas correspond à 1,45 m accroupi, 2 m en marche et 2,30 m en sprint à pleine vitesse. Le premier appui arrive après 40 % de cette distance. Pas de son de pas en l’air ou à l’arrêt. Les sauts de position de plus de 1,25 m par image réinitialisent la cadence. Le chemin utilise la même courbe et la même largeur que `BuildAmberwood.py`. Le gravier représente la terre caillouteuse et l’herbe couvre le reste. Les rochers et le bois ne disposent pas de sons propres. Ce prototype local ne reproduit pas les pas des autres joueurs.
+
+### Sources et licence
+
+Joseph Sardin, BigSoundBank, licence CC0 indiquée sur les trois fiches consultées le 25 décembre 2026. Aucune musique. Les fichiers d’origine restent dans `Saved/FieldAudio`. Les ressources importées sont versionnées avec Git LFS.
+
+- [Forest: On the Edge](https://bigsoundbank.com/forest-on-the-edge-s0905.html), `0905.wav`. Extrait de 6 à 48 s, raccord de 4 s à puissance constante, boucle de 38 s.
+- [Footsteps on gravels #1](https://bigsoundbank.com/steps-on-gravels-s0510.html), `0510.wav`. Six extraits de 380 ms.
+- [Steps in the short grass](https://bigsoundbank.com/steps-in-the-short-grass-s0854.html), `0854.wav`. Six extraits de 380 ms.
+
+Pour reconstruire depuis les WAV 48 kHz PCM 16 bits, placer les trois originaux aux noms indiqués puis lancer `py -3 -B Tools/PrepareTrailAudio.py`. Le script vérifie les empreintes des fichiers, applique les fondus et ajuste les niveaux. Le commandlet Python Unreal avec `Tools/ImportTrailAudio.py` importe les clips manquants et place l’acteur sur la carte existante. Il ne remplace pas les clips déjà importés. Ajouter `-CheckAudio` pour vérifier sans écrire. Refaire cette étape après une reconstruction de la carte.
+
+Exécuter séparément sur Amberwood les tests `ProjectWild.Audio.Stride` et `ProjectWild.Audio.GrassDetour`. Le second simule D depuis le départ. Pour entendre le résultat, omettre `-nosound` et `-nullrhi`. Avec `-LogCmds="LogAudioMixer Verbose"`, vérifier les voix ForestEdge, Gravel et Grass. Écouter en jeu la jonction de la boucle, le niveau du vent et les changements de sol.
+
 ## Finitions du sentier
 
 Après la conversion du sous-bois, exécuter [FinishAmberwood.py](../Tools/FinishAmberwood.py) avec le même commandlet Python et `-nullrhi` pour éviter la compilation de graphes incomplets pendant leur construction. Contrôler les matériaux sauvegardés dans une session de jeu séparée. Sur la scène déjà finalisée, `-MaterialsOnly` régénère les matériaux sans reconstruire la géométrie des chênes et du sentier.

@@ -6,6 +6,10 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Avec son le 25 décembre 2026
+
+CSV 131429. Deux allers-retours avec stick simulé, caméra automatique, mixeur actif et journal audio détaillé. Mode jeu séparé UnrealEditor-Cmd en 1920 × 1080 sans Python, sans VSync ni pas fixe. 9 404 images en 53,33 s, moyenne de 176,35 FPS, P99 de 6,38 ms, GPU moyen de 5,41 ms, pic de RAM de 2 135,6 Mo. Deux dépassements de 8,33 ms, la première image à 13,10 ms et une autre près de la collecte à 9,50 ms. Aucun dépassement autour des rotations ou des chargements. Le minimum de 120 FPS reste non atteint. Une série par configuration ne permet pas d’isoler le coût du son.
+
 ## Après modification de la forêt le 25 décembre 2026
 
 CSV 104647. Deux allers-retours réussis au clavier simulé, caméra automatique, mode jeu séparé UnrealEditor-Cmd en 1920 × 1080 sans Python, sans VSync, sans pas fixe et sans capture d’écran. Sur 53,33 s et 9 393 images, moyenne de 176,12 FPS, P99 de 6,41 ms, GPU moyen de 5,42 ms, pic de RAM de 2 124,5 Mo.

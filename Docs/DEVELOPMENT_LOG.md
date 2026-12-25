@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Premiers sons d’Amberwood
+
+TSK-30. Après accord de Baptiste, intégration de trois enregistrements CC0 de Joseph Sardin. Les [sources et le traitement](ARCHITECTURE.md) sont documentés. Treize Sound Waves dans la carte de forêt, environ 4,95 Mo de ressources Unreal sur disque. Réouverture par commandlet réussie, une boucle stéréo et deux banques de six pas mono retrouvées.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Stride vérifie la cadence à 45 et 120 Hz simulés, le silence à l’arrêt et en l’air, ainsi que les changements de position brusques. Clavier simulé à 45 Hz fixes, sprint et passage accroupi réussis. Un détour de 5,04 m vers la droite a déclenché Gravel6 puis Grass3 et Grass5 dans le mixeur. Stick simulé en temps réel, deux allers-retours réussis avec l’ambiance active. Voir les [mesures](PERFORMANCE.md).
+
+L’extrait local `Saved/FieldAudio/AmberwoodPreview.wav` est un montage de 15 s des clips préparés, sans traitement du mixeur Unreal. Écoute humaine du raccord, équilibre des niveaux en jeu, périphériques physiques et version autonome encore à vérifier.
+
 ## 25 décembre 2026 — Ligne de vue et mesure à la manette
 
 TSK-18. Deux allers-retours en temps réel avec le stick simulé après modification du rendu. 176,51 FPS moyens et deux dépassements du budget sur 9 414 images, au début et près du nettoyage mémoire. Voir les [mesures](PERFORMANCE.md). La version Windows autonome et les périphériques physiques restent à tester.

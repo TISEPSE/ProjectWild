@@ -49,6 +49,14 @@ La botte parcourt 8 pixels entre deux contacts, soit 25 cm à 0,32 pixel par cen
 
 Pour juger le résultat en jeu, observer le marcheur depuis un point fixe dans les deux sens de son trajet, hors demi-tour. Comparer les quatre vues de trois quarts au profil. Suivre un pied image par image pendant l’appui et vérifier qu’il reste proche du même point au sol pendant que le corps avance.
 
+## Contre-jour dans Amberwood
+
+Seul le Scout de la forêt utilise `M_ScoutRim`. Ce matériau Paper2D masqué et sans éclairage direct conserve la teinte du composant. Il lit le pixel courant de T_Scout, le voisin supérieur et le voisin latéral du côté du soleil. Un voisin situé hors de la case de 48 × 48 est considéré comme transparent. L’alpha de sortie reprend celui du dessin et du composant. La couleur chaude est appliquée à l’intérieur de la silhouette sur un pixel source.
+
+La direction du soleil atmosphérique et celle de la caméra règlent l’intensité. L’effet s’atténue quand le sprite devient petit et disparaît lorsque le soleil passe sous l’horizon. Il ne teste pas si un obstacle cache le soleil. Les sprites de l’atelier L_Directions et l’ombre au sol gardent leurs matériaux.
+
+Après reconstruction de la forêt, lancer le commandlet Python Unreal avec [ScoutRim.py](../Tools/ScoutRim.py) et `-ApplyScoutRim`. Sans cette option, le script vérifie la carte sans écrire. Il attend une planche de 384 × 288 pixels, les 16 animations et la teinte de la forêt. Le matériau vise uniquement cette planche. Réexaminer ses coordonnées en cas de regroupement dans un autre atlas.
+
 ## Taille apparente du Scout
 
 Lancer `./Tools/MeasureScout.ps1` sous Windows pour lire les 48 poses du PNG local. Sur chacune, la première et la dernière ligne contiennent au moins un pixel d’alpha supérieur ou égal à 128. Aucune marge transparente sous la silhouette ne décale les appuis. Ce contrôle ne mesure pas le contact de chaque botte avec une pente.

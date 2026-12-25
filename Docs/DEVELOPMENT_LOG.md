@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Contre-jour du Scout dans Amberwood
+
+TSK-39. Matériau masqué appliqué dans Unreal au Scout seul. Le reflet suit le soleil et la caméra sans calculer les ombres des arbres. Planche, ombre au sol et atelier inchangés. Aucun changement C++.
+
+Contrôle après rechargement des 16 animations et analyse des masques des 48 poses. Traversée et cadence des pas réussies au clavier simulé avant et après. Parcours au stick simulé à 173,33 FPS de moyenne avec reflet sous éditeur. Voir PERFORMANCE.md.
+
+ScoutSight a produit 13 paires de vues entre 10 et 30 m. L’arche masque le Scout à 15 et 29 m, le décor SM_Wayside à 26 m. Orbit réussi dans l’atelier avec son matériau initial. Vérifier le reflet en mouvement dans la forêt au clavier-souris physique puis à la manette physique. Version autonome à tester.
+
 ## 25 décembre 2026 — Collectes et intégrité des secteurs
 
 Trois séries complètes de cinq allers-retours sous UnrealEditor, chacune avec deux collectes et onze contrôles du décor. Au clavier simulé, témoin réussi, recherche incrémentale en échec au moulin et autre essai interrompu avant la première collecte. Au stick simulé, témoin et regroupement incrémental réussis sans gain reproductible. Voir les [mesures](PERFORMANCE.md). Aucune variante appliquée au jeu. Essais physiques et autonomes à faire.

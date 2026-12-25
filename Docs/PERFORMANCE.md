@@ -6,6 +6,17 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Contour du Scout du 25 décembre 2026
+
+Deux allers-retours par variante sous UnrealEditor-Cmd -game en 1080p natif, FXAA, son et compteur actifs, stick simulé, sans capture.
+
+| Profil CSV | FPS moyens | GPU moyen | P99 image | Maximum | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 211938 avant | 173,30 | 5,478 ms | 7,546 ms | 16,080 ms | 8 / 9 244 |
+| 212158 avec reflet | 173,33 | 5,476 ms | 7,522 ms | 13,536 ms | 3 / 9 246 |
+
+Sur 216 sections appariées, écart GPU moyen de +0,0006 ms, dont 117 sections plus lentes. Aucun coût distinct de la variabilité sur ce parcours avec un seul Scout. Les cinq contrôles des secteurs concordent. Les 120 FPS en continu restent à vérifier en version autonome.
+
 ## Collectes successives du 25 décembre 2026
 
 Sur le commit 75c9f45, Amberwood en mode jeu dans UnrealEditor à 1080p natif, son et compteur actifs, sans Python ni VSync. Cinq allers-retours prévus par processus avec CSV et trace CPU. Les réglages de collecte restent locaux aux processus. La purge périodique garde son intervalle de 61,1 s. Les fenêtres de mesure incluent deux images de marge avant et après les marqueurs. Les pics globaux peuvent survenir hors de ces fenêtres.

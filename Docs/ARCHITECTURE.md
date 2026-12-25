@@ -258,6 +258,8 @@ py -3 -B .\Tools\AnalyzeForestTrace.py $export "$base.log"
 
 [AnalyzeForestTrace.py](../Tools/AnalyzeForestTrace.py) prend pour origine le premier appel de mise à jour du temps après le marqueur du test. Il calcule les intervalles entre deux appels successifs et coupe à la durée du trajet arrondie au centième dans le journal. Ce sont des intervalles du moteur, distincts des présentations à l’écran. La dernière image peut varier selon l’arrondi. Le script compte les fins d’images lentes entre 16,67 ms avant le début et 16,67 ms après la fin des ajouts et retraits de niveaux. Les durées sur des fils différents se chevauchent. Ne pas les additionner.
 
+Le champ `slowest_frames[].overlap_ms` indique, pour chacun des cinq intervalles moteur les plus longs, la plus longue intersection avec chaque minuterie exportée, à partir de 0,1 ms. Les marqueurs du test sont exclus. Les opérations imbriquées ou parallèles se recouvrent. Pour examiner les collectes dans les traces locales de `Saved/Profiling/TSK37` (Key ou Pad), ajouter `,*CollectGarbage*,*Reachability*,*World_Tick*,*WaitForTasks*` à la liste de minuteries de la commande précédente. Lancer le trajet Amberwood dans UnrealEditor avec `-game -DisablePython -ForestReturn -ForestLoops=2 -trace=cpu,frame,bookmark,log`, le son actif, sans capture CSV ni pas fixe.
+
 ## Organisation progressive
 
 Garder un seul module tant qu’une séparation n’est pas justifiée. Le C++ porte les calculs, les composants réutilisables et les règles de jeu. Les Blueprints assemblent les acteurs, les ressources et les effets. Exposer les paramètres utiles dans l’éditeur.

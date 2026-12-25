@@ -6,6 +6,19 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Diagnostic CPU du 25 décembre 2026 après optimisation
+
+Version 95c126e dans UnrealEditor -game sur Amberwood en 1080p natif, son et compteur actifs, SSR à 0. Deux allers-retours par commande simulée, sans CSV, Python, VSync ni cadence imposée. Traces CPU locales dans `Saved/Profiling/TSK37`. Les valeurs décrivent les intervalles moteur pendant le trajet. Elles ne mesurent pas la présentation à l’écran.
+
+| Entrée | Durée | FPS moteur moyens | Hors budget | Maximum | Fin du pic | Collecte sur le fil de jeu | Dont analyse des objets accessibles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clavier | 53,35 s | 180,43 | 1 / 9 626 | 9,70 ms | 50,889 s | 7,21 ms | 5,05 ms |
+| Stick | 53,34 s | 179,81 | 1 / 9 591 | 9,59 ms | 50,896 s | 7,33 ms | 4,86 ms |
+
+Les deux pics recouvrent ConditionalCollectGarbage sur le fil de jeu. Aucun dépassement à ±16,67 ms des 20 opérations de secteur de chaque série. Les attentes d’occlusion recouvrent respectivement 2,82 et 2,54 ms des pics sur une autre tâche. Les douze attentes d’au moins 4 ms observées se situent dans des intervalles conformes. Les durées parallèles ne s’additionnent pas.
+
+Entre 32 et 35 s, maxima de 6,66 et 6,35 ms. Le gel de 490 ms du CSV 163324 reste inexpliqué. Le suivi des allocations signale des erreurs de balises dans Insights. Aucune conclusion sur les allocations. Les deux tests Traverse ont réussi mais les 120 FPS minimum ne sont pas tenus. Vérifier plusieurs collectes par trajet avant de modifier le nettoyage mémoire. La variante incrémentale précédente avait perturbé les secteurs 7 et 8.
+
 ## Comparaison des matériaux le 25 décembre 2026
 
 Quatre séries successives de deux allers-retours réussies avec le stick simulé dans Amberwood, UnrealEditor-Cmd en mode jeu 1920 × 1080, caméra automatique, son et compteur actifs, sans Python, VSync, captures ni pas fixe. Les deux matériaux de dbc329f ont été remplacés par ceux de bb10087 entre les séries 2 et 3. L’option `-NoScreenMessages` masque les messages de diagnostic dans les séries 2 et 3. Les paramètres du jeu restent inchangés.

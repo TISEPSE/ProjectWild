@@ -29,6 +29,18 @@ def compare_waits(frames, spans):
             for key, values in groups.items()}
 
 
+def peak_overlaps(events, left, right):
+    overlaps = {}
+    for name, spans in events.items():
+        if name.startswith("AutomationTest "):
+            continue
+        overlap = max((min(right, end) - max(left, start) for start, end in spans
+                       if start < right and end > left), default=0)
+        if overlap >= 0.0001:
+            overlaps[name] = round(1000 * overlap, 4)
+    return dict(sorted(overlaps.items(), key=lambda item: -item[1]))
+
+
 def read_trace(path):
     events = defaultdict(list)
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -101,8 +113,9 @@ def analyze_trace(path, log, window_start=32, window_end=35):
         "over_budget": len(slow), "max_ms": round(max(frames)[0], 4),
         "sector_events": len(changes),
         "over_budget_near_sector": sum(any(a-1/60 <= t <= b+1/60 for a, b in changes) for t in slow),
-        "slowest_frames": [{"end_s": round(b-origin, 5), "ms": round(ms, 4)}
-                           for ms, _, b in sorted(frames, reverse=True)[:5]],
+        "slowest_frames": [{"end_s": round(b-origin, 5), "ms": round(ms, 4),
+                            "overlap_ms": peak_overlaps(events, a, b)}
+                           for ms, a, b in sorted(frames, reverse=True)[:5]],
         "window_s": [window_start, window_end],
         "window_sector_s_ms": sorted((round(a-origin, 4), round(1000*(b-a), 4))
                                      for a, b in changes if window_start <= a-origin < window_end),

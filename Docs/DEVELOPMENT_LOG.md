@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Diagnostic du fil de jeu
+
+Deux tests Traverse réussis avec Unreal Insights. Au clavier simulé, une pointe de 9,70 ms. Au stick simulé, une pointe de 9,59 ms. Toutes deux pendant le nettoyage mémoire. Le blocage de 490 ms ne se reproduit pas. Voir les [mesures et limites](PERFORMANCE.md). Essais physiques et autonomes toujours ouverts.
+
+AnalyzeForestTrace détaille les chevauchements sur les cinq intervalles les plus longs. Vérifications sur événements synthétiques et sur les deux exports. Aucun changement de jeu ou de configuration. Feuille de route actualisée selon les réponses Q-1 et Q-3 du Hub.
+
 ## 25 décembre 2026 — Coût des reflets en forêt
 
 Quatre séries croisées avec et sans le reflet des rochers. Matériau de babb524 conservé. Désactivation des reflets à l’écran sur le seul niveau Moyen des reflets. Aucun changement de carte, de C++ ou des profils supérieurs. AnalyzeForest recense les séries d’images lentes et les pics voisins. Vérification sur 1 022 suites synthétiques, un cas de décalage et deux relevés réels dont les anciens champs restent identiques.

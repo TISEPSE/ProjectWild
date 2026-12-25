@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Compteur et première passe de rugosité
+
+TSK-31. Ajout du compteur de FPS en haut à gauche sur le mode de jeu commun. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Le commandlet de finition a actualisé uniquement M_Lichen et M_OakBark. Aucun changement de carte, de géométrie ou de profil graphique.
+
+Sur Amberwood en mode jeu séparé 1080p avec son, aller-retour au clavier simulé réussi avec cinq captures. La capture locale 619 montre le compteur à 164 FPS sur le fond sombre en haut à gauche. Aucun échec de compilation de matériau relevé dans ce lancement. Pour les essais au stick simulé sans capture, voir les [mesures](PERFORMANCE.md). Les contrôles physiques et la version Windows autonome restent à vérifier.
+
+Les quatorze techniques demandées et les dépôts examinés figurent dans la [feuille de route](Roadmap.md). Aucune bibliothèque ajoutée. Le profil de cet essai applique r.ShadowQuality=3, r.BloomQuality=4 et r.VolumetricFog=0. La brume de hauteur et le brouillard volumétrique sont deux réglages distincts.
+
 ## 25 décembre 2026 — Premiers sons d’Amberwood
 
 TSK-30. Après accord de Baptiste, intégration de trois enregistrements CC0 de Joseph Sardin. Les [sources et le traitement](ARCHITECTURE.md) sont documentés. Treize Sound Waves dans la carte de forêt, environ 4,95 Mo de ressources Unreal sur disque. Réouverture par commandlet réussie, une boucle stéréo et deux banques de six pas mono retrouvées.

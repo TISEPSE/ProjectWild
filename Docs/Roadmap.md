@@ -53,8 +53,35 @@
 | 45. Herbes et Scout | Fondu plus progressif et vent atténué au loin. Scout légèrement éclairci dans Amberwood. Revoir en mouvement les touffes éloignées et la silhouette dans les zones d’ombre. |
 | 46. Ligne de vue du Scout | Sur le sentier de retour, centre du sprite dégagé de 20 à 25 m aux positions testées. À 26 m, le mobilier du chemin coupe la vue, puis l’arche de 27 à 30 m. Examiner les transitions en caméra libre avant tout ajustement. |
 | 47. Son de la forêt | Boucle de vent et d’oiseaux, six pas de gravier et six d’herbe. Lecture vérifiée dans le mixeur. Écouter en jouant le volume des pas, la transition et la répétition de la boucle. |
+| 48. Compteur et surfaces | Compteur en haut à gauche. Rugosité variable sur les rochers et l’écorce. Les prochaines passes sont détaillées ci-dessous. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
+
+## Rendu progressif demandé le 25 décembre
+
+Conserver la lisibilité des sprites et mesurer chaque passe séparément en 1080p sur le PC cible. Reprendre le départ, l’arche à contre-jour et le moulin en mouvement. Comparer les temps GPU, le P99 et les dépassements de 8,33 ms sur des parcours identiques. Garder une option légère quand une technique coûte trop cher. Les étapes suivantes sont proposées pour la revue, sans modification globale automatique des profils.
+
+| Passe | Techniques | Application et vérification |
+| --- | --- | --- |
+| Surfaces actuelles | Procedural Noise, Roughness Mapping | Bruit déjà précalculé dans T_Woodland. Rugosité pilotée par les motifs de pierre, de mousse et de bois, atténuée à distance. |
+| Éclairage actuel | Emissive Materials, Bloom, ACES Filmic Tone Mapping | Lanternes émissives et bloom existants. Conserver le [tonemapping filmique d’Unreal](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine). Contrôler les hautes lumières sans doubler la courbe. |
+| Prochaine passe | Normal Mapping, Ambient Occlusion | Tester un relief discret sur la pierre de l’arche et vérifier l’occlusion existante aux pieds des piliers avant d’ajouter une passe. Contrôler le scintillement et les ombres trop denses. |
+| Lumière du bois | Soft Directional Shadows, Subsurface Scattering | Tester séparément la douceur des ombres du soleil puis la transmission sur les feuilles à contre-jour. Préserver les silhouettes des troncs. |
+| Silhouettes | Fresnel Effect, Rim Lighting | Essai sur les volumes 3D. Sur les sprites, évaluer un contour localisé via le masque du dessin. Une normale du plan entier ne décrit pas le contour du personnage. |
+| Profil supérieur | Volumetric Fog | Conserver la brume de hauteur sur le profil cible. Comparer la [brume volumétrique](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine) dans une clairière, avec mesure du coût et des traînées en rotation. |
+| Zone d’eau à définir | Water Caustics, Planar Reflections | Tester des caustiques animées limitées aux fonds peu profonds. Réserver les reflets planaires à une étendue calme si le coût d’une vue supplémentaire est acceptable. |
+
+### Dépôts consultés
+
+Recommandations techniques du 25 décembre. Aucun code tiers importé.
+
+| Dépôt | Intérêt pour ProjectWild |
+| --- | --- |
+| [Recast Navigation](https://github.com/recastnavigation/recastnavigation) | Priorité pour les futures créatures. Tester le Recast intégré à Unreal sur les racines, l’arche et les pentes. Éviter une seconde bibliothèque de navigation. |
+| [Effekseer](https://github.com/effekseer/Effekseer) et [intégration Unreal](https://github.com/effekseer/EffekseerForUE) | Candidat pour les effets magiques. Avant adoption, vérifier la compilation et le conditionnement Windows sous UE 5.8.4 puis comparer un effet avec Niagara. |
+| [Terrain3D](https://github.com/TokisanGames/Terrain3D) | Extension Godot 4. Étudier son découpage de terrain. Pour la grande carte, évaluer Landscape et [World Partition](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine) sur une portion représentative. |
+| [Jolt Physics](https://github.com/jrouwe/JoltPhysics) | Bibliothèque C++ de corps rigides. Conserver Chaos et CharacterMovement tant qu’un problème de physique mesuré ne justifie pas une autre intégration. |
+| [godot_voxel](https://github.com/Zylann/godot_voxel) | Extension Godot 4. Référence pour des terrains volumétriques si des grottes modifiables sont décidées. Aucun besoin établi sur ce sentier. |
 
 ## Priorité du premier prototype
 

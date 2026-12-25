@@ -140,6 +140,12 @@ Lancer `ProjectWild.Forest.ScoutSight` sur Amberwood en mode jeu séparé à 192
 
 Exécuter `./Tools/MeasureScoutSight.ps1 -Log <journal.log>` avec le journal de ce processus et ses 26 PNG locaux. Le carré centré couvre la hauteur théorique du sprite, arrondie au nombre pair supérieur. Chaque pixel modifié d’au moins 40 niveaux sur un canal RVB compte une fois. Le carré témoin est décalé à droite avec un intervalle de quatre pixels. Le vent et les particules peuvent modifier les deux zones. Le résultat signale les endroits à examiner. Il ne valide ni le confort de lecture ni la visibilité complète du personnage.
 
+## Compteur et rugosité
+
+`AWildGameMode` utilise `AWildHUD` sur les cartes du prototype. Le compteur en haut à gauche divise le nombre d’intervalles entre dessins du HUD par le temps réel écoulé, avec mise à jour toutes les 0,25 s environ. Les interruptions de plus de deux secondes réinitialisent la mesure. L’affichage donne une moyenne courte. Les CSV restent nécessaires pour détecter les images isolées au-delà de 8,33 ms.
+
+Le commandlet Unreal avec `Tools/FinishAmberwood.py` et l’option séparée `-RoughnessOnly` régénère uniquement `M_Lichen` et `M_OakBark`. Les motifs procéduraux de `T_Woodland` alimentent la couleur RVB et la rugosité via le quatrième canal du même calcul. La pierre varie de 0,69 à 0,86, l’écorce de 0,78 à 0,94, la mousse tend vers 0,96. Le filtrage existant ramène ces valeurs à 0,93 quand la grille devient trop fine. Aucun nouvel échantillonnage de texture ajouté au code du matériau.
+
 ## Son de la traversée
 
 La carte principale d’Amberwood contient un seul `AAmberwoodAudio`. Ses treize Sound Waves sont des références de la carte. La boucle stéréo démarre progressivement sur 1,5 s. Le vent et les oiseaux font partie du même enregistrement. Les douze pas mono sont répartis en deux banques, sans répétition immédiate dans une banque. La hauteur varie de ±4 %. Le volume de base des pas vaut 0,12 accroupi, 0,25 en marche et 0,36 au sprint. L’ambiance vaut 0,26.

@@ -6,6 +6,18 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Compteur et surfaces le 25 décembre 2026
+
+Trois séries de deux allers-retours réussies avec le stick simulé, caméra automatique et son actif dans UnrealEditor-Cmd en mode jeu 1920 × 1080. Sans Python, VSync, capture d’écran ni pas fixe. Même rugosité dans les trois séries. La commande `showhud` est demandée uniquement au deuxième lancement.
+
+| CSV et HUD | FPS moyens | GPU moyen en ms | P99 en ms | Maximum en ms | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 141802 visible | 167,03 | 5,686 | 7,08 | 13,12 | 8 / 8 910 |
+| 141932 masqué | 167,66 | 5,665 | 7,10 | 15,70 | 10 / 8 943 |
+| 142050 visible | 167,06 | 5,687 | 7,05 | 15,09 | 5 / 8 909 |
+
+Le compteur visible coïncide avec environ deux appels de dessin supplémentaires et un écart de 0,02 ms GPU. Les trois maxima surviennent sur la première image. Aucun dépassement dans les fenêtres de rotation ou de chargement à deux images près. Le minimum de 120 FPS reste non atteint. L’écart avec les 176,35 FPS de la série 131429 persiste compteur masqué. Pour isoler le coût des matériaux, reprendre l’ancienne rugosité à conditions identiques avant d’ajouter un autre effet.
+
 ## Avec son le 25 décembre 2026
 
 CSV 131429. Deux allers-retours avec stick simulé, caméra automatique, mixeur actif et journal audio détaillé. Mode jeu séparé UnrealEditor-Cmd en 1920 × 1080 sans Python, sans VSync ni pas fixe. 9 404 images en 53,33 s, moyenne de 176,35 FPS, P99 de 6,38 ms, GPU moyen de 5,41 ms, pic de RAM de 2 135,6 Mo. Deux dépassements de 8,33 ms, la première image à 13,10 ms et une autre près de la collecte à 9,50 ms. Aucun dépassement autour des rotations ou des chargements. Le minimum de 120 FPS reste non atteint. Une série par configuration ne permet pas d’isoler le coût du son.

@@ -88,7 +88,9 @@ cover = lerp(cover,round(cover*4)*0.25,0.8*fade);
 float3 slate = lerp(float3(0.093,0.112,0.126),float3(0.34,0.33,0.264),levels);
 float3 moss = lerp(float3(0.054,0.105,0.015),float3(0.255,0.37,0.054),levels);
 float accent = 1.0 + fade*(0.17*step(0.72,chips.g)-0.23*step(chips.g,0.26));
-return lerp(slate,moss,cover)*accent*lerp(0.52,1.12,saturate((Pos.z+3)*0.012));
+float3 color = lerp(slate,moss,cover)*accent*lerp(0.52,1.12,saturate((Pos.z+3)*0.012));
+float roughness = lerp(0.69 + 0.17 * levels, 0.96, cover);
+return float4(color, lerp(0.93, roughness, fade));
 """
 
 bark_code = """
@@ -100,7 +102,9 @@ float groove = lerp(fiber,round(fiber*5)*0.2,0.9*fade);
 float3 wood = Tint.rgb*float3(1.22,1.12,0.93)*(0.35+0.89*groove+0.4*levels);
 float moss = smoothstep(0.54,0.8,patina*1.14+0.27*levels-Pos.z*0.0024);
 float3 patinaColor = float3(0.099,0.164,0.029)*(0.44+levels);
-return lerp(wood,patinaColor,moss*0.88)*(0.77+0.27*saturate(Pos.z*0.0045));
+float3 color = lerp(wood,patinaColor,moss*0.88)*(0.77+0.27*saturate(Pos.z*0.0045));
+float roughness = lerp(0.94 - 0.16 * saturate(groove), 0.96, moss);
+return float4(color, lerp(0.93, roughness, fade));
 """
 
 crown_code = """
@@ -120,9 +124,21 @@ def finish_material(texture, name, code, world=False):
     if code == rock_code:
         inputs["Surface"] = lighting.node(mat, "PixelNormalWS", -890, 510)
         inputs["World"] = lighting.node(mat, "WorldPosition", -890, 730)
-    lighting.connect(lighting.shader(mat, name, inputs, code), P.MP_BASE_COLOR)
-    rough = lighting.node(mat, "Constant", -450, 323)
-    rough.set_editor_property("r", 0.93)
+    surface = lighting.shader(mat, name, inputs, code)
+    if code in (rock_code, bark_code):
+        surface.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT4)
+        color = lighting.node(mat, "ComponentMask", -200, 0)
+        rough = lighting.node(mat, "ComponentMask", -200, 270)
+        for mask, channels in [(color, "rgb"), (rough, "a")]:
+            for channel in "rgba":
+                mask.set_editor_property(channel, channel in channels)
+            if not lighting.M.connect_material_expressions(surface, "", mask, ""):
+                raise RuntimeError(name)
+    else:
+        color = surface
+        rough = lighting.node(mat, "Constant", -450, 323)
+        rough.set_editor_property("r", 0.93)
+    lighting.connect(color, P.MP_BASE_COLOR)
     lighting.connect(rough, P.MP_ROUGHNESS)
     return lighting.finish(mat)
 
@@ -250,6 +266,11 @@ def check_trees():
 def surfaces():
     texture = surface_data()
     bark = finish_material(texture, "M_OakBark", bark_code)
+    if "-roughnessonly" in u.SystemLibrary.get_command_line().lower():
+        finish_material(texture, "M_Lichen", rock_code)
+        check_trees()
+        print("PW_ROUGHNESS Ready")
+        return
     leaves = canopy_material(texture)
     if "-woodlandonly" in u.SystemLibrary.get_command_line().lower():
         finish_material(texture, "M_Lichen", rock_code)

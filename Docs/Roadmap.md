@@ -54,6 +54,7 @@
 | 46. Ligne de vue du Scout | Sur le sentier de retour, centre du sprite dégagé de 20 à 25 m aux positions testées. À 26 m, le mobilier du chemin coupe la vue, puis l’arche de 27 à 30 m. Examiner les transitions en caméra libre avant tout ajustement. |
 | 47. Son de la forêt | Boucle de vent et d’oiseaux, six pas de gravier et six d’herbe. Lecture vérifiée dans le mixeur. Écouter en jouant le volume des pas, la transition et la répétition de la boucle. |
 | 48. Compteur et surfaces | Compteur en haut à gauche. Rugosité variable sur les rochers et l’écorce. Les prochaines passes sont détaillées ci-dessous. |
+| 49. Coût des matériaux | Huit allers-retours avec compteur. Aucun surcoût reproductible de la rugosité variable dans les deux comparaisons. Matériaux actuels conservés. Prochain essai proposé sur la pierre de l’arche. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 

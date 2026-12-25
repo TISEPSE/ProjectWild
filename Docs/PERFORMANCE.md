@@ -6,6 +6,19 @@
 
 **120 FPS minimum en 1080p** (1920 × 1080), soit environ 8,33 ms par image sur Ryzen 5 3600, GTX 1660 SUPER 6 Go et 16 Go de RAM.
 
+## Comparaison des matériaux le 25 décembre 2026
+
+Quatre séries successives de deux allers-retours réussies avec le stick simulé dans Amberwood, UnrealEditor-Cmd en mode jeu 1920 × 1080, caméra automatique, son et compteur actifs, sans Python, VSync, captures ni pas fixe. Les deux matériaux de dbc329f ont été remplacés par ceux de bb10087 entre les séries 2 et 3. L’option `-NoScreenMessages` masque les messages de diagnostic dans les séries 2 et 3. Les paramètres du jeu restent inchangés.
+
+| CSV | Rugosité | Messages | FPS moyens | GPU moyen en ms | P99 en ms | Maximum en ms | Hors budget |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 142628 | Constante | Autorisés | 172,41 | 5,517 | 6,54 | 13,84 | 2 / 9 195 |
+| 142745 | Constante | Masqués | 173,96 | 5,482 | 6,49 | 13,28 | 2 / 9 279 |
+| 142904 | Variable | Masqués | 174,19 | 5,476 | 6,48 | 13,05 | 3 / 9 292 |
+| 143021 | Variable | Autorisés | 172,60 | 5,514 | 6,47 | 13,42 | 2 / 9 205 |
+
+Sur 216 portions appariées par comparaison, le passage à la rugosité variable modifie la moyenne des médianes GPU de +0,0050 ms avec messages autorisés et de −0,0043 ms avec messages masqués. Les écarts changent de signe et ne démontrent pas de surcoût reproductible. Les séries sans messages gagnent environ 1,5 FPS mais leur ordre et les variations de charge empêchent d’isoler une cause certaine. Le recul antérieur de 176 à 167 FPS reste inexpliqué. Garder les matériaux actuels. Le minimum de 120 FPS reste non atteint.
+
 ## Compteur et surfaces le 25 décembre 2026
 
 Trois séries de deux allers-retours réussies avec le stick simulé, caméra automatique et son actif dans UnrealEditor-Cmd en mode jeu 1920 × 1080. Sans Python, VSync, capture d’écran ni pas fixe. Même rugosité dans les trois séries. La commande `showhud` est demandée uniquement au deuxième lancement.

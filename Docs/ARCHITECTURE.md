@@ -146,6 +146,12 @@ Exécuter `./Tools/MeasureScoutSight.ps1 -Log <journal.log>` avec le journal de 
 
 Le commandlet Unreal avec `Tools/FinishAmberwood.py` et l’option séparée `-RoughnessOnly` régénère uniquement `M_Lichen` et `M_OakBark`. Les motifs procéduraux de `T_Woodland` alimentent la couleur RVB et la rugosité via le quatrième canal du même calcul. La pierre varie de 0,69 à 0,86, l’écorce de 0,78 à 0,94, la mousse tend vers 0,96. Le filtrage existant ramène ces valeurs à 0,93 quand la grille devient trop fine. Aucun nouvel échantillonnage de texture ajouté au code du matériau.
 
+### Comparer deux parcours en temps réel
+
+Lancer `py -3 -B Tools/CompareForestRuns.py <reference.csv> <essai.csv>` sur deux captures complètes de `-ProfileForest -ForestReturn`. Le résultat contient les statistiques de chaque série puis les écarts GPU de l’essai par rapport à la référence. Un signe positif correspond à un temps supplémentaire.
+
+Le script apparie les passages par numéro de boucle, sens et mètre longitudinal, de X = 1 m inclus à 55 m exclu. Il compare le temps GPU médian des images de chaque portion, puis donne le même poids à chaque portion. Les extrémités, changements de sens et démarrages restent dans les statistiques globales. La comparaison refuse les différences de matériel, de pilote, de résolution, de mode d’entrée ou de nombre de boucles détectées dans les CSV. Vérifier séparément les paramètres de rendu, le contenu chargé et la réussite du test dans le journal Unreal. Le CSV ne permet pas de confirmer à lui seul la version des matériaux.
+
 ## Son de la traversée
 
 La carte principale d’Amberwood contient un seul `AAmberwoodAudio`. Ses treize Sound Waves sont des références de la carte. La boucle stéréo démarre progressivement sur 1,5 s. Le vent et les oiseaux font partie du même enregistrement. Les douze pas mono sont répartis en deux banques, sans répétition immédiate dans une banque. La hauteur varie de ±4 %. Le volume de base des pas vaut 0,12 accroupi, 0,25 en marche et 0,36 au sprint. L’ambiance vaut 0,26.

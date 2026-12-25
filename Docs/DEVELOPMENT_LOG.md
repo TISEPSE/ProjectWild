@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Comparaison de la rugosité sur le même trajet
+
+TSK-31 et TSK-18. Comparaison des deux matériaux historiques de dbc329f et des deux matériaux actuels de bb10087. Les deux versions proviennent du dépôt LFS. Le compteur, le son et le binaire restent identiques. Les empreintes des fichiers ont été contrôlées avant le changement et après restauration. Aucun changement de jeu conservé dans cette étape.
+
+Ajout de [CompareForestRuns.py](../Tools/CompareForestRuns.py). Vérifications sur des CSV réels et sur des cas simulés de capture tronquée, trajet incomplet, matériel différent et nombre de boucles différent. L’autocomparaison donne un écart nul. Voir les [mesures GPU](PERFORMANCE.md). Essais au stick simulé uniquement. Aucun essai physique ni version autonome.
+
 ## 25 décembre 2026 — Compteur et première passe de rugosité
 
 TSK-31. Ajout du compteur de FPS en haut à gauche sur le mode de jeu commun. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Le commandlet de finition a actualisé uniquement M_Lichen et M_OakBark. Aucun changement de carte, de géométrie ou de profil graphique.

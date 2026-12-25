@@ -5,6 +5,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Net/UnrealNetwork.h"
 #include "PaperSprite.h"
@@ -69,6 +70,7 @@ void AWildGoblin::Think(float DeltaSeconds)
             if (CanSee(Player, 155) && GetActorForwardVector().Dot(
                 (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal2D()) >= 0.65)
             {
+                UGameplayStatics::ApplyDamage(Player, StrikeDamage, GetController(), this, nullptr);
                 OnStrike.Broadcast(Player);
             }
         }

@@ -3,6 +3,8 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "../Creatures/WildGoblin.h"
+#include "../Player/WildCharacter.h"
+#include "Kismet/GameplayStatics.h"
 #include "Components/BoxComponent.h"
 #include "Engine/Engine.h"
 #include "EngineUtils.h"
@@ -42,7 +44,7 @@ public:
     {
         UWorld* World = GEngine->GetCurrentPlayWorld();
         APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
-        APawn* Player = PC ? PC->GetPawn() : nullptr;
+        AWildCharacter* Player = PC ? Cast<AWildCharacter>(PC->GetPawn()) : nullptr;
         if (FPlatformTime::Seconds() > Deadline)
         {
             Test.AddError(FString::Printf(TEXT("Encounter timeout at step %d"), Step));
@@ -64,6 +66,19 @@ public:
         if (Step == 0)
         {
             Test.TestTrue(TEXT("Initially idle"), Phase == EGoblinPhase::Idle);
+            Test.TestEqual(TEXT("Full health"), Player->GetHealth(), 100.f);
+            FActorSpawnParameters Params;
+            Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+            AWildCharacter* Dummy = World->SpawnActor<AWildCharacter>(Player->GetActorLocation() + FVector(0,0,500), FRotator::ZeroRotator, Params);
+            if (!Test.TestNotNull(TEXT("Damage probe"), Dummy))
+            {
+                return true;
+            }
+            Test.TestEqual(TEXT("Negative damage ignored"), UGameplayStatics::ApplyDamage(Dummy, -10.f, nullptr, Enemy, nullptr), 0.f);
+            Test.TestEqual(TEXT("Overkill limited"), UGameplayStatics::ApplyDamage(Dummy, 150.f, nullptr, Enemy, nullptr), 100.f);
+            Test.TestEqual(TEXT("No further damage"), UGameplayStatics::ApplyDamage(Dummy, 20.f, nullptr, Enemy, nullptr), 0.f);
+            Test.TestEqual(TEXT("Health floor"), Dummy->GetHealth(), 0.f);
+            Dummy->Destroy();
             Observed = Enemy;
             Participant = Player;
             PlayerStart = Player->GetActorTransform();
@@ -91,6 +106,7 @@ public:
         else if (Step == 3 && Phase == EGoblinPhase::Recovery)
         {
             Test.TestEqual(TEXT("Dodged"), *Hits, 0);
+            Test.TestEqual(TEXT("Dodge preserves health"), Player->GetHealth(), 100.f);
             ++Step;
         }
         else if (Step == 4 && Phase == EGoblinPhase::Windup)
@@ -107,6 +123,8 @@ public:
         else if (Step == 5 && Phase == EGoblinPhase::Recovery)
         {
             Test.TestEqual(TEXT("Blocked"), *Hits, 0);
+            Test.TestEqual(TEXT("Cover preserves health"), Player->GetHealth(), 100.f);
+            PC->SetControlRotation((Origin - Player->GetPawnViewLocation()).Rotation());
             Barrier->DestroyComponent();
             Barrier.Reset();
             ++Step;
@@ -114,11 +132,21 @@ public:
         else if (Step == 6 && Phase == EGoblinPhase::Recovery && *Hits > 0)
         {
             Test.TestEqual(TEXT("Stationary target hit once"), *Hits, 1);
-            Player->SetActorLocation(Origin + FVector(1900,0,100));
+            Test.TestEqual(TEXT("Club damage"), Player->GetHealth(), 80.f);
+            if (FParse::Param(FCommandLine::Get(), TEXT("GoblinCapture")))
+            {
+                FScreenshotRequest::RequestScreenshot(TEXT("GoblinHealth"), false, true);
+            }
             ++Step;
         }
-        else if (Step == 7 && Phase == EGoblinPhase::Idle)
+        else if (Step == 7)
         {
+            Player->SetActorLocation(Origin + FVector(1900,0,400));
+            ++Step;
+        }
+        else if (Step == 8 && Phase == EGoblinPhase::Idle)
+        {
+            Test.TestEqual(TEXT("No repeated damage"), Player->GetHealth(), 80.f);
             Test.TestEqual(TEXT("Disengaged"), *Hits, 1);
             return true;
         }

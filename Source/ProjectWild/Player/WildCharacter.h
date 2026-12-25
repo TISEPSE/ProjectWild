@@ -16,6 +16,10 @@ class PROJECTWILD_API AWildCharacter : public ACharacter
 
 public:
     AWildCharacter();
+    virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+    static constexpr float MaxHealth = 100.f;
+    float GetHealth() const { return Health; }
     virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
     bool InvertsStickPitch() const { return bInvertStickPitch; }
 
@@ -50,6 +54,9 @@ protected:
     bool bInvertStickPitch = true;
 
 private:
+    UPROPERTY(Replicated, BlueprintReadOnly, Category="Health", meta=(AllowPrivateAccess="true"))
+    float Health = MaxHealth;
+
     void Move(const FInputActionValue& Value);
     void LookMouse(const FInputActionValue& Value);
     void LookStick(const FInputActionValue& Value);

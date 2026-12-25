@@ -6,7 +6,9 @@
 
 WildGameMode place un WildGoblin au début de la partie sur L_Amberwood, à 13 m sur l’axe X. La simulation côté autorité vérifie la visibilité toutes les 0,12 s. Acquisition à 9 m, abandon au-delà de 15 m ou après perte de vue. Poursuite directe avec CharacterMovement, sans contournement des obstacles. La capsule laisse passer le joueur pour conserver la traversée.
 
-À 1,20 m, le gobelin fixe sa direction et lève la massue pendant 0,6 s. Une seule vérification de portée (1,55 m), d’angle et de visibilité déclenche éventuellement OnStrike. La frappe dure 0,18 s puis la récupération 0,85 s. Aucun retrait de santé. La phase est répliquée, le réseau reste à tester.
+À 1,20 m, le gobelin fixe sa direction et lève la massue pendant 0,6 s. Une seule vérification de portée (1,55 m), d’angle et de visibilité déclenche éventuellement ApplyDamage puis OnStrike. La frappe dure 0,18 s puis la récupération 0,85 s. La phase et la santé sont répliquées, le réseau reste à tester.
+
+WildCharacter démarre à 100 PV. TakeDamage traite les dégâts positifs finis côté autorité et les limite aux PV restants. La massue retire provisoirement 20 PV. WildHUD affiche la jauge et le nombre de PV dans Amberwood. À zéro, le joueur reste mobile et ne subit plus de dégâts. Aucune commande supplémentaire. La mort et la réapparition restent à définir.
 
 Tools/GoblinArt.py produit une planche originale avec Pillow, utilisé hors jeu pour dessiner les pixels. Tools/ImportGoblin.py importe le PNG dans Unreal et crée le matériau seulement à la première exécution. Le plan masqué utilise SelectView du composant directionnel et huit lignes de poses. L’ombre de contact vient du Scout. Les paramètres et le dessin restent provisoires.
 

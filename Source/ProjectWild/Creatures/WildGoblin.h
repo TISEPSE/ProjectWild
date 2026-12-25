@@ -27,6 +27,9 @@ public:
     FStrike OnStrike;
 
 private:
+    UPROPERTY(EditDefaultsOnly, Category="Encounter", meta=(ClampMin="0"))
+    float StrikeDamage = 20.f;
+
     UPROPERTY()
     TObjectPtr<class UStaticMeshComponent> Visual;
 

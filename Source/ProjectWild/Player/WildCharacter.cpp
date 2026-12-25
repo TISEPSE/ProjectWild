@@ -9,6 +9,25 @@
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
+#include "Net/UnrealNetwork.h"
+
+void AWildCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(AWildCharacter, Health);
+}
+
+float AWildCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+{
+    if (!HasAuthority() || !CanBeDamaged() || Health <= 0.f || !FMath::IsFinite(DamageAmount) || DamageAmount <= 0.f)
+    {
+        return 0.f;
+    }
+    const float Applied = FMath::Min(Health, DamageAmount);
+    Health -= Applied;
+    Super::TakeDamage(Applied, DamageEvent, EventInstigator, DamageCauser);
+    return Applied;
+}
 
 AWildCharacter::AWildCharacter()
 {

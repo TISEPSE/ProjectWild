@@ -2,6 +2,14 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Santé et dégâts dans Amberwood
+
+TSK-40. Envoi sur origin/main des 50 commits jusqu’à 3e2dce8 et des 133 objets LFS confirmé. Baptiste souhaite poursuivre sans attendre son essai. La santé est gérée côté autorité et affichée en bas à gauche dans la forêt. Valeurs de test de 100 PV et 20 dégâts par frappe. À zéro, le joueur reste mobile. Mort et réapparition à décider.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Sous UnrealEditor-Cmd -game, Goblin conserve 100 PV après recul et obstacle puis vérifie 80 PV après un coup unique. Un personnage temporaire vérifie les dégâts négatifs, le plafonnement des dégâts aux PV restants et la limite à zéro. La rencontre utilise des positions pilotées. Traverse réussit ensuite l’aller-retour au stick simulé en 960 × 540.
+
+Goblin et Traverse réussis aussi avec trajet au clavier simulé en 1280 × 720. Goblin seul rejoué avec -windowed -ForceRes en 1920 × 1080. Capture GoblinHealth00002 vérifiée à 80 PV. À vérifier séparément au clavier-souris physique, à la manette physique, en réseau et en version autonome. Aucune mesure des 120 FPS en combat.
+
 ## 25 décembre 2026 — Première rencontre dans Amberwood
 
 MS-6, TSK-20. Baptiste souhaite passer au gameplay avant le bilan TSK-19, qui reste ouvert. Un gobelin provisoire à huit directions poursuit à vue et prépare un coup de massue esquivable. Déplacement libre, sans touche supplémentaire. OnStrike signale un coup réussi sans encore modifier la santé.

@@ -145,7 +145,7 @@ Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commenc�
 | 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
 | 3. Sprites | En cours | Évaluer les transitions en jouant, puis vérifier pentes, éclairage et lisibilité à distance. |
 | 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |
-| 5. Créature interactive | Gobelin en test | Vérifier la lisibilité du coup et l’esquive au clavier-souris puis à la manette avant de proposer la santé du joueur. |
+| 5. Créature interactive | Gobelin et santé en test | Vérifier la lisibilité du coup, la jauge et l’esquive au clavier-souris puis à la manette. Décider du comportement à zéro PV avec Baptiste. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
 | 7. Monde ouvert | Ultérieure | Évaluer World Partition et les HLOD sur un terrain étendu. Étudier séparément la répartition de la végétation avec PCG autour d’un chemin tracé par une courbe. Préserver les passages et les vues sur les repères. |
 | 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

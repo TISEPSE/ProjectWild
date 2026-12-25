@@ -2,6 +2,16 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Première rencontre dans Amberwood
+
+MS-6, TSK-20. Baptiste souhaite passer au gameplay avant le bilan TSK-19, qui reste ouvert. Un gobelin provisoire à huit directions poursuit à vue et prépare un coup de massue esquivable. Déplacement libre, sans touche supplémentaire. OnStrike signale un coup réussi sans encore modifier la santé.
+
+Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. Le premier réimport a provoqué une erreur dans la reconstruction du matériau. L’outil conserve désormais le matériau existant et le réimport a réussi. Le premier enchaînement des essais laissait le joueur hors du départ. Le test restaure désormais les positions et la vue.
+
+ProjectWild.Forest.Goblin sous éditeur en jeu vérifie l’attente, la poursuite, le recul, un obstacle entre les personnages, un coup unique sur cible immobile et la fin de poursuite. Positions pilotées automatiquement. Clavier-souris physique et manette physique à essayer séparément. Version autonome, réseau et performances en combat à vérifier.
+
+Nouvel enchaînement réussi en 960 × 540 sous UnrealEditor-Cmd -game. Goblin puis Traverse avec aller-retour au moulin au stick simulé. Capture GoblinWindup00002 vérifiée. Aucune mesure de performance sur cet essai.
+
 ## 25 décembre 2026 — Contre-jour du Scout dans Amberwood
 
 TSK-39. Matériau masqué appliqué dans Unreal au Scout seul. Le reflet suit le soleil et la caméra sans calculer les ombres des arbres. Planche, ombre au sol et atelier inchangés. Aucun changement C++.

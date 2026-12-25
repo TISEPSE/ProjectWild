@@ -16,3 +16,4 @@
 *.xcodeproj/
 *.xcworkspace/
 *.log
+__pycache__/

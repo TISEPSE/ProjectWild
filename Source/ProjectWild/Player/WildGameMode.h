@@ -11,4 +11,5 @@ class PROJECTWILD_API AWildGameMode : public AGameModeBase
 
 public:
     AWildGameMode();
+    virtual void StartPlay() override;
 };

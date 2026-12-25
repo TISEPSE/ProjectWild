@@ -74,6 +74,10 @@ Baptiste demande d’inclure un mode multijoueur dans le jeu. Cette demande port
 
 Baptiste demande un cycle jour-nuit avec des créatures plus agressives la nuit. La validation formelle de la fiche ADR-7 dans le Hub lui revient. Ses réponses Q-4, Q-6 et Q-7 précisent le rôle ennemi de la première créature, les dangers liés aux créatures et aux besoins vitaux, ainsi que l’objectif commun de survie et de traversée des biomes en multijoueur.
 
+## 25 décembre 2026 — Première rencontre
+
+Baptiste donne la priorité au gameplay et accepte de commencer le gobelin hostile dans Amberwood avant la fin du bilan de traversée. Détection, poursuite, attaque et animation à huit directions constituent la première étape. L’esquive utilise les déplacements existants au clavier ou au stick.
+
 ## À soumettre avant mise en œuvre
 
 - Réglages définitifs du déplacement, caméra, affectation des commandes et éventuel coût du sprint.
@@ -81,7 +85,7 @@ Baptiste demande un cycle jour-nuit avec des créatures plus agressives la nuit.
 
 - Protocole de validation des performances, choix définitif du brouillard et éventuelles options graphiques supplémentaires.
 - Composition finale de la forêt, palette, niveau de détail, rendu des mains et des armes.
-- Gobelin comme première rencontre, comportement, combat, difficulté et butin.
+- Réglages définitifs du gobelin, santé, dégâts, combat, difficulté et butin.
 - Durée du cycle, comportements nocturnes, progression, météo et ampleur du monde.
 
 Pour chaque arbitrage futur, noter la date, le choix, sa raison et la décision remplacée le cas échéant. Une mesure technique doit être consignée dans le journal.

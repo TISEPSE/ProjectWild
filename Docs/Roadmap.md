@@ -97,7 +97,7 @@ Recommandations techniques du 25 décembre. Aucun code tiers importé.
 
 ## Priorité du premier prototype
 
-Au 19 décembre, les jalons `MS-5` (traversée) et `MS-7` (Windows) sont en cours dans le Hub. Les tests autonomes portent sur le prototype actuel. L’étude de la première rencontre (`MS-6`) dépend du bilan de traversée et de l’accord de Baptiste.
+Le 25 décembre, Baptiste autorise le démarrage de la rencontre MS-6 en parallèle du bilan de traversée MS-5 et des tests Windows MS-7. Les mesures autonomes antérieures ne couvrent pas le gobelin.
 
 Rejouer le [parcours court](GAME_DESIGN.md) au clavier-souris et à la manette. Pour chaque mode, noter la précision du déplacement, la stabilité de la caméra, les réactions physiques, la qualité du rendu en mouvement et le plaisir de jeu. Évaluer ces points avant de passer à la traversée de plusieurs heures.
 
@@ -145,7 +145,7 @@ Les étapes 1 à 12 concernent les fondations. Les phases 2, 3 et 4 ont commenc�
 | 2. Contrôleur FPS | En cours | Évaluer les sensations sur la carte de test au clavier-souris et avec une vraie manette. |
 | 3. Sprites | En cours | Évaluer les transitions en jouant, puis vérifier pentes, éclairage et lisibilité à distance. |
 | 4. Direction artistique | En cours | Évaluer la première forêt en jouant, l’intégration du sprite et la fluidité sur la durée. |
-| 5. Créature interactive | Rôle ennemi précisé | Définir avec Baptiste la première rencontre et son comportement avant de la développer. |
+| 5. Créature interactive | Gobelin en test | Vérifier la lisibilité du coup et l’esquive au clavier-souris puis à la manette avant de proposer la santé du joueur. |
 | 6. Prototype | À venir | Tester la stabilité, le son, les interactions et les performances en version Windows autonome. |
 | 7. Monde ouvert | Ultérieure | Évaluer World Partition et les HLOD sur un terrain étendu. Étudier séparément la répartition de la végétation avec PCG autour d’un chemin tracé par une courbe. Préserver les passages et les vues sur les repères. |
 | 8. Gameplay approfondi | Ultérieure | Choisir les systèmes de progression après retour sur le prototype. |

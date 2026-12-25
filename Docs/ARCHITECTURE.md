@@ -2,6 +2,16 @@
 
 [Accueil](../README.md) · [Performances](PERFORMANCE.md)
 
+## Rencontre dans Amberwood
+
+WildGameMode place un WildGoblin au début de la partie sur L_Amberwood, à 13 m sur l’axe X. La simulation côté autorité vérifie la visibilité toutes les 0,12 s. Acquisition à 9 m, abandon au-delà de 15 m ou après perte de vue. Poursuite directe avec CharacterMovement, sans contournement des obstacles. La capsule laisse passer le joueur pour conserver la traversée.
+
+À 1,20 m, le gobelin fixe sa direction et lève la massue pendant 0,6 s. Une seule vérification de portée (1,55 m), d’angle et de visibilité déclenche éventuellement OnStrike. La frappe dure 0,18 s puis la récupération 0,85 s. Aucun retrait de santé. La phase est répliquée, le réseau reste à tester.
+
+Tools/GoblinArt.py produit une planche originale avec Pillow, utilisé hors jeu pour dessiner les pixels. Tools/ImportGoblin.py importe le PNG dans Unreal et crée le matériau seulement à la première exécution. Le plan masqué utilise SelectView du composant directionnel et huit lignes de poses. L’ombre de contact vient du Scout. Les paramètres et le dessin restent provisoires.
+
+Exécuter ProjectWild.Forest.Goblin seul dans une session de test sur L_Amberwood. Le test déplace le joueur automatiquement et interpose un obstacle temporaire. Ajouter -GoblinCapture pour enregistrer la préparation de la frappe.
+
 ## État observé
 
 Les cibles Game et Editor utilisent le module Runtime `ProjectWild`, qui dépend de Core, CoreUObject, Engine, InputCore, EnhancedInput et Paper2D. Le point d’entrée reste dans `Source/ProjectWild/ProjectWild.cpp`.

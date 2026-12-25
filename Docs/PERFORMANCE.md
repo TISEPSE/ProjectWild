@@ -509,3 +509,15 @@ Amberwood sous UnrealEditor -game en 1080p à 100 %, son, compteur et PCF 5 × 5
 | Two Sided Foliage, 161932 | 169,84 | 5,609 | 6,625 | 13,164 | 3 / 9 058 |
 
 Sur 216 portions appariées, écart GPU moyen de −0,308 ms par rapport au témoin et −0,080 ms par rapport au précédent relevé PCF 5 × 5 de 16 h 11. Le témoin présente une pointe inhabituelle. La variabilité ne permet pas de conclure à un gain. Aucune des 638 images de la nouvelle variante à hauteur de l’arche ne dépasse 8,33 ms. Les 120 FPS minimum restent à atteindre sur le trajet entier.
+
+### Contours des rochers du 25 décembre 2026
+
+Amberwood sous UnrealEditor -game en 1080p, son et compteur actifs, deux allers-retours par série au stick simulé. Captures séparées à pas fixe au clavier simulé.
+
+| Variante et heure CSV | FPS moyens | GPU moyen (ms) | P99 image (ms) | Maximum (ms) | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Témoin 162348 | 161,15 | 5,890 | 8,150 | 13,032 | 53 / 8 596 |
+| Reflet 162600 | 162,44 | 5,843 | 8,156 | 16,709 | 65 / 8 663 |
+| Répétition 162810 | 161,91 | 5,864 | 8,775 | 18,299 | 172 / 8 636 |
+
+Sur 216 portions appariées, les écarts GPU moyens sont de −0,053 et −0,018 ms. À hauteur de l’arche, 18 puis 15 images hors budget contre une pour le témoin. Les 15 dépassements du deuxième aller lors du premier essai ne reviennent pas sur le même passage. Pendant la répétition, la pointe à 44,06 m coïncide avec 20,81 ms sur le fil de rendu et 6,23 ms GPU. Les deux séries avec reflet dépassent plus souvent le budget. La cause reste à isoler par une comparaison alternée avec et sans effet.

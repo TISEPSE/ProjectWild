@@ -285,3 +285,9 @@ La migration Unreal `Tools/ArchStoneOnly.py` avec `-RemoveArchLeaves` est déjà
 ## Ombres du profil Moyen
 
 Dans `Config/DefaultScalability.ini`, la section `[ShadowQuality@1]` applique `r.ShadowQuality=4` à toutes les cartes du profil Moyen. Avec le filtre standard, Unreal 5.8.4 utilise un noyau PCF 5 × 5 au lieu de 3 × 3. La largeur du filtre est fixe. Les autres profils gardent leurs propres valeurs. Pour reproduire le témoin en session, utiliser `r.ShadowQuality 3`. Pour l’essai PCSS, ajouter `r.Shadow.FilterMethod 1` au témoin. Redémarrer sans surcharge entre mesures.
+
+## Contours des rochers
+
+Dans `M_Lichen`, un Fresnel stylisé au carré privilégie les surfaces vues de biais. Le calcul associe la direction du regard, la normale et la direction du soleil atmosphérique. Le masque de mousse et le fondu du motif réduisent la réponse. Sur la pierre nue, la teinte se réchauffe et la rugosité baisse de 0,20 au maximum. Le matériau reste opaque sans émission. Les ombres sont gérées par l’éclairage normal du moteur. Le masque géométrique ne mesure pas l’occlusion du soleil par les arbres.
+
+Dans le commandlet Python Unreal, `Tools/FinishAmberwood.py` avec `-RockOnly` régénère le matériau du rocher à partir de la texture existante. Avec `-CheckRock`, le script vérifie son affectation à `SM_MossStone`, le mode opaque, les sorties de couleur et de rugosité et l’absence de connexion émissive.

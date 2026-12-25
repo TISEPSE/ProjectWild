@@ -90,6 +90,12 @@ float3 moss = lerp(float3(0.054,0.105,0.015),float3(0.255,0.37,0.054),levels);
 float accent = 1.0 + fade*(0.17*step(0.72,chips.g)-0.23*step(chips.g,0.26));
 float3 color = lerp(slate,moss,cover)*accent*lerp(0.52,1.12,saturate((Pos.z+3)*0.012));
 float roughness = lerp(0.69 + 0.17 * levels, 0.96, cover);
+float grazing = 1.0 - saturate(dot(Surface, ToEye));
+float backlight = smoothstep(0.0, 0.62, dot(-ToEye, ToSun));
+float sunward = smoothstep(0.05, 0.58, dot(Surface, ToSun));
+float rim = grazing * grazing * backlight * sunward * (1.0 - cover);
+color *= 1.0 + float3(0.24, 0.19, 0.12) * (rim * fade);
+roughness -= 0.20 * rim;
 return float4(color, lerp(0.93, roughness, fade));
 """
 
@@ -124,6 +130,8 @@ def finish_material(texture, name, code, world=False):
     if code == rock_code:
         inputs["Surface"] = lighting.node(mat, "PixelNormalWS", -890, 510)
         inputs["World"] = lighting.node(mat, "WorldPosition", -890, 730)
+        inputs["ToEye"] = lighting.node(mat, "CameraVectorWS", -890, 950)
+        inputs["ToSun"] = lighting.node(mat, "SkyAtmosphereLightDirection", -890, 1170)
     surface = lighting.shader(mat, name, inputs, code)
     if code in (rock_code, bark_code):
         surface.set_editor_property("output_type", u.CustomMaterialOutputType.CMOT_FLOAT4)
@@ -284,6 +292,20 @@ def check_canopy():
     print("PW_CANOPY Ready")
 
 
+def check_rock():
+    mat = u.load_asset(folder + "/M_Lichen")
+    if not mat or asset("MossStone").get_material(0) != mat:
+        raise RuntimeError("Rock material")
+    if mat.get_editor_property("blend_mode") != u.BlendMode.BLEND_OPAQUE:
+        raise RuntimeError("Rock opacity")
+    for prop in (P.MP_BASE_COLOR, P.MP_ROUGHNESS):
+        if not lighting.M.get_material_property_input_node(mat, prop):
+            raise RuntimeError(str(prop))
+    if lighting.M.get_material_property_input_node(mat, P.MP_EMISSIVE_COLOR):
+        raise RuntimeError("Emissive rock")
+    print("PW_ROCK Ready")
+
+
 def surfaces():
     texture = surface_data()
     bark = finish_material(texture, "M_OakBark", bark_code)
@@ -320,7 +342,12 @@ def surfaces():
 
 if __name__ == "__main__":
     args = u.SystemLibrary.get_command_line().lower()
-    if "-checkcanopy" in args:
+    if "-checkrock" in args:
+        check_rock()
+    elif "-rockonly" in args:
+        finish_material(surface_data(), "M_Lichen", rock_code)
+        check_rock()
+    elif "-checkcanopy" in args:
         check_canopy()
     elif "-canopyonly" in args:
         canopy_material(surface_data())

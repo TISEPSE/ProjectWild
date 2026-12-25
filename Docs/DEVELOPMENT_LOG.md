@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Reflet des rochers
+
+Fresnel discret dans M_Lichen, sans émission ni nouvelle texture. Contrôle du graphe après rechargement réussi. Aucun changement de carte, de sprite ou de C++. Au clavier simulé, sur le rocher de gauche des vues 664 et 681, la luminance moyenne codée passe de 164,73 à 165,99 sur la zone claire et reste à 48,75 sur la face sombre. Ces petites zones ne représentent pas tous les angles de vue.
+
+Stride et Traverse réussis. Au stick simulé, deux séries avec effet dépassent plus souvent le budget des 120 FPS que le témoin. Voir les [mesures](PERFORMANCE.md). Reflet en test, pointes à isoler. Périphériques physiques et version autonome à vérifier.
+
 ## 25 décembre 2026 — Lumière dans les chênes
 
 Transmission sur les couronnes uniquement. Matériau opaque, sans texture supplémentaire. Rechargement, affectation aux quatre variantes, niveaux de détail et collisions vérifiés. Aucune modification de carte ni de C++.

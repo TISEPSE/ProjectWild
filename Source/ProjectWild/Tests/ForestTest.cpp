@@ -178,6 +178,11 @@ public:
         const FVector P = Player->GetActorLocation() / 100.0;
         if (StartTime < 0)
         {
+            if (bCaptureSprint && (!bInspect || bCapture))
+            {
+                Test.AddError(TEXT("Use -CaptureSprint with -InspectTrail and without -CaptureForest"));
+                return true;
+            }
             if (bProfile && (bInspect || bCapture))
             {
                 Test.AddError(TEXT("Run visual checks separately from -ProfileForest"));
@@ -263,6 +268,10 @@ public:
             {
                 SetButton(PC, SprintKey(), false);
                 Test.TestEqual(TEXT("Captured both approaches to the arch"), ArchShots, 4);
+                if (bCaptureSprint)
+                {
+                    Test.TestTrue(TEXT("Sampled both sprint directions"), SprintOut > 1 && SprintBack > 1);
+                }
                 Test.TestTrue(TEXT("Walked crouched beside the roots"), bWalkedLow);
             }
             PC->InputKey(FInputKeyEventArgs::CreateSimulated(bGamepad ? EKeys::Gamepad_LeftY : EKeys::W,
@@ -297,6 +306,10 @@ private:
         const FKey CrouchKey = bGamepad ? EKeys::Gamepad_FaceButton_Right : EKeys::LeftControl;
         if (P.X >= 2.6 && RootStage < 3)
         {
+            if (bGamepad)
+            {
+                PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::Gamepad_LeftY, IE_Axis, 0.f, 1));
+            }
             if (RootStage == 0)
             {
                 if (!bGamepad)
@@ -311,6 +324,7 @@ private:
             {
                 return true;
             }
+            Test.AddInfo(FString::Printf(TEXT("Oak stop X=%.3f Y=%.3f"), P.X, P.Y));
             Test.TestEqual(TEXT("Posture beside the left oak"), bool(Player->bIsCrouched), RootStage == 2);
             FScreenshotRequest::RequestScreenshot(false);
             if (RootStage++ == 1)
@@ -328,9 +342,10 @@ private:
             }
             RootStage = 4;
         }
-        if (RootStage == 4 && P.X >= 3.8 && P.X < 4.8 && P.Y < -0.4 && Player->bIsCrouched)
+        if (RootStage == 4 && P.X >= 3.8 && P.X < 4.8)
         {
-            bWalkedLow = true;
+            Test.AddInfo(FString::Printf(TEXT("Oak pass X=%.3f Y=%.3f crouched=%d"), P.X, P.Y, Player->bIsCrouched));
+            bWalkedLow |= P.Y < -0.4 && Player->bIsCrouched;
         }
         if (RootStage == 4 && P.X >= 5.6)
         {
@@ -350,11 +365,22 @@ private:
             bSprinting = bSprintSection;
         }
         static constexpr double Points[] = {11, 16, 19, 14};
+        const bool bSprintSample = bCaptureSprint && FMath::Abs(P.X - 18.5) <= 1.0;
+        if (bSprintSample)
+        {
+            Test.TestTrue(TEXT("Sprinting across streaming boundary"), Player->GetVelocity().Size2D() > 600);
+            Test.AddInfo(FString::Printf(TEXT("Sprint sample X=%.3f"), P.X));
+            ++(bReturning ? SprintBack : SprintOut);
+            FScreenshotRequest::RequestScreenshot(false);
+        }
         if (ArchShots < UE_ARRAY_COUNT(Points) && bReturning == (ArchShots >= 2)
             && (bReturning ? P.X <= Points[ArchShots] : P.X >= Points[ArchShots]))
         {
             Test.TestTrue(TEXT("Sprinting upright at the arch"), !Player->bIsCrouched && Player->GetVelocity().Size2D() > 600);
-            FScreenshotRequest::RequestScreenshot(false);
+            if (!bSprintSample)
+            {
+                FScreenshotRequest::RequestScreenshot(false);
+            }
             ++ArchShots;
         }
         return false;
@@ -370,6 +396,9 @@ private:
     FDelegateHandle PostGC;
     bool bRoundTrip = false;
     const bool bInspect = FParse::Param(FCommandLine::Get(), TEXT("InspectTrail"));
+    const bool bCaptureSprint = FParse::Param(FCommandLine::Get(), TEXT("CaptureSprint"));
+    int32 SprintOut = 0;
+    int32 SprintBack = 0;
     int32 RootStage = 0;
     int32 ArchShots = 0;
     double NextView = 0;

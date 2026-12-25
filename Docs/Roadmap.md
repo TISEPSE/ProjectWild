@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Vision du jeu](Vision.md)
 
-## État au 24 décembre 2026
+## État au 25 décembre 2026
 
 | Étape | Résultat |
 | --- | --- |
@@ -49,6 +49,7 @@
 | 41. Nettoyage mémoire | Essais depuis l’éditeur sans Python. Intervalle mesuré de 61,1 s. Le gel isolé du troisième retour reste à diagnostiquer. |
 | 42. Chargement au moulin | Le [test de traversée](ARCHITECTURE.md) détecte les secteurs 7 et 8 absents au troisième passage avec la variante incrémentale. Six allers-retours réussis avec les réglages habituels. |
 | 43. Limites de chargement | 36 demi-tours de caméra réussis dans les deux sens à 45 Hz fixes, puis 36 en temps réel. Douze allers-retours supplémentaires sans reproduction des anciens gels. Le minimum de 120 FPS reste à atteindre. |
+| 44. Inspection en mouvement | Captures après rotation aux six limites et en sprint près de l’arche. Au clavier et au stick simulés, les 30 positions de sprint coïncident à 45 Hz fixes. Contrôler en jeu les petits changements de feuillage et la lecture du Scout entre 20 et 30 m. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 

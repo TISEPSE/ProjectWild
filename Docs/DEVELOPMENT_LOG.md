@@ -2,6 +2,16 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Inspection de la forêt et du Scout
+
+TSK-11. Sur Amberwood en 1080p à 45 Hz fixes le 24, 48 captures sur douze demi-tours aux limites exactes. Dans les deux bandes latérales de 800 × 500 pixels (lignes 500 à 999), la différence de surface verte entre les captures 1 et 15 ne dépasse pas 389 pixels par bande (vert supérieur ou égal aux canaux rouge et bleu augmentés de 12). Près du départ, le Scout animé explique une forte différence au centre. Au retour en sprint, le pilier de l’arche masque progressivement le côté gauche. Aucun grand groupe de végétation apparu brutalement repéré sur les vues examinées. Ces observations ne suffisent pas à exclure une touffe isolée, un scintillement ou un changement de détail pendant une rotation libre.
+
+Le premier parcours clavier simulé a réussi. Le premier parcours au stick simulé a échoué au contrôle de marche accroupie près des racines. Le 25, neutralisation explicite du stick pendant la pause du test et ajout de relevés. Aucun changement des commandes de jeu. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. À 45 Hz fixes, succès séparés au clavier puis au stick simulés, 35 captures par parcours. Arrêt debout et accroupi à X = 2,814 m et Y = −0,551 m dans les deux cas. Les 30 positions longitudinales en sprint correspondent au millimètre enregistré.
+
+Sur L_Movement à 60 Hz fixes sans rendu, le test de mouvement a réussi. Freinage de 14,61 cm au clavier et au stick simulés. Sur L_Directions, test Orbit réussi. TSK-15. Les 48 poses de la planche du Scout occupent 48 lignes en hauteur. À 95° de champ horizontal, sa hauteur projetée en 1080p passe de 66 à 44 pixels entre 20 et 30 m. Vérifier la lisibilité sur fond de forêt en mouvement et les appuis sur pente. Aucune mesure de FPS, aucun essai physique ni version autonome dans cette série.
+
+À 120 Hz fixes, nouveau passage réussi au stick simulé puis au clavier simulé. Les deux postures ont été observées à X = 2,771 m et Y = −0,542 m avec chaque commande. Cette cadence imposée teste la simulation, sans garantir 120 FPS.
+
 ## 24 décembre 2026 — Limites du sous-bois et essais prolongés
 
 TSK-29. Ajout du test isolé `ProjectWild.Forest.Boundaries`. Compilation ProjectWildEditor Win64 Development réussie avec deux actions parallèles. En mode jeu séparé 1080p, la caméra a réussi les 36 rotations à 45 Hz fixes puis les 36 en temps réel. Aucun changement de secteur visible en pivotant. La marge théorique documentée est corrigée à 4 m pour les herbes. Aucun changement de jeu ou de réglage.

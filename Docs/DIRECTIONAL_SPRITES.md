@@ -49,6 +49,22 @@ La botte parcourt 8 pixels entre deux contacts, soit 25 cm à 0,32 pixel par cen
 
 Pour juger le résultat en jeu, observer le marcheur depuis un point fixe dans les deux sens de son trajet, hors demi-tour. Comparer les quatre vues de trois quarts au profil. Suivre un pied image par image pendant l’appui et vérifier qu’il reste proche du même point au sol pendant que le corps avance.
 
+## Taille apparente du Scout
+
+Lancer `./Tools/MeasureScout.ps1` sous Windows pour lire les 48 poses du PNG local. Sur chacune, la première et la dernière ligne contiennent au moins un pixel d’alpha supérieur ou égal à 128. Aucune marge transparente sous la silhouette ne décale les appuis. Ce contrôle ne mesure pas le contact de chaque botte avec une pente.
+
+Estimation de face au centre de l’image, caméra horizontale, largeur de 1 920 pixels, champ horizontal de 95°, échelle de 0,32 pixel source par cm. La hauteur projetée vaut la hauteur physique multipliée par la focale en pixels et divisée par la distance.
+
+| Distance | Hauteur apparente | Pixels écran par pixel source |
+| --- | ---: | ---: |
+| 5 m | 264 px | 5,50 |
+| 10 m | 132 px | 2,75 |
+| 20 m | 66 px | 1,37 |
+| 30 m | 44 px | 0,92 |
+| 40 m | 33 px | 0,69 |
+
+Vers 27,5 m, un pixel source couvre environ un pixel écran. Examiner en priorité la plume, les pieds et la séparation du décor entre 20 et 30 m. Le calcul ignore occultation, éclairage, filtrage et mouvement. Aucun seuil de visibilité du jeu n’est fixé par ces valeurs.
+
 ## Essais complémentaires
 
 - Tour complet autour d’une créature immobile, puis rotation de la créature seule. Vérifier les huit vues, la transition 359°/0° et les frontières de secteur.

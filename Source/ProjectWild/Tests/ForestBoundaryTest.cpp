@@ -7,6 +7,7 @@
 #include "Engine/LevelStreaming.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
+#include "UnrealClient.h"
 
 namespace
 {
@@ -70,6 +71,20 @@ public:
                 PositionX(), BeforeTurn, Visible));
             return Finish(PC);
         }
+        if (bTurning && bCapture && Step % 3 == 1)
+        {
+            ++TurnFrame;
+            if (TurnFrame == 1 || TurnFrame == 4 || TurnFrame == 10 || TurnFrame == 15)
+            {
+                FScreenshotRequest::RequestScreenshot(false);
+                Test.AddInfo(FString::Printf(TEXT("Turn sample X=%.0f frame=%d"), PositionX(), TurnFrame));
+                return false;
+            }
+            if (TurnFrame < 15)
+            {
+                return false;
+            }
+        }
         if (Now - StableSince < 0.35)
         {
             return false;
@@ -78,6 +93,7 @@ public:
         {
             BeforeTurn = Visible;
             bTurning = true;
+            TurnFrame = 0;
             Camera->SetActorRotation(FRotator(0, IsReturning() ? 0 : 180, 0));
             StableSince = Now;
             return false;
@@ -110,7 +126,15 @@ private:
         Started = StableSince = Now;
         const double X = PositionX();
         const double Y = 280 * FMath::Sin(0.00152 * X) - 140 * FMath::Sin(0.00305 * X);
-        Camera->SetActorLocationAndRotation(FVector(X, Y, 650), FRotator(0, IsReturning() ? 180 : 0, 0));
+        double Z = 650;
+        if (bCapture)
+        {
+            const double M = X / 100;
+            const double Hill = (M - 55) / 10;
+            Z = 165 + 100 * (0.045 * M - 0.8 * FMath::Sin(0.123 * M) - 0.25 * FMath::Sin(0.32 * M)
+                + 2.4 * FMath::Exp(-Hill * Hill));
+        }
+        Camera->SetActorLocationAndRotation(FVector(X, Y, Z), FRotator(0, IsReturning() ? 180 : 0, 0));
     }
 
     static int32 VisibleMask(const UWorld* World)
@@ -161,6 +185,8 @@ private:
     TWeakObjectPtr<AActor> PreviousView;
     int32 Step = INDEX_NONE;
     int32 BeforeTurn = 0;
+    int32 TurnFrame = 0;
+    const bool bCapture = FParse::Param(FCommandLine::Get(), TEXT("CaptureTurns"));
     double Started = 0;
     double StableSince = 0;
     bool bTurning = false;

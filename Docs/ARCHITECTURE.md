@@ -121,6 +121,13 @@ Pour examiner les racines et l’arche dans les deux sens, utiliser la commande 
 
 Le trajet d’inspection quitte légèrement le centre du chemin pour s’approcher du chêne de gauche. Il compare deux postures au même endroit, longe les racines accroupi et franchit l’arche au sprint dans les deux sens. Les six captures dans `Saved/Screenshots/WindowsEditor` complètent la vérification des postures et de la vitesse.
 
+### Captures pendant les rotations et le sprint
+
+Dans deux processus séparés sur Amberwood en 1920 × 1080 avec `-UseFixedTimeStep -fps=45 -DisablePython`, sans profilage, les captures sont enregistrées dans `Saved/Screenshots/WindowsEditor`.
+
+- `ProjectWild.Forest.Boundaries` avec `-CaptureTurns` place la caméra de test à 1,65 m au-dessus du profil théorique du chemin. Aux six limites exactes dans les deux sens, les mises à jour 1, 4, 10 et 15 après la rotation déclenchent une capture. La première capture peut manquer la première image rendue.
+- `ProjectWild.Forest.Traverse` avec `-InspectTrail -CaptureSprint` échantillonne chaque mise à jour entre 17,5 et 19,5 m dans les deux sens et contrôle une vitesse supérieure à 6 m/s. La vue de l’arche à 19 m est partagée avec cette série. Ajouter `-ForestPad` pour la manette simulée. Le stick est explicitement remis au neutre pendant les deux poses près du chêne. Les lignes `Oak stop`, `Oak pass` et `Sprint sample` permettent de vérifier les positions.
+
 ## Finitions du sentier
 
 Après la conversion du sous-bois, exécuter [FinishAmberwood.py](../Tools/FinishAmberwood.py) avec le même commandlet Python et `-nullrhi` pour éviter la compilation de graphes incomplets pendant leur construction. Contrôler les matériaux sauvegardés dans une session de jeu séparée. Sur la scène déjà finalisée, `-MaterialsOnly` régénère les matériaux sans reconstruire la géométrie des chênes et du sentier.

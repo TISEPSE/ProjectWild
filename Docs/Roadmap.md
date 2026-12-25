@@ -57,6 +57,7 @@
 | 49. Coût des matériaux | Huit allers-retours avec compteur. Aucun surcoût reproductible de la rugosité variable dans les deux comparaisons. Matériaux actuels conservés. |
 | 50. Arche | Feuilles retirées, relief et occlusion limités à la pierre. Traversée automatique réussie. Relecture en main à faire. |
 | 51. Mesure localisée | Deux essais réussis dans Unreal, 13 images hors budget sur 18 098, aucune à hauteur de l’arche. Un autre essai a échoué lors d’une perte audio. Vérifier la reprise du son et proposer un essai d’ombres douces. |
+| 52. Ombres du soleil | Filtre PCF 5 × 5 retenu sur le profil Moyen. PCSS écarté pour son coût. Vérifier le confort en mouvement et la stabilité des contours à la main. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 
@@ -69,7 +70,7 @@ Conserver la lisibilité des sprites et mesurer chaque passe séparément en 108
 | Surfaces actuelles | Procedural Noise, Roughness Mapping | Bruit déjà précalculé dans T_Woodland. Rugosité pilotée par les motifs de pierre, de mousse et de bois, atténuée à distance. |
 | Éclairage actuel | Emissive Materials, Bloom, ACES Filmic Tone Mapping | Lanternes émissives et bloom existants. Conserver le [tonemapping filmique d’Unreal](https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine). Contrôler les hautes lumières sans doubler la courbe. |
 | En test | Normal Mapping, Ambient Occlusion | Relief de la pierre et occlusion locale des joints sans nouvelle passe globale. Vérifier en mouvement le scintillement et la lisibilité à contre-jour. |
-| Lumière du bois | Soft Directional Shadows, Subsurface Scattering | Tester séparément la douceur des ombres du soleil puis la transmission sur les feuilles à contre-jour. Préserver les silhouettes des troncs. |
+| Lumière du bois | Soft Directional Shadows, Subsurface Scattering | Ombres adoucies en profil Moyen. Étape proposée pour accord, tester une légère transmission sur les feuilles à contre-jour. Préserver les silhouettes des troncs. |
 | Silhouettes | Fresnel Effect, Rim Lighting | Essai sur les volumes 3D. Sur les sprites, évaluer un contour localisé via le masque du dessin. Une normale du plan entier ne décrit pas le contour du personnage. |
 | Profil supérieur | Volumetric Fog | Conserver la brume de hauteur sur le profil cible. Comparer la [brume volumétrique](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine) dans une clairière, avec mesure du coût et des traînées en rotation. |
 | Zone d’eau à définir | Water Caustics, Planar Reflections | Tester des caustiques animées limitées aux fonds peu profonds. Réserver les reflets planaires à une étendue calme si le coût d’une vue supplémentaire est acceptable. |

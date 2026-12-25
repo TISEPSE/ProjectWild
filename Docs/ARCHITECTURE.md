@@ -277,3 +277,7 @@ Exemples proposés pour le prototype — `IA_Move`, `IMC_Player`, `FB_Goblin_Wal
 `Tools/ArchRelief.py` dérive de `Saved/T_Woodland.tga` une texture linéaire 64 × 64. Les canaux rouge et vert codent les pentes et le bleu les creux. Dans Unreal, `Tools/ArchPass.py` avec `-StoneRelief` reconstruit uniquement `M_ArchStone`. La projection suit les faces géométriques. Le relief fin s’atténue avec la distance et le masque de pierre épargne les ornements. L’occlusion globale reste inchangée. Utiliser `-CheckArch` pour contrôler la scène sans la reconstruire.
 
 La migration Unreal `Tools/ArchStoneOnly.py` avec `-RemoveArchLeaves` est déjà appliquée. Utiliser `-CheckArchLeaves` pour vérifier le maillage. Geometry Script distingue les feuilles des pierres par position et couleur. La migration compare les coordonnées des 780 triangles conservés avant sauvegarde. Dans `BuildAmberwood.py`, `advance_arch_seed` consomme les anciens tirages du feuillage pour préserver les placements suivants.
+
+## Ombres du profil Moyen
+
+Dans `Config/DefaultScalability.ini`, la section `[ShadowQuality@1]` applique `r.ShadowQuality=4` à toutes les cartes du profil Moyen. Avec le filtre standard, Unreal 5.8.4 utilise un noyau PCF 5 × 5 au lieu de 3 × 3. La largeur du filtre est fixe. Les autres profils gardent leurs propres valeurs. Pour reproduire le témoin en session, utiliser `r.ShadowQuality 3`. Pour l’essai PCSS, ajouter `r.Shadow.FilterMethod 1` au témoin. Redémarrer sans surcharge entre mesures.

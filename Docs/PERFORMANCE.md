@@ -484,3 +484,17 @@ UnrealEditor -game, Amberwood en 1080p à 100 %, son et compteur actifs, deux al
 WASAPI a perdu la sortie audio lors du premier essai. La tentative de remplacement a échoué. Les pointes de ce relevé restent à examiner séparément. Stride a réussi à chaque lancement.
 
 Sur les deux essais réussis, le maximum tombe sur la première image du relevé. Deux autres dépassements au total coïncident avec une collecte mémoire à deux images près. Les neuf restants sont hors de ces fenêtres. Aucun dépassement près des marqueurs de chargement ou des demi-tours. Ces observations ne démontrent pas la cause des pointes. Les 120 FPS minimum restent à atteindre.
+
+### Ombres du soleil du 25 décembre 2026
+
+Amberwood sous UnrealEditor -game en 1080p à 100 %, son et compteur actifs. Six vues au clavier simulé par variante à pas fixe pour le rendu. Deux allers-retours par variante au stick simulé en temps réel pour les mesures. Même résolution maximale de 1024 et une cascade au maximum.
+
+| Variante et heure CSV | FPS moyens | GPU moyen (ms) | P99 image (ms) | Images au-delà de 8,33 ms |
+| --- | ---: | ---: | ---: | ---: |
+| PCF 3 × 3, 160912 | 166,52 | 5,706 | 7,818 | 15 / 8 881 |
+| PCSS, 160754 | 154,03 | 6,193 | 8,353 | 87 / 8 216 |
+| PCF 5 × 5, 161101 | 164,46 | 5,778 | 7,779 | 14 / 8 771 |
+
+Sur 216 portions appariées avec CompareForestRuns, le PCSS ajoute 0,496 ms GPU en moyenne et coûte plus sur toutes les portions. Le PCF 5 × 5 ajoute 0,073 ms et coûte plus sur 145 portions. Il adoucit les bords des ombres du chemin sans masquer les motifs de pierre. Une série par variante ne suffit pas pour conclure à une réduction des ralentissements. Les trois variantes dépassent parfois le budget des 120 FPS.
+
+Après redémarrage sans surcharge, le profil Moyen applique bien la valeur 4. Sur Ryzen 5 3600 et GTX 1660 SUPER, clavier simulé, CSV 161231, 165,86 FPS moyens, 13 images hors budget sur 8 847. La pointe de 17,06 ms à X = 21,15 m à l’aller coïncide avec 17,20 ms sur le fil de jeu et 5,71 ms GPU. Cause à isoler. Aucune des 622 images à hauteur de l’arche ne dépasse 8,33 ms.

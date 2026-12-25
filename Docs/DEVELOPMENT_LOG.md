@@ -2,6 +2,10 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Ombres du soleil
+
+Filtre PCF 5 × 5 sur le profil Moyen. PCSS écarté après comparaison sur Amberwood. Aucun changement de carte, de C++ ou des autres profils. Six vues au clavier simulé par variante, trois relevés au stick simulé et un contrôle clavier après redémarrage. Stride et Traverse réussis dans UnrealEditor. Voir les [mesures](PERFORMANCE.md). Minimum de 120 FPS non tenu. Reste à vérifier la pointe à 21 m, le confort avec les périphériques physiques et la version autonome.
+
 ## 25 décembre 2026 — Mesure des passages sous l’arche
 
 AnalyzeForest distingue la première image et les passages près de l’arche. Tests des bornes et du cas à une image réussis. Tous les champs antérieurs sont identiques sur trois CSV. Aucun réglage du jeu modifié.

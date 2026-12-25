@@ -233,7 +233,9 @@ $package = "$out\Windows"
 
 ### Isoler les ralentissements du deuxième aller
 
-[AnalyzeForest.py](../Tools/AnalyzeForest.py) fournit `second_outbound_32_35s_by_lap` pour les captures CSV comportant plusieurs boucles. La fenêtre de référence va de 32 s incluses à 35 s exclues sur la traversée. Pour chaque aller, le script recale cette fenêtre par rapport au dernier retour au départ. Il compare aussi le maximum de chaque aller au même endroit à ±1 m en X, dans le sens de la montée.
+[AnalyzeForest.py](../Tools/AnalyzeForest.py) conserve toutes les images dans `total`, référence pour les 120 FPS. Les champs `first_frame_ms` et `after_first_frame` isolent l’effet éventuel du démarrage du relevé. Le champ `arch_x_14_18m` regroupe les passages dans les deux sens lorsque la caméra est entre 14 m inclus et 18 m exclus sur l’axe X du monde. Cette fenêtre suppose que l’arche reste à X = 16 m. Une fenêtre vide donne `null`.
+
+Le champ `second_outbound_32_35s_by_lap` compare les captures CSV comportant plusieurs boucles. La fenêtre de référence va de 32 s incluses à 35 s exclues sur la traversée. Pour chaque aller, le script recale cette fenêtre par rapport au dernier retour au départ. Il compare aussi le maximum de chaque aller au même endroit à ±1 m en X, dans le sens de la montée.
 
 Pour le contrôle indépendant, relancer le binaire Windows avec les options du test clavier de [TestWindows.ps1](../Tools/TestWindows.ps1), deux boucles, sans `-ProfileForest`, avec `-trace=cpu,frame,bookmark,log`, `-tracefile=<chemin absolu vers la trace .utrace>` et `-abslog=<chemin absolu vers le journal .log>`. Ajouter `-ForestPad` pour le stick simulé. Répéter avec `-ProfileForest` pour comparer les deux mesures, puis avec le canal `gpu` ajouté aux quatre premiers sans CSV. Utiliser des noms distincts et lancer les essais successivement.
 

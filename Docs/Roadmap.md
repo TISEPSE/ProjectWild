@@ -56,6 +56,7 @@
 | 48. Compteur et surfaces | Compteur en haut à gauche. Rugosité variable sur les rochers et l’écorce. Les prochaines passes sont détaillées ci-dessous. |
 | 49. Coût des matériaux | Huit allers-retours avec compteur. Aucun surcoût reproductible de la rugosité variable dans les deux comparaisons. Matériaux actuels conservés. |
 | 50. Arche | Feuilles retirées, relief et occlusion limités à la pierre. Traversée automatique réussie. Relecture en main à faire. |
+| 51. Mesure localisée | Deux essais réussis dans Unreal, 13 images hors budget sur 18 098, aucune à hauteur de l’arche. Un autre essai a échoué lors d’une perte audio. Vérifier la reprise du son et proposer un essai d’ombres douces. |
 
 Les [douze allers-retours](PERFORMANCE.md) du 24 décembre ont réussi. Les pics entre 5 et 8 m et entre 18 et 19 m ne se répètent pas sur les neuf allers mesurés en CSV. Examiner séparément le gel isolé du troisième retour et la collecte récurrente vers 51 s. En jeu, observer les touffes d’herbe en avançant et les chênes en demi-tour, au clavier-souris puis à la manette via Steam Input.
 

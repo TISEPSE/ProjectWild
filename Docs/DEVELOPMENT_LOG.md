@@ -2,6 +2,12 @@
 
 [Accueil](../README.md) · [Feuille de route](Roadmap.md)
 
+## 25 décembre 2026 — Mesure des passages sous l’arche
+
+AnalyzeForest distingue la première image et les passages près de l’arche. Tests des bornes et du cas à une image réussis. Tous les champs antérieurs sont identiques sur trois CSV. Aucun réglage du jeu modifié.
+
+Sous UnrealEditor en 1080p, premier essai clavier simulé en échec lors de la perte audio WASAPI. Relance réussie à 169,69 FPS moyens. Stick simulé réussi à 169,62 FPS moyens. Voir les [mesures](PERFORMANCE.md). La reprise du son après déconnexion, les périphériques physiques et la version autonome restent à vérifier.
+
 ## 25 décembre 2026 — Arche dégagée
 
 Retrait des feuilles à la demande de Baptiste et ajout du relief local de la pierre. Après rechargement dans Unreal, 648 triangles retirés, 780 conservés, collision de section active. Aucun changement de carte. Même état aléatoire après génération sur 101 graines testées hors moteur.

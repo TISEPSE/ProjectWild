@@ -212,8 +212,12 @@ def analyze(path):
             nearby = [f[0] for f in frames[start:end] if abs(f[10]-worst[10]) <= 100 and f[11]*worst[11] > 0]
             yield max(nearby, default=None)
 
+    arch = [frame for frame in frames if 1400 <= frame[10] < 1800]
     return {
         "file": path.name, "total": summary(frames),
+        "first_frame_ms": frames[0][0],
+        "after_first_frame": summary(frames[1:]) if len(frames) > 1 else None,
+        "arch_x_14_18m": summary(arch) if arch else None,
         "collections": collection_intervals(frames),
         "laps": [summary(frames[a:b]) for a, b in zip(boundaries, boundaries[1:])],
         "after_first": summary(frames[returns[0]:]) if returns else None,

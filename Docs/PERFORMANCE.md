@@ -470,3 +470,17 @@ UnrealEditor en mode `-game`, 1920 × 1080, compteur et son actifs. Deux allers-
 | Sans feuilles 153900 | 173,22 | 5,492 | 6,459 | 13,355 | 2 / 9 238 |
 
 Sur 216 sections appariées, écarts GPU moyens successifs de −0,0181 puis −0,0045 ms. Ces petits écarts ne démontrent aucun gain reproductible. Minimum de 120 FPS non tenu sur chaque image. Version autonome à mesurer.
+
+### Contrôle du 25 décembre sur a4933c4
+
+UnrealEditor -game, Amberwood en 1080p à 100 %, son et compteur actifs, deux allers-retours par relevé, entrées simulées. Lecture des réglages sans modification. Qualité des ombres 3, ombres virtuelles désactivées, filtre 0, résolution maximale 1024 et une cascade au maximum.
+
+| CSV | Commande | Traverse | FPS moyens | Images hors budget | Maximum (ms) | Hors budget à X entre 14 et 18 m |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 155713 | Clavier | Échec audio | 165,23 | 22 / 8 953 | 1 203,54 | 1 / 635 |
+| 155833 | Stick | Réussi | 169,62 | 8 / 9 046 | 13,44 | 0 / 634 |
+| 155951 | Clavier | Réussi | 169,69 | 5 / 9 052 | 14,79 | 0 / 639 |
+
+WASAPI a perdu la sortie audio lors du premier essai. La tentative de remplacement a échoué. Les pointes de ce relevé restent à examiner séparément. Stride a réussi à chaque lancement.
+
+Sur les deux essais réussis, le maximum tombe sur la première image du relevé. Deux autres dépassements au total coïncident avec une collecte mémoire à deux images près. Les neuf restants sont hors de ces fenêtres. Aucun dépassement près des marqueurs de chargement ou des demi-tours. Ces observations ne démontrent pas la cause des pointes. Les 120 FPS minimum restent à atteindre.
